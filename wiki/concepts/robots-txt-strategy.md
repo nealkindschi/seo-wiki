@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo]
-updated: 2026-10-08
+updated: 2026-12-03
 ---
 
 # Robots.txt Strategy: What It Is, What It Isn't
@@ -42,11 +42,22 @@ block a specific LLM's crawler (per
 
 | LLM | User agent |
 |---|---|
-| ChatGPT | `OAI-SearchBot`, `ChatGPT-User`, `GPTBot` |
+| ChatGPT | `OAI-SearchBot`, `ChatGPT-User`, `GPTBot`, `OAI-AdsBot` |
 | Copilot | `BingBot` |
-| Gemini | `Google-Extended` (inferred — Google hasn't explicitly confirmed this maps to Gemini) |
-| Claude | `ClaudeBot` |
-| Perplexity | `PerplexityBot` |
+| Gemini | `Google-Extended` (control token for Gemini training and non-Search grounding) |
+| Claude | `ClaudeBot`, `Claude-SearchBot`, `Claude-User` |
+| Perplexity | `PerplexityBot`, `Perplexity-User` |
+
+Updated 2026-12-03 from [[sej-ai-user-agents-crawler-list-2026]]; the
+full list is in [[ai-crawlers-and-user-agents]]. This table previously
+marked the Google-Extended/Gemini link as inferred. Google's
+documentation (checked 2026-12-03) confirms it, and says the token has
+no effect on Search inclusion or ranking.
+
+Several user-triggered fetchers (`ChatGPT-User`, `Perplexity-User`,
+`Google-Agent`, `Google-GeminiNotebook`, `Meta-ExternalFetcher`,
+`Amzn-User`) may bypass robots.txt. Enforce a real block at the server
+or firewall.
 
 These crawlers exist to help the LLM understand/summarize content
 rather than to rank it — they generally don't need access to
@@ -215,6 +226,8 @@ protection rules aren't 403ing agent fetches unintentionally. See
 
 - [[ai-assistants-robots-txt-compliance-2026]] — the per-assistant
   compliance data and attribution/access findings above.
+- [[ai-crawlers-and-user-agents]] — reference table of AI bots, IP
+  verification and blocking decisions.
 - [[robots-txt-audit-checklist]] — Operational audit checklist with syntax rules, dangerous mistakes, GSC monitoring
 - [[technical-seo-audit-checklist]] — Broader crawl/index/serve audit; robots.txt is one section
 - [[how-google-search-works]] — Crawl stage and crawl budget allocation

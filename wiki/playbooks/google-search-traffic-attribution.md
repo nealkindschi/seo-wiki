@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # Google Search Traffic Attribution (Analytics & Server Logs)
@@ -23,6 +23,12 @@ Console. Based on Google's own documentation
   tell them apart. Use Search Console's search-type filters for that
   split (see [[controlling-ai-feature-inclusion]] on AI features being
   reported under "Web").
+
+Since 2026-12-01 Search Console's generative AI performance reports show
+AI-feature clicks on Google's side
+([[google-search-generative-ai-insights-2026]]); the referrer in your
+own analytics still can't separate them. See
+[[google-ai-search-visibility-measurement]].
 
 ## Values to match
 

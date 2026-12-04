@@ -29,6 +29,13 @@ https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
   content with genuine expertise, clear technical crawlability, and (for
   commerce/local) Merchant Center feeds and Business Profiles.
 
+## Staleness note (2026-12-03)
+
+Google said on 2026-12-01 that this guide was updated with advice on
+the new Search Console generative AI metrics
+([[google-ai-search-conversation-2026]]). This page still reflects the
+2026-06-29 version; re-ingest to capture the change.
+
 ## What this updated in the wiki
 
 - Updated [[generative-engine-optimization]] — added a **Conflicting

@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 Why / when to use this: use when setting up or refreshing recurring
@@ -32,6 +32,9 @@ section in current practice, not optional or experimental.
 
 - **Google Search Console** (Performance > Search Results) — organic
   clicks, average CTR, page-level export.
+- **Search Console generative AI reports** — AI clicks, impressions,
+  CTR and query-group impression share for Google surfaces
+  ([[google-ai-search-visibility-measurement]]).
 - **AI Visibility tooling** — AI Visibility score, brand mentions,
   citation counts.
 - **Google Analytics 4** (Reports > Engagement > Landing page, filtered

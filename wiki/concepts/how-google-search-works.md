@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-07-08
+updated: 2026-12-03
 ---
 
 # How Google Search Works
@@ -52,6 +52,13 @@ in server-log analysis:
 A healthy crawl pattern shows all three bot types visiting a site; see
 [[technical-seo-audit-checklist]] for the log-vs-citation diagnostic
 method built on this taxonomy.
+
+[[sej-ai-user-agents-crawler-list-2026]] adds categories this
+three-way split doesn't cover (robots.txt control tokens, hosted
+browser agents, ads and preview fetchers) and qualifies the "all three
+should visit" test: at that publisher, `Claude-SearchBot` and
+`Perplexity-User` averaged under one download a day. See
+[[ai-crawlers-and-user-agents]].
 
 ## 2. Indexing
 

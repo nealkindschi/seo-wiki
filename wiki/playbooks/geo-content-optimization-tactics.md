@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-11-06
+updated: 2026-12-03
 ---
 
 
@@ -223,9 +223,11 @@ playbook, which mostly concerns Google's AI-Overview/citation behavior.
   navigation/pagination pages the way a ranking crawler might benefit
   from; prioritize crawler access to brand/product/service content
   instead. Known user agents: `OAI-SearchBot`/`ChatGPT-User`/`GPTBot`
-  (ChatGPT), `BingBot` (Copilot), `Google-Extended` (Gemini, inferred),
+  (ChatGPT), `BingBot` (Copilot), `Google-Extended` (Gemini; confirmed by Google docs 2026-12-03,
+  previously marked inferred),
   `ClaudeBot` (Claude), `PerplexityBot` (Perplexity) — see
-  [[robots-txt-strategy]] for directive syntax.
+  [[robots-txt-strategy]] for directive syntax and
+  [[ai-crawlers-and-user-agents]] for the current, fuller list.
 - **Go beyond content optimization — engage the platforms directly**:
   publisher content-partnership programs (OpenAI, Perplexity Publisher
   Program), custom GPTs (which also rank on Google and can embed
@@ -875,6 +877,23 @@ measurement artifact rather than a real problem:
 - [ ] Treat single-brand/single-account CTR anomalies with suspicion —
       aggregate benchmarks can be skewed by one outlier account.
 
+## Join the AI search conversation (Google's tips)
+
+Per [[google-ai-search-conversation-2026]] (official, 2026-12-01), on
+top of normal SEO:
+
+- [ ] Publish non-commodity content from your own testing or experience
+      instead of common-knowledge listicles.
+- [ ] Pair text with good images and video; Google says one in five AI
+      Mode searches use voice, images or documents.
+- [ ] Be active on social and video platforms; first-hand activity there
+      can surface in AI responses.
+- [ ] Take part in forums, comments and reviews openly and within each
+      site's rules. Undisclosed paid praise is called inauthentic.
+- [ ] Offer a Google Favorite button and claim your Search profile.
+- [ ] Find gaps with Search Console's AI query groups
+      ([[google-ai-search-visibility-measurement]]).
+
 ## Technical crawlability (retrieval-eligibility prerequisite)
 
 Per [[how-google-search-works]], none of the tactics above matter if a
@@ -888,7 +907,10 @@ the layer beneath E-E-A-T:
       Google-Extended, Anthropic-ai, omgilibot)? A generic "block all
       bots except Googlebot" rule silently kills GEO eligibility for
       every generative engine at once — see [[robots-txt-strategy]]'s
-      per-bot user-agent table.
+      per-bot user-agent table. (`Anthropic-ai` and `omgilibot` are older
+      names; check current tokens such as `ClaudeBot`,
+      `Claude-SearchBot`, `Claude-User` and `webzio` in
+      [[ai-crawlers-and-user-agents]].)
 - [ ] If content is rendered via JavaScript, does it still appear when
       rendered with a headless/recent Chrome (i.e., does Google actually
       see it after rendering, not just in the raw HTML)?

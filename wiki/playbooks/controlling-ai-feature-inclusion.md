@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo]
-updated: 2026-09-04
+updated: 2026-12-03
 ---
 
 # Controlling AI Feature Inclusion (Google Search)
@@ -32,6 +32,14 @@ controls:
 5. **`max-snippet:[number]`** — caps the snippet length Google can show,
    including within AI features, without fully disabling snippets.
 
+## Gemini training and grounding is a separate control
+
+`Google-Extended` in robots.txt governs use of Google-crawled content
+for Gemini training and for grounding in Google's generative products
+outside Search. Per Google's documentation (checked 2026-12-03) it does
+not affect Search inclusion or ranking, so it won't keep you out of AI
+Overviews or AI Mode. See [[ai-crawlers-and-user-agents]].
+
 ## Checklist
 
 - [ ] Do you want the page out of Search entirely, or just out of
@@ -49,10 +57,16 @@ use this to check whether your control directives are having the
 intended effect, and to see baseline AI-feature click volume before
 applying any restriction.
 
+Since June 2026 Search Console also has dedicated generative AI
+performance reports, which gained clicks and average CTR on 2026-12-01
+([[google-search-generative-ai-insights-2026]]). Use them to isolate
+the effect; see [[google-ai-search-visibility-measurement]].
+
 ## See also
 
 - [[technical-seo-audit-checklist]] — the opposite goal: verifying AI
-  crawlers (GPTBot, ChatGPT-User, Claude-Web, etc.) *aren't
+  crawlers (GPTBot, ChatGPT-User, Claude-User, etc.; this line
+  previously named the older `Claude-Web`) *aren't
   accidentally* blocked in robots.txt, for sites that want inclusion
   rather than exclusion.
 - [[generative-engine-optimization]] — the parent concept, and the

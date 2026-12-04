@@ -690,3 +690,15 @@ Google's own.
 ## 2026-11-10 — November 2026 core update begins
 
 [[google-search-status-dashboard-history]] · updated [[google-algorithm-update-history]]. Third core update of 2026; still rolling out as of the 2026-11-10 snapshot (no duration yet). Past core updates ran ~6–45 days, most 12–19.
+
+## 2026-12-01 — Search Engine Journal publishes AI user-agent crawler list with server-log volumes
+
+[[sej-ai-user-agents-crawler-list-2026]] · created [[ai-crawlers-and-user-agents]]
+
+## 2026-12-01 — Google merges Preferred Sources and Discover Follows into Favorites; publishes AI search conversation guidance
+
+[[google-ai-search-conversation-2026]] · updated [[generative-engine-optimization]]
+
+## 2026-12-01 — Search Console adds AI query groups, impression share, AI clicks/CTR, platform-property AI reporting and property groups
+
+[[google-search-generative-ai-insights-2026]] · created [[google-ai-search-visibility-measurement]]

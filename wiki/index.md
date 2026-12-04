@@ -23,7 +23,7 @@ short summary.
 - [[agent-experience-ax]] — AX (agent experience): whether a buyer's AI agent can find, read, and verify your own site. ora's 37,927-run study finds agent-ready sites recommended 1.9× more often, blocked agents answering from third-party sources with 3.7× more fact omissions, +64% operator cost per grounded answer, training data at just 7–10% of answers, and assistant connectors/registries as the next "find" layer.
 - [[ai-traffic-scale-vs-hype]] — Scale check on the whole GEO/AEO domain: SparkToro clickstream data shows standalone AI tools are ~1/1,000th the size of their press coverage relative to search+social (independently corroborated by a 345x Google-vs-AI-tools traffic ratio), the influence-precedes-search argument, attribution bias toward search, and why Google-embedded AI (not third-party AI tools) is the bigger competitive stake.
 - [[entity-oriented-search-fundamentals]] — Foundational IR theory: how modern search engines (Google Knowledge Graph, AI systems) organize and retrieve information around *entities* rather than just keywords or documents — entity properties, knowledge bases/repositories/catalogs, entity linking pipeline (mention detection → candidate selection → disambiguation), and entity-based query expansion.
-- [[robots-txt-strategy]] — What robots.txt is (crawler traffic management) and what it's NOT (security tool, indexing control): the misconception that it prevents indexing, proper use cases, media-specific rules, when to use `noindex` instead, a per-LLM user-agent table (ChatGPT/Copilot/Gemini/Claude/Perplexity crawlers), and empirical per-assistant robots.txt compliance data.
+- [[robots-txt-strategy]] — What robots.txt is (crawler traffic management) and what it's NOT (security tool, indexing control): the misconception that it prevents indexing, proper use cases, media-specific rules, when to use `noindex` instead, a per-LLM user-agent table (ChatGPT/Copilot/Gemini/Claude/Perplexity crawlers, full list in [[ai-crawlers-and-user-agents]]), and empirical per-assistant robots.txt compliance data.
 - [[content-marketing-strategy]] — Umbrella page connecting the content-lifecycle playbooks (keyword research → topic clusters → copywriting → link/PR earning → AI-era optimization → reporting) rather than duplicating their content.
 
 - [[link-building]] — External link acquisition concept: the four ways links get built (adding/asking/buying/earning), five link quality metrics (authority, relevance, anchor text, placement, destination), and realistic cold-outreach success-rate expectations.
@@ -36,6 +36,7 @@ short summary.
 - [[query-fanout]] — How AI search splits a prompt into sub-queries: per-sub-query retrieval, engine differences (summary; detail in [[ai-citation-landscape]]), why fanout vocabulary never reaches Search Console, and Google's research on textless (vector) fanout.
 - [[grounding-snippets]] — The sentence-level extracts AI search actually feeds the model: extractive stitching, lead bias, a ~2,000-word per-query budget split by rank, falling coverage on long pages, one-turn transience, and platform differences.
 - [[ai-mode-response-markup]] — Unverified, single-source catalogue of Google AI Mode's internal rendering tags (lists, carousels, product/offer cards), 30 entity types with "required attributes," and fallback rules. Low confidence.
+- [[ai-crawlers-and-user-agents]] — Reference for AI bots, fetchers and robots.txt control tokens: categories, SEJ log volumes, IP verification links, robots.txt behavior, and blocking decisions.
 
 ## Playbooks
 
@@ -75,6 +76,7 @@ short summary.
 - [[ai-visibility-four-layer-diagnostic]] — Triage for missing or misdescribed brands in AI answers: discoverability, clarity, authority, and trust layers, symptom-to-layer mapping, baseline prompt setup, common mistakes, and the strategic-vs-experimental filter.
 - [[glossary-page-build-checklist]] — Six-phase glossary build checklist: term sourcing (incl. customer language), topic-grouped architecture, consistent entry template, internal linking, DefinedTerm markup/accessibility, measurement and quarterly maintenance.
 - [[google-search-traffic-attribution]] — Identifying Google organic traffic in analytics/server logs: exact `Referer` values (web, Android/iOS Google app), origin-only referrer (no query), blank-referrer causes, redirect pitfalls, and a checklist for reconciling with Search Console.
+- [[google-ai-search-visibility-measurement]] — Search Console reporting for Google's AI features (clicks, CTR, query groups, impression share, platform properties, property groups), a gap-finding checklist, and Favorites/Search profile features.
 
 ## Sources
 
@@ -202,3 +204,6 @@ short summary.
 - [[dejan-stealthy-queries-2026]] — DEJAN (2026-10-12): zero-volume converting queries, first-party and community query sources, discovery frameworks, and a raw-query → entity-graph pipeline.
 - [[dejan-new-tail-keyword-research]] — DEJAN (2016, republished 2026-07-27): photo-survey "new tail" keyword discovery (44 of 68 terms missing from the top page) plus 2026 notes on fanout and implicit queries.
 - [[google-identify-search-traffic]] — Google's official doc on spotting Search traffic via the `Referer` header: origin-policy referrer values by surface, Discover/Images sharing the same values, why referrers go blank, and why analytics won't match Search Console.
+- [[sej-ai-user-agents-crawler-list-2026]] — SEJ's Nov 2026 list of 40 AI agents and tokens with server-log volumes, visitor-to-request ratios by platform, and bot verification advice.
+- [[google-ai-search-conversation-2026]] — Google (Danny Sullivan) on being heard in AI answers: non-commodity and multimodal content, platforms, authentic participation, Favorites, Search profiles.
+- [[google-search-generative-ai-insights-2026]] — Google's Search Console launch: AI query groups and impression share, AI clicks/CTR, platform-property AI reporting, property groups.

@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-11-06
+updated: 2026-12-03
 ---
 
 # Generative Engine Optimization (GEO / AEO)
@@ -163,6 +163,16 @@ Console's Performance report under the "Web" search type, and Google
 states AI-Overview clicks show higher-quality engagement. Site owners
 who want to *limit* rather than maximize inclusion have explicit
 controls — see [[controlling-ai-feature-inclusion]].
+
+### Google's December 2026 framing
+
+[[google-ai-search-conversation-2026]] restates that SEO guidance still
+applies, describes AI answers as presenting a web-wide "conversation"
+you can take part in, and treats impressions inside answers as a goal
+alongside traffic. Google says no term is agreed (AEO, GEO, SEO) and
+floats "AI SEO". It also shipped first-party AI measurement beyond the
+"Web" search type above: query groups, impression share, AI clicks and
+CTR ([[google-ai-search-visibility-measurement]]).
 
 ## Conflicting Evidence
 
