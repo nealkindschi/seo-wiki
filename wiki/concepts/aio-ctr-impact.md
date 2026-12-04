@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # AIO Impact on Google CTR
@@ -285,6 +285,15 @@ the click compression documented by
 [[seerinteractive-aio-ctr-impact-2026-update]] lands on a citation
 pool where the majority of pages are monetized per-pageview, while
 Google's own paid inventory on those SERPs is largely undisturbed.
+
+## First-party AI CTR now available
+
+As of 2026-12-01, Search Console's generative AI performance reports
+show clicks and average CTR for AI Overviews, AI Mode and Discover
+([[google-search-generative-ai-insights-2026]]). The benchmarks on this
+page are third-party; check a site's own figures first
+([[google-ai-search-visibility-measurement]]). Google published no
+aggregate CTR numbers with the launch.
 
 ## Caveats
 

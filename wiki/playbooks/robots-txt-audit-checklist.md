@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo]
-updated: 2026-09-10
+updated: 2026-12-03
 ---
 
 # Robots.txt Audit Checklist
@@ -75,6 +75,21 @@ Robots.txt is a crawl-management tool, not an indexing-control tool. Audit your 
 
 - [ ] **Pattern-matching clarity**: When using `*` or `$`, test via GSC tester to confirm intended scope
 
+## AI Crawlers
+
+Per [[sej-ai-user-agents-crawler-list-2026]]; token table in
+[[ai-crawlers-and-user-agents]].
+
+- [ ] Decide separately for training, search-index and user-fetch bots
+      (to opt out of OpenAI training only: disallow `GPTBot`, leave
+      `OAI-SearchBot` and `ChatGPT-User`)
+- [ ] Don't rely on robots.txt to stop user-triggered fetchers; use
+      server or firewall rules
+- [ ] Verify bot identity by published IP lists before allowing or
+      blocking on user agent
+- [ ] After any change, confirm in logs that search crawlers still
+      reach the pages meant to stay open
+
 ## Monitoring & Testing
 
 - [ ] **Google Search Console robots.txt tester**: Verify each rule works as intended (test one rule at a time for clarity)
@@ -117,6 +132,7 @@ Robots.txt is a crawl-management tool, not an indexing-control tool. Audit your 
   that several AI assistants (DeepSeek, Gemini, Grok, Qwen) don't
   reliably respect robots.txt disallow rules, and that generic
   user-agents can make assistant-specific rules unenforceable.
+- [[ai-crawlers-and-user-agents]] — AI bot reference table
 - [[robots-txt-strategy]] — What robots.txt is, what it's NOT, misconceptions, syntax, directives, user-agents
 - [[technical-seo-audit-checklist]] — Broader crawl/index/serve audit; robots.txt is one section
 - [[how-google-search-works]] — Crawl stage and how robots.txt fits in the pipeline

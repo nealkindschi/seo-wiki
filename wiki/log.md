@@ -1497,3 +1497,15 @@ Re-fetched the live ranking-updates history page (first snapshot 2026-07-07). Ne
 
 ## [2026-11-12] ingest | Google: Identify Google Search traffic in your web analytics or server logs
 Official Search Central doc on matching Google Search referrers. Saved to `raw/articles/google-identify-search-traffic.md`. Created [[google-identify-search-traffic]] and the playbook [[google-search-traffic-attribution]]. Updated [[seo-reporting]] (reconciliation checklist item) and [[aio-ctr-impact]] (origin-only referrer explains why AI-prompted branded searches count as ordinary organic, the Similarweb caveat). The page doesn't mention AI Overviews/AI Mode; the claim that their clicks share the google.com referrer is filed as inference. No publish date on the page, so no timeline entry. No conflicts.
+
+## [2026-12-03] ingest | SEJ "Complete Crawler List For AI User-Agents (Nov 2026)"
+
+Created [[sej-ai-user-agents-crawler-list-2026]] and [[ai-crawlers-and-user-agents]]. Updated [[robots-txt-strategy]] (user-agent table; Google-Extended/Gemini link confirmed against Google's docs, previously marked inferred; user-triggered fetchers), [[robots-txt-audit-checklist]], [[how-google-search-works]], [[technical-seo-audit-checklist]], [[controlling-ai-feature-inclusion]] (outdated Claude-Web), [[geo-content-optimization-tactics]] (older crawler names), [[ai-traffic-scale-vs-hype]] (visitor-to-request ratios). No conflicts; one qualification to the "all three bot types in logs" test. Single-publisher data, several totals user-agent only. Raw file keeps the full table and condenses the prose; chart images not downloaded (figures from alt text).
+
+## [2026-12-03] ingest | Google "How to be heard within the AI search conversation"
+
+Created [[google-ai-search-conversation-2026]] and the playbook [[google-ai-search-visibility-measurement]]. Updated [[generative-engine-optimization]], [[geo-content-optimization-tactics]], and added a staleness note to [[google-ai-optimization-guide]] (Google says the guide was updated; re-ingest pending). No conflicts.
+
+## [2026-12-03] ingest | Google "Deeper insights into your Search generative AI and property group performance in Search Console"
+
+Created [[google-search-generative-ai-insights-2026]]. Fed [[google-ai-search-visibility-measurement]]; updated [[controlling-ai-feature-inclusion]], [[seo-reporting]], [[aio-ctr-impact]], [[google-search-traffic-attribution]]. No conflicts.

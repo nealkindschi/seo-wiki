@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-07-11
+updated: 2026-12-03
 ---
 
 ## Priority Framework
@@ -167,6 +167,11 @@ audit workflow). Quick-reference for this audit:
   [[controlling-ai-feature-inclusion]] if you *do* want to deliberately
   exclude content from AI features specifically (a different, opposite
   goal from this checklist item).
+- **Verify bots by IP before acting on logs.** User agents are easily
+  faked; match request IPs to vendor lists
+  ([[ai-crawlers-and-user-agents]],
+  [[sej-ai-user-agents-crawler-list-2026]]). Block by purpose: a
+  firewall rule against GPTBot shouldn't also catch ChatGPT-User.
 - **Use semantic HTML**, not generic divs/spans, so crawlers and AI
   agents can map structure to meaning: `<header>` (logo/nav),
   `<h1>` (main heading), `<nav>` (navigation), `<main>` (primary
@@ -181,7 +186,10 @@ audit workflow). Quick-reference for this audit:
   problems — technical access/rendering failure, content-quality
   rejection (the LLM sees the page but chooses not to use it), or a
   gap in the citation-monitoring tool's prompt coverage. Rule out
-  access problems before assuming a content-quality issue.
+  access problems before assuming a content-quality issue. A bot type
+  that is merely rare isn't proof of a fault: some search and user
+  fetchers average under one download a day even on a large publisher
+  ([[sej-ai-user-agents-crawler-list-2026]]).
 - **AI search-specific technical risks** (per
   [[ahrefs-beginner-guide-technical-seo]]) — distinct from traditional
   search crawlability:

@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-11-09
+updated: 2026-12-03
 ---
 
 # AI Traffic Scale vs. the Hype
@@ -107,6 +107,26 @@ central to how some buyers evaluate software. The same survey also
 supports this page's core point: after the chat, 48% of those buyers
 Googled and 72.5% visited vendor sites, so AI added to search rather
 than replacing it. See [[ai-assisted-b2b-buying-journey]].
+
+## What AI crawling returns in visitors (one publisher)
+
+[[sej-ai-user-agents-crawler-list-2026]] divided GA4 visitors by
+IP-verified bot requests at Search Engine Journal, 2026-10-01 to
+2026-11-29 (recent GA4 counts preliminary; not click-through rates):
+
+| Platform | Visitors per automatic crawl request |
+|---|---|
+| Google | 23.16% |
+| Bing | 1.36% |
+| ChatGPT (search + training crawls) | 1.31% |
+| Perplexity (search crawls) | 0.09% |
+| Claude (search + training crawls) | 0.08% |
+
+Google's ratio is about 18x ChatGPT's. This supports the scale argument
+above from the crawl side. The same article cites Shopify (secondhand,
+not ingested) saying AI-referred orders grew nearly 13x year over year
+in Q1 2026, with higher product-page conversion and order value than
+organic search: small channels can still grow fast and convert well.
 
 ## See also
 
