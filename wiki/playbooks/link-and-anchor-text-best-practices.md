@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo]
-updated: 2026-10-08
+updated: 2026-12-05
 ---
 
 # Link and Anchor Text Best Practices
@@ -330,6 +330,7 @@ reveal the effect:
 
 ## See also
 
+- [[canonicalization]]: internal links and pagination as canonical signals.
 - [[webknograph-gnn-internal-linking-2026]] — the pre-deployment
   evaluation methodology and authority-vs-coherence tradeoff above.
 - [[how-google-search-works]] — links are how Google discovers URLs in
@@ -352,3 +353,9 @@ reveal the effect:
 - [[broken-link-building]] and [[digital-pr-strategy]] — external
   link-earning tactics that complement this page's internal-linking and
   link-recovery focus.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[google-search-fundamentals-get-started]]: official crawlable-link markup guidance.

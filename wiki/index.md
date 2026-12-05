@@ -37,6 +37,9 @@ short summary.
 - [[grounding-snippets]] — The sentence-level extracts AI search actually feeds the model: extractive stitching, lead bias, a ~2,000-word per-query budget split by rank, falling coverage on long pages, one-turn transience, and platform differences.
 - [[ai-mode-response-markup]] — Unverified, single-source catalogue of Google AI Mode's internal rendering tags (lists, carousels, product/offer cards), 30 entity types with "required attributes," and fallback rules. Low confidence.
 - [[ai-crawlers-and-user-agents]] — Reference for AI bots, fetchers and robots.txt control tokens: categories, SEJ log volumes, IP verification links, robots.txt behavior, and blocking decisions.
+- [[structured-data-and-schema-markup]] — Schema.org/JSON-LD's three roles (rich results, entity clarity, AI visibility): weak ranking correlation, FAQ rich-result restriction, entity markup, the "visible structured data" naming trap, and an unresolved conflict over whether schema raises AI citations.
+- [[reddit-and-community-sources-in-ai-search]] — How Reddit and other UGC feed AI answers: UGC share by engine, ChatGPT retrieving Reddit without citing it, Grok's site-targeting, the 2025/2026 Reddit drops in ChatGPT, and buyers verifying on Reddit.
+- [[canonicalization]] — How Google picks a canonical URL from several signals, keeping sitemaps, internal links, pagination and robots.txt consistent, and the robots.txt and sitemap corrections from the 2026-12-05 lint.
 
 ## Playbooks
 

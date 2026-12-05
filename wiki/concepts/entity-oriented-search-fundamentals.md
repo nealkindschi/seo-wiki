@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-07-11
+updated: 2026-12-05
 ---
 
 # Entity-Oriented Search: Fundamentals
@@ -171,3 +171,9 @@ Entity-oriented search *is* a form of semantic search, but semantic search doesn
 - [[how-google-search-works]] — entity linking and entity-based ranking are parallel retrieval processes to traditional term-based ranking
 - [[search-intent-and-needs-met]] — entity queries (queries mentioning or targeting entities) are distinct from document or keyword queries
 - [[geo-content-optimization-tactics]] — entity recognition and comprehensiveness as content tactics
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[inlinks-entity-based-seo-guide]]: the practical counterpart to the theory here: structuring content around entities.

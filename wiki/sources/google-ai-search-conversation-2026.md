@@ -53,3 +53,9 @@ already visit (wiki inference). The multimodal advantage is worded as
   terminology), [[geo-content-optimization-tactics]] (conversation
   tactics), [[google-ai-optimization-guide]] (staleness note).
 - No conflicts; consistent with [[google-ai-optimization-guide]].
+- Lint 2026-12-05: added to two open Conflicting Evidence sections.
+  It's on the contradicted side of "traditional SEO is obsolete" in
+  [[generative-engine-optimization]]. It's also directional support for
+  off-site presence in the ora conflict, in
+  [[agentic-web-optimization]], [[agent-experience-ax]] and
+  [[ai-visibility-correlation-factors]]. Neither conflict is resolved.

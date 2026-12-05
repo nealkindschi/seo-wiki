@@ -1509,3 +1509,122 @@ Created [[google-ai-search-conversation-2026]] and the playbook [[google-ai-sear
 ## [2026-12-03] ingest | Google "Deeper insights into your Search generative AI and property group performance in Search Console"
 
 Created [[google-search-generative-ai-insights-2026]]. Fed [[google-ai-search-visibility-measurement]]; updated [[controlling-ai-feature-inclusion]], [[seo-reporting]], [[aio-ctr-impact]], [[google-search-traffic-attribution]]. No conflicts.
+
+## [2026-12-05] lint | Full-wiki lint: structure clean; timeline out of order, 67 source→page backlink gaps, 2 conflicts missing new Google evidence
+Scope: 30 concepts, 36 playbooks, 127 sources.
+
+Clean (no action needed):
+- **Broken links**: none. The only unmatched targets are the
+  `[[source-slug]]`/`[[concept-slug]]`/`[[wikilink]]` template
+  placeholders in log.md and timeline.md.
+- **Index coverage**: every page is listed in index.md.
+- **Frontmatter**: `type`/`tags`/`updated` present on every concept and
+  playbook; every source `origin:` resolves to a real raw file.
+- **Concept ↔ playbook layering**: every playbook links up to a concept
+  and every concept links down to a playbook. The 2026-09-04 gaps are
+  all fixed.
+- **AI crawler names**: consistent across pages after the 2026-12-03
+  SEJ ingest. Deprecated `anthropic-ai`/`Claude-Web` are flagged as such
+  wherever they appear.
+- **Orphan**: only [[crawlingmondays-strategical-content-optimization]],
+  still an intentional placeholder.
+
+Findings (reported, not yet fixed):
+1. **timeline.md is out of chronological order.** From the
+   2026-07-01 Spotify entry onward, about 40 entries were appended in
+   ingest order (dates jump between 2023-11 and 2026-12). Last
+   re-sorted in the 2026-07-08 lint.
+2. **67 source→page backlink gaps.** A source's "Updated" section names
+   a concept or playbook, but that page never cites the source back.
+   Usually the claim landed but credits a hub page instead of the
+   source (e.g. [[google-identify-search-traffic]] →
+   [[seo-reporting]], which cites [[google-search-traffic-attribution]]).
+   Heaviest targets: [[generative-engine-optimization]] (11),
+   [[geo-content-optimization-tactics]] (11), [[how-google-search-works]]
+   (8), [[technical-seo-audit-checklist]] (6).
+3. **New official evidence missing from two open conflicts.**
+   [[google-ai-search-conversation-2026]] (2026-12-01) says SEO
+   guidance still applies to AI Overviews/AI Mode. That belongs on the
+   contradicted side of the "traditional SEO is obsolete" claim in
+   [[generative-engine-optimization]], but is cited only above the
+   section. The same source tells sites to be active on social/video
+   and in web discussions. That is official support for the off-site
+   lever in the ora conflict, which is duplicated across
+   [[agentic-web-optimization]], [[agent-experience-ax]] and
+   [[ai-visibility-correlation-factors]].
+4. **Duplicated conflict sections**: the ora off-site-vs-own-site
+   conflict appears on 3 pages and the three-surfaces conflict on 2.
+   Their best guesses agree today but could drift.
+5. **11 sources lack a usable `date_published`**: 4 omit the field
+   ([[similarweb-how-to-be-the-brand-ai-recommends-2026]],
+   [[similarweb-how-to-win-the-race-for-gen-ai-search-2026]],
+   [[google-images-seo]], [[google-identify-search-traffic]]) and 7 leave
+   it blank.
+6. **Topics without their own concept page**: structured data/schema
+   markup (13 pages), Reddit/community sources in AI answers (11 pages,
+   43 mentions), canonicalization (15 pages).
+7. **Unreferenced raw companions**: `raw/studies/gekhman-thinking-to-recall-2026.txt`
+   and `raw/articles/dejan-textless-query-fanout-explainer-2026.html`
+   are extra formats of sources whose `origin:` points at the
+   PDF/markdown. Harmless.
+
+## [2026-12-05] lint | Fixes applied: timeline re-sorted, 54 backlinks, conflict evidence, dates, 3 new concept pages
+Applied findings 1, 2, 3, 5 and 6 from the lint pass above, with the
+user's go-ahead. Finding 4 (duplicated conflict sections) left as-is.
+- **Timeline**: all 120 entries re-sorted by event date. Content is
+  unchanged (verified line-for-line).
+- **Backlinks**: 54 of the 67 gaps were real. Each target page got a
+  "Supporting sources" section citing the sources that fed it. The
+  other 13 were false positives: the source only says that a *new* page
+  it created links to the target, so the target took nothing from it.
+- **Conflicts**: [[google-ai-search-conversation-2026]] added to the
+  contradicted side of "traditional SEO is obsolete" in
+  [[generative-engine-optimization]]. It was also added as directional
+  support for off-site presence in the ora conflict on
+  [[agentic-web-optimization]], [[agent-experience-ax]] and
+  [[ai-visibility-correlation-factors]]. Neither conflict is resolved.
+- **Dates**: `date_published: unknown` on 11 sources whose raw files
+  carry no date.
+- **New concepts**: [[structured-data-and-schema-markup]],
+  [[reddit-and-community-sources-in-ai-search]], [[canonicalization]].
+  Each pulls together existing wiki claims with their source citations,
+  and each is linked in from its related pages and the index.
+- **New issues found while writing them** (flagged on
+  [[canonicalization]], not fixed):
+  - [[robots-txt-audit-checklist]] says to disallow duplicates and
+    pagination on small sites, which contradicts
+    [[robots-txt-strategy]] and [[link-and-anchor-text-best-practices]].
+  - [[xml-sitemap-optimization-checklist]]'s "remove self-referential
+    canonicals" isn't in its source.
+  - [[ai-visibility-four-layer-diagnostic]]'s "visible structured
+    data" means lists and tables, not schema.
+
+## [2026-12-05] conflict | Schema markup as an AI-citation lever — AirOps +6.5pp vs. Google "not required" / Semrush "no evidence"
+Recorded on [[structured-data-and-schema-markup]]. On one side is
+[[airops-fan-out-effect-2026]], an observational ChatGPT study. On the
+other are [[google-ai-optimization-guide]] and
+[[semrush-ai-search-strategy-4-layers]]. Current best guess: a
+correlation-versus-causation gap. Implement schema for rich results and
+entity clarity, and don't expect it to move AI citations by itself.
+Unresolved.
+
+## [2026-12-05] lint | Fixed the three page errors found while writing the new concept pages
+- [[robots-txt-audit-checklist]]: the crawl-optimization items no longer
+  say to disallow duplicates, parameter URLs or pagination. Duplicates
+  are handled with canonicals and `noindex`, and pagination stays
+  crawlable. The "large sites abundant / small sites constrained"
+  sections were the wrong way round. They now say crawl budget matters
+  at roughly 10,000+ pages ([[conductor-content-pruning]],
+  [[ahrefs-enterprise-seo]]), and crawl blocking is limited to crawl
+  traps on large sites. This makes the checklist consistent with
+  [[robots-txt-strategy]], [[link-and-anchor-text-best-practices]] and
+  [[canonicalization]].
+- [[xml-sitemap-optimization-checklist]]: "remove self-referential
+  canonicals" replaced with what [[oncrawl-xml-sitemap-optimization]]
+  actually says: exclude URLs that redirect. Pages whose canonical
+  points at themselves stay in the sitemap.
+- [[ai-visibility-four-layer-diagnostic]]: "visible structured data
+  (+21.60%)" now states it means lists and tables, not schema markup,
+  per [[semrush-ai-search-strategy-4-layers]].
+- [[canonicalization]]'s "Tensions" section became a record of these
+  corrections.

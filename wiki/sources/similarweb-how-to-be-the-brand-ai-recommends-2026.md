@@ -1,6 +1,7 @@
 ---
 type: source
 tags: [seo, aeo]
+date_published: unknown
 date_ingested: 2026-07-07
 origin: raw/reports/similarweb-how-to-be-the-brand-ai-recommends-2026.md
 ---

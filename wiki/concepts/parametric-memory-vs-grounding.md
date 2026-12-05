@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-11-06
+updated: 2026-12-05
 ---
 
 # Parametric Memory vs. Web-Search Grounding
@@ -118,3 +118,9 @@ DEJAN's SEO reading ([[dejan-generative-self-retrieval-2026]]):
   readability.
 - [[grounding-snippets]] and [[query-fanout]] — the retrieval side in
   detail.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[dejan-grounding-snippets-2026]]: what grounding snippets look like across 7,060 queries.

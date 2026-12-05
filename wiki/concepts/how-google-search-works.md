@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # How Google Search Works
@@ -104,6 +104,7 @@ can never become a candidate source for an AI-generated answer either.
 
 ## See also
 
+- [[canonicalization]]: the canonical-selection step of indexing in detail.
 - [[e-e-a-t-and-page-quality]] — the quality assessment that determines
   indexing/ranking eligibility once a page is technically crawlable.
 - [[search-intent-and-needs-met]] — how serving-stage relevancy
@@ -117,3 +118,16 @@ can never become a candidate source for an AI-generated answer either.
   redirects, Core Web Vitals, Schema, and AI/agent crawler access.
 - [[peec-ai-server-logs-ai-search-2026]] — source for the AI bot-type
   taxonomy (training/indexing/retrieval) above.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[ahrefs-beginner-guide-technical-seo]]: canonicalization signals (canonical tags, internal links, redirects, sitemaps).
+- [[entity-oriented-search-balog-2018]]: entity linking and entity ranking alongside term-based retrieval.
+- [[google-links-crawlable]]: how Google discovers URLs through links.
+- [[google-robots-txt-intro]]: crawl control and crawl budget.
+- [[google-search-fundamentals-get-started]]: site migrations and JavaScript rendering.
+- [[google-sitemaps-overview]]: sitemaps as a discovery input to crawling.
+- [[oncrawl-xml-sitemap-optimization]]: sitemaps and crawl budget allocation.
+- [[semrush-technical-seo-checklist]]: crawl and index checks in a full technical audit.

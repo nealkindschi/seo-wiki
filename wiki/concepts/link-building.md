@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo]
-updated: 2026-10-08
+updated: 2026-12-05
 ---
 
 # Link Building
@@ -144,3 +144,9 @@ Per [[ahrefs-link-building]], not all links are worth the same:
   backlinks' measured place among classic ranking signals.
 - [[ahrefs-anchor-text-2020]] — why anchor-text engineering doesn't work
   and risks penalty.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[growth-memo-show-me-your-footer]]: why the reasonable-surfer placement claim was softened.

@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-11-02
+updated: 2026-12-05
 ---
 
 Why / when to use this: use it when your subject has jargon your
@@ -87,3 +87,9 @@ Concept, rationale, and the open structure conflict are in
 
 [[glossary-pages-for-seo]] · [[topic-cluster-strategy]] ·
 [[entity-based-seo-implementation]]
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[linkedin-wenstein-strategic-glossary-pages]]: one page per term and DefinedTerm schema.

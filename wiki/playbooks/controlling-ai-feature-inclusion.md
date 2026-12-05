@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Controlling AI Feature Inclusion (Google Search)
@@ -76,3 +76,11 @@ the effect; see [[google-ai-search-visibility-measurement]].
 - [[robots-txt-strategy]] — the crawl-control-vs-indexing-control
   distinction that determines which directive actually achieves your
   goal here.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[ahrefs-beginner-guide-technical-seo]]: source of the AI search technical risks (JS rendering, third-party blocking, hallucinated URLs).
+- [[sej-ai-user-agents-crawler-list-2026]]: current AI crawler names; replaced the outdated `Claude-Web` reference.
+- [[semrush-technical-seo-checklist]]: AI crawler access checks in a full technical audit.
