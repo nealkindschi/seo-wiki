@@ -234,6 +234,7 @@ crawlers. See [[ai-crawl-reach-and-refetch]].
 
 ## Related pages
 
+- [[canonicalization]]: why blocked URLs can't pass canonical signals.
 - [[ai-assistants-robots-txt-compliance-2026]] — the per-assistant
   compliance data and attribution/access findings above.
 - [[ai-crawlers-and-user-agents]] — reference table of AI bots, IP

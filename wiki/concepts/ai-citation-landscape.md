@@ -762,6 +762,7 @@ publishers whose pages users would encounter by scrolling past it."
 
 ## See also
 
+- [[reddit-and-community-sources-in-ai-search]]: Reddit and UGC across engines in one place.
 - [[parametric-memory-vs-grounding]] — the memory-vs-retrieval split
   that determines whether a brand appears uncited (from weights) or
   cited (via grounding), plus a single-query Google/OpenAI/Anthropic
@@ -828,3 +829,10 @@ publishers whose pages users would encounter by scrolling past it."
 - [[semrush-ai-search-strategy-4-layers]] — the 62% citations-without-
   names data, second Reddit-decline data point, and the diagnostic
   playbook [[ai-visibility-four-layer-diagnostic]].
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[princeton-commercial-persuasion-ai-conversations-2026]]: disparaging alternatives as a visibility risk inside AI answers.
+- [[spotify-llm-search-eval-behavioral-grounding-2026]]: background on how search systems judge relevance from behavioral signals; not a citation tactic.

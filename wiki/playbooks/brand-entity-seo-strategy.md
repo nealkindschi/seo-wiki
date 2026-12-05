@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-11-09
+updated: 2026-12-05
 ---
 
 Why / when to use this: use when the goal is brand-level visibility and
@@ -241,3 +241,9 @@ largely undetected by users even with disclosure labels. There's no
 current tactic to counter this from the outside — it's a platform-level
 architecture question — but it's worth tracking as sponsored AI-chat
 commerce grows.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[princeton-commercial-persuasion-ai-conversations-2026]]: the competitive-disparagement risk described above.

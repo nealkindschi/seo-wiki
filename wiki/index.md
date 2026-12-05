@@ -38,6 +38,9 @@ short summary.
 - [[ai-mode-response-markup]] — Unverified, single-source catalogue of Google AI Mode's internal rendering tags (lists, carousels, product/offer cards), 30 entity types with "required attributes," and fallback rules. Low confidence.
 - [[ai-crawlers-and-user-agents]] — Reference for AI bots, fetchers and robots.txt control tokens: categories, SEJ log volumes, IP verification links, robots.txt behavior, and blocking decisions.
 - [[ai-crawl-reach-and-refetch]] — How much of a site AI crawlers fetch (new pages in 30 days: OAI-SearchBot 39%, PerplexityBot 28% vs Googlebot 80–97%) and how long they take to refetch (OAI-SearchBot 28 days, GPTBot 66, ClaudeBot 46 vs Googlebot 13); budget-not-discovery, importance ordering, e-commerce lag.
+- [[structured-data-and-schema-markup]] — Schema.org/JSON-LD's three roles (rich results, entity clarity, AI visibility): weak ranking correlation, FAQ rich-result restriction, entity markup, the "visible structured data" naming trap, and an unresolved conflict over whether schema raises AI citations.
+- [[reddit-and-community-sources-in-ai-search]] — How Reddit and other UGC feed AI answers: UGC share by engine, ChatGPT retrieving Reddit without citing it, Grok's site-targeting, the 2025/2026 Reddit drops in ChatGPT, and buyers verifying on Reddit.
+- [[canonicalization]] — How Google picks a canonical URL from several signals, keeping sitemaps, internal links, pagination and robots.txt consistent, and the robots.txt and sitemap corrections from the 2026-12-05 lint.
 
 ## Playbooks
 

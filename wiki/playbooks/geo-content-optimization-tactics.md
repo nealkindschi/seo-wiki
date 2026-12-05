@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 
@@ -1015,3 +1015,17 @@ queries, and grounding the judge in historical engagement data
 measurably improves alignment. It's evaluation methodology, not a
 content tactic, but relevant background for anyone measuring the
 tactics above.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[ahrefs-ai-brand-visibility-correlations]]: YouTube and earned-mention tactics, and ChatGPT targeting for smaller brands.
+- [[entity-oriented-search-balog-2018]]: entity recognition and disambiguation guidance.
+- [[google-how-search-works]]: the technical crawlability checklist.
+- [[google-search-quality-evaluator-guidelines-2025-09]]: the E-E-A-T checklist, the scaled-AI-content warning, and Know-Simple structuring.
+- [[inlinks-entity-based-seo-guide]]: entity extraction and topic-cluster expansion.
+- [[muckrack-generative-pulse-ai-reading-may-2026]]: provider- and channel-specific tactics.
+- [[seerinteractive-aio-ctr-impact-2026-update]]: the query-format AIO-risk table and the impressions-vs-clicks check.
+- [[sej-ai-user-agents-crawler-list-2026]]: current crawler names; marks older ones as deprecated.
+- [[spotify-llm-search-eval-behavioral-grounding-2026]]: background for the LLM-as-judge section above.

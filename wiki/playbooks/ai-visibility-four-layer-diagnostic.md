@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [aeo, seo]
-updated: 2026-10-25
+updated: 2026-12-05
 ---
 
 # AI Visibility Four-Layer Diagnostic
@@ -65,7 +65,8 @@ sequence). Page-level counterpart: [[geo-diagnostic-checklist]].
 
 Cited pages beat top-20 ranking pages on clear summarization (+32.83%),
 E-E-A-T signals (+30.64%), Q&A formatting (+25.45%), section structure
-(+22.91%), and visible structured data (+21.60%). 62% of 3,981 brand
+(+22.91%), and visible structured data such as lists and tables
+(+21.60%; this means on-page formatting, not schema markup). 62% of 3,981 brand
 appearances were citations without the brand being named. See
 [[ai-citation-landscape]].
 

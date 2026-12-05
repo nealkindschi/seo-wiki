@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-11-02
+updated: 2026-12-05
 ---
 
 # Entity-Based SEO Implementation
@@ -251,6 +251,7 @@ Add "about" schema markup to your pillar and important content pages to explicit
 
 ## See also
 
+- [[structured-data-and-schema-markup]]: overview of schema's roles, including entity markup.
 - [[entity-oriented-search-fundamentals]] — foundational concepts and theory
 - [[geo-content-optimization-tactics]] — entity coverage as a Tier 1 GEO tactic
 - [[technical-seo-audit-checklist]] — schema markup audit section

@@ -1,6 +1,7 @@
 ---
 type: source
 tags: [seo]
+date_published: unknown
 date_ingested: 2026-11-12
 origin: raw/articles/google-identify-search-traffic.md
 ---

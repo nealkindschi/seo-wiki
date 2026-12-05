@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 ## Priority Framework
@@ -232,6 +232,8 @@ audit workflow). Quick-reference for this audit:
 
 ## See also
 
+- [[structured-data-and-schema-markup]]: what schema does and doesn't do, including the open AI-citation conflict.
+- [[canonicalization]]: how Google picks canonical URLs and how to keep signals consistent.
 - [[ahrefs-beginner-guide-technical-seo]] — prioritization framework
   (high-impact vs. medium-priority projects), four quick-win tactics, and
   AI search-specific technical risks (JS rendering, third-party blocking,
@@ -272,3 +274,11 @@ audit workflow). Quick-reference for this audit:
   analysis method in §5.
 - [[ahrefs-site-audit-study-2023]] — 1M-domain prevalence data and
   priority calibration for the common issues in §1 and §4.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[google-robots-txt-intro]]: crawl validation and robots.txt basics.
+- [[inlinks-entity-based-seo-guide]]: entity schema (`about`, `sameAs` to Wikipedia/Wikidata) in section 4.
+- [[oncrawl-xml-sitemap-optimization]]: the sitemap validation checks.

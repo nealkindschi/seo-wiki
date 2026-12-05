@@ -32,7 +32,7 @@ Per [[oncrawl-xml-sitemap-optimization]]. Ensure your sitemaps maximize crawl ef
 ### 4. Exclude canonicalized URLs
 - [ ] Don't sitemap pages with `rel="canonical"` pointing elsewhere
 - [ ] Sitemap only the canonical version of URL clusters
-- [ ] Remove self-referential canonicals or redirect chains
+- [ ] Exclude URLs that redirect or sit in redirect chains (per [[oncrawl-xml-sitemap-optimization]]). A page whose canonical points at itself is a canonical page and belongs in the sitemap
 - [ ] Let Google discover alternate versions via link-following; sitemaps should point to canonical targets only
 
 ### 5. Follow XML protocol
@@ -79,6 +79,7 @@ Per Google's own analysis, sitemaps drive ~20% of URL discovery. The other 80% c
 
 ## Related pages
 
+- [[canonicalization]]: sitemap inclusion as a canonical signal.
 - [[oncrawl-xml-sitemap-optimization]] — the source this checklist is
   built from.
 - [[google-sitemaps-overview]] — Strategic role of sitemaps, metadata types, when to create

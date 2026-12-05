@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo]
-updated: 2026-07-07
+updated: 2026-12-05
 ---
 
 # Traditional SEO Ranking Factors
@@ -85,9 +85,16 @@ widely live).
 
 ## See also
 
+- [[structured-data-and-schema-markup]]: schema beyond ranking (rich results, entities, AI).
 - [[classic-seo-ranking-factors]] — the actionable playbook version of
   this data.
 - [[ai-visibility-correlation-factors]] — the AI-citation-era equivalent
   study, useful for the classic-vs-AI comparison above.
 - [[e-e-a-t-and-page-quality]] — the qualitative framework this study's
   reviews/trust findings independently confirm.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[google-links-crawlable]]: links and anchor text as signals Google can read.

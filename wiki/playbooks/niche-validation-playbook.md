@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-10-25
+updated: 2026-12-05
 ---
 
 # Niche Validation Playbook
@@ -92,3 +92,9 @@ in [[diggity-empire-flippers-affiliate-niches]].
 
 - [[niche-selection-and-validation]], [[keyword-research]],
   [[seo-competitive-analysis]], [[topic-cluster-strategy]].
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[semrush-niche-driven-seo]]: the audience-research and competitor-monitoring steps.
