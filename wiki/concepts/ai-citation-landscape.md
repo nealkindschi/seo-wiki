@@ -281,6 +281,17 @@ mention-only tracking undercounts source influence (and citation-only
 tracking undercounts recommendation). Vendor-reported; methodology not
 visible in the secondary writeup.
 
+**Own-domain citation and mention move together, mostly (Aiso, Sept
+2026)**: per [[aiso-stage-model-brand-visibility-2026]] (34,960
+unbranded GPT/Gemini runs, vendor author), an own-domain citation
+was associated with a brand mention 49% (GPT) and 58% (Gemini) of the
+time, against about 3% with no live evidence. So roughly half of GPT's
+own-domain citations still didn't name the brand. That is the same
+direction as Semrush's "citations without names", at a smaller gap.
+Separately, established competitors were named in 30 of 40 ChatGPT
+runs that produced no citations at all. The full stage breakdown is
+on [[ai-visibility-stage-model]].
+
 ## Retrieval rank as the primary citation gatekeeper
 
 Per [[airops-fan-out-effect-2026]] (16,851 queries, 353,799 pages
@@ -340,6 +351,13 @@ segmented by reference type rather than treated as one aggregate pool:
   [[peec-ai-chatgpt-query-fanouts-2026]]'s claim that content should
   target the engine's hidden fanout sub-questions, not just the
   surface-level prompt.
+- **Qualifier (different question):** [[aiso-stage-model-brand-visibility-2026]]
+  found a lexical (BM25) prompt-to-page match score barely predicted
+  whether a brand's own domain got cited by GPT at all (AUC 0.545).
+  It did better for Gemini (0.641). Relevance helps *within* a
+  retrieval set (Ahrefs). Whether your domain enters that set is a
+  separate, engine-specific exposure problem. Lexical scoring may also
+  understate semantic match.
 - **Natural-language URL slugs correlate with higher citation**:
   89.78% vs. 81.11% for non-natural-language URLs.
 - **Caveat on "cited ÷ retrieved" rates:**
@@ -641,6 +659,12 @@ publishers whose pages users would encounter by scrolling past it."
     figure from a vendor, and the authors themselves say it holds only
     for that panel. Still **unresolved**, but the lean toward
     "top-10 is far from sufficient" is stronger.
+  - Anecdotal support, ChatGPT/Bing (2026-12-05):
+    [[aiso-stage-model-brand-visibility-2026]] reports a brand page
+    ranking in Bing's top 30 for a prompt where ChatGPT mentioned the
+    brand in 0 of 10 runs ("direct rank creates an opportunity; it
+    does not determine the composed answer"). It is one prompt and a
+    different engine, and it doesn't change the lean.
 
 - **Claim**: optimal content age for AI citation.
   - Supported by: [[airops-fan-out-effect-2026]] (via
@@ -679,6 +703,17 @@ publishers whose pages users would encounter by scrolling past it."
     look fresh therefore reaches AI search indexes weeks after Google's.
     Any measured "freshness preference" in AI citations is filtered
     through that lag. See [[ai-crawl-reach-and-refetch]].
+  - Context added 2026-12-05 (not a new side):
+    [[baidu-answer-oriented-context-construction-2026]] describes a
+    production AI search engine (Baidu) that scores **content time**
+    (when the described state applied) against a per-query expiry
+    boundary, not publication date. It demotes freshly published pages
+    about stale states and promotes older pages that are still valid.
+    If other engines do anything similar, "freshness" in AI citation
+    studies partly measures whether the content is still valid, and
+    measured age curves would vary by how fast each topic's facts
+    expire. That fits the vertical-dependence lean above. See
+    [[ai-search-context-construction]].
 
 - **Claim**: "cited ÷ retrieved" citation rates for ChatGPT measure
   how often ChatGPT cites what it retrieves.
@@ -729,6 +764,33 @@ publishers whose pages users would encounter by scrolling past it."
     any ChatGPT Reddit-share number as time- and panel-specific.
     Flagged as **unresolved**; check the underlying Promptwatch/Qwairy
     and Semrush data before citing a figure.
+
+- **Claim**: unique, uncorroborated data points (original statistics,
+  proprietary benchmarks) help a page get cited in AI answers.
+  - Supported by: [[similarweb-how-to-be-the-brand-ai-recommends-2026]]
+    ("unique data points not found elsewhere" as a citation signal)
+    and [[growth-memo-why-most-original-data-never-gets-cited]]
+    (primary research earned 3.3× citation density, mostly
+    benchmarks). Both are observational studies of ChatGPT/Google-era
+    citations.
+  - Contradicted by (design, not outcome data):
+    [[baidu-answer-oriented-context-construction-2026]] (2026-09-23).
+    Baidu's production AI Search splits answer-relevant factual
+    claims out of each document and checks them against external
+    evidence. A document with any **unresolved** claim (not
+    corroborated, not contradicted) is filtered. A brand-new
+    proprietary statistic nobody else has published is, by
+    construction, unresolved.
+  - **Current best guess**: probably engine-specific and partly a
+    framing difference. The supporting studies measure Western
+    engines; Baidu is one Chinese engine's published design, and its
+    own case studies don't test original-research pages. The two
+    can also coexist: data gets cited once it is *independently
+    repeated*, which matches the Growth Memo finding that aggregators
+    who repackage research often capture the citation. Practical
+    hedge: publish original data with visible methodology *and* seek
+    third-party coverage so the claim becomes corroborable. Flagged as
+    **unresolved**.
 
 ## Conflicting Evidence — resolved
 

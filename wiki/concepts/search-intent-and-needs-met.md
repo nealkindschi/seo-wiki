@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-07-07
+updated: 2026-12-05
 ---
 
 # Search Intent and Needs Met
@@ -67,7 +67,8 @@ technically "meet" a need if nothing better is available for that
 specific interpretation.
 
 ## See also
-
+- [[good-abandonment-and-search-success-metrics]] — how Microsoft
+  measures whether a search met the need when no click happens.
 - [[e-e-a-t-and-page-quality]] — the companion page-quality framework.
 - [[geo-content-optimization-tactics]] — Know-Simple-style answer
   structuring as an actionable tactic.

@@ -649,6 +649,10 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 
 [[lumar-geo-diagnostic-checklist]] · created [[geo-diagnostic-checklist]]
 
+## 2026-09-19 — Aiso publishes a fitted stage model of AI brand visibility: own-domain exposure associated with ~3%→~50% GPT/Gemini mention rates; commercial prompts trigger ChatGPT search 78% vs 4% informational
+
+[[aiso-stage-model-brand-visibility-2026]] · created [[ai-visibility-stage-model]]
+
 ## 2026-09-20 — DEJAN publishes claimed Google AI Mode response tags (unverified)
 
 [[dejan-ai-mode-tags-2026]] · created [[ai-mode-response-markup]]
@@ -656,6 +660,10 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 ## 2026-09-23 — Detailed publishes 28-day ChatGPT / AI Overviews answer-volatility study
 
 [[detailed-ai-volatility-2026]] · created [[ai-answer-volatility]]
+
+## 2026-09-23 — Baidu details its production AI Search context pipeline: Answer Support ranking, source/content-time/claim-verification trust gates, context organization (arXiv v3)
+
+[[baidu-answer-oriented-context-construction-2026]] · created [[ai-search-context-construction]]
 
 ## 2026-09-24 — DEJAN publishes "Fanout Vectors", a reproduction of Google's vector fanout research
 
@@ -685,10 +693,13 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 
 [[dejan-google-store-alt-text-2026]] · updated [[image-seo-checklist]]
 
+## 2026-11-01 — Microsoft publishes Session Success Rate: 53% of no-click search queries are "good abandonment"; metric used across ~4,000 search experiments
+
+[[microsoft-good-abandonment-session-success-rate-2026]] · created [[good-abandonment-and-search-success-metrics]]
+
 ## 2026-11-09 — Growth Memo publishes Wynter survey of how 200 software buyers use AI
 
 [[growth-memo-how-software-buyers-use-ai-2026]] · created [[ai-assisted-b2b-buying-journey]]
-
 
 ## 2026-11-10 — November 2026 core update begins
 

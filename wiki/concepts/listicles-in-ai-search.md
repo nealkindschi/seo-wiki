@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-11-06
+updated: 2026-12-05
 ---
 
 # Listicles in AI Search
@@ -125,6 +125,16 @@ measures a narrower, newer failure mode layered on top — whether a
 citation converts to an actual *recommendation* — plus organic-
 visibility-level countermeasures that a citation-rate metric wouldn't
 capture. Both can be true simultaneously over the same window.
+
+**How this squares with Aiso's ~10× effect**:
+[[aiso-stage-model-brand-visibility-2026]] found an own-domain
+citation associated with a roughly tenfold higher brand-mention rate
+on GPT and Gemini. That is not a contradiction. Aiso pools all
+own-domain citations for unbranded prompts on GPT/Gemini. SEJ's 69%
+failure rate is a narrow slice: self-ranked "best of" listicles on
+Google AI Overviews, where the cited page itself names competitors.
+Aiso's large panel also shows the gap: about half of GPT's
+own-domain citations (51%) came without a brand mention.
 
 ## Practical synthesis
 

@@ -137,6 +137,12 @@ a measurable axis), not data dumps or narrative-buried stats.
 - **Don't gate it.** Proprietary data behind a lead-gen form can't be
   crawled/cited — if citation is the goal, publish the benchmark
   itself openly, even if a deeper report stays gated.
+- **Make it corroborable.** At least one production AI engine
+  (Baidu) filters documents whose answer-relevant factual claims
+  can't be verified externally
+  ([[baidu-answer-oriented-context-construction-2026]]). Pair original
+  data with visible methodology and third-party coverage. Unresolved
+  tension, see [[ai-citation-landscape]] § Conflicting Evidence.
 
 ## Optimize for absorption, not just citation count
 
@@ -399,6 +405,14 @@ partially consistent with the above. See
 resolved, don't apply a single universal freshness curve — check
 whether your content type more closely resembles a search-result page
 or a news article.
+
+**Content time, not publish date** (2026-12-05): Baidu's production AI
+Search judges freshness by *when the described state applied*, using a
+per-query expiry boundary
+([[baidu-answer-oriented-context-construction-2026]]). Re-dating a page
+without changing the facts would not pass that check. Update the
+content, label effective dates and versions, and leave
+still-accurate older pages alone. See [[ai-context-readiness-checklist]].
 
 ## Authority-building caveat (unresolved conflict)
 
@@ -1004,6 +1018,19 @@ Tier 1 list blindly:
       ~1,000 words)?
 - [ ] Was each edit tested against the page's real competitors, not
       assumed to help?
+
+## Related: how an AI engine filters and assembles context
+
+[[ai-search-context-construction]] describes what Baidu's AI Search
+checks after retrieval:
+
+- **Answer support:** does the page contribute facts or premises?
+- **Trust gates:** source/domain alignment, content time, and claim
+  corroboration.
+- **Context organization:** extraction, and merging of duplicate
+  information across pages.
+
+Actionable version: [[ai-context-readiness-checklist]].
 
 ## Related: how AI systems judge relevance
 

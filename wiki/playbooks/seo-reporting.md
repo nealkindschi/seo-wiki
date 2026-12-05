@@ -64,6 +64,11 @@ performance → technical health status → recommended actions.
 - End on actionable positives and next steps, not just a list of
   problems.
 - Use data visualizations to simplify complex or multi-metric sections.
+- Don't present lower CTR on AI-answer-heavy queries as failure on its
+  own. Search engines now count on-page answer consumption ("good
+  abandonment") as success. Pair CTR with impressions, AI mentions,
+  and branded-search lift. See
+  [[good-abandonment-and-search-success-metrics]].
 
 ## Automation
 

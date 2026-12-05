@@ -118,6 +118,33 @@ All three trigger an automatic **Lowest** rating:
   unrelated, often monetized content that exploits the domain's inherited
   trust/reputation.
 
+## How one AI search engine operationalizes source trust (Baidu)
+
+[[baidu-answer-oriented-context-construction-2026]] publishes the
+source check its AI Search applies before a document reaches the
+answer model. It is not Google, but it is a concrete version of the
+same idea:
+
+- **Government and enterprise sites pass automatically.**
+- **Individual creators pass only with full domain alignment** to the
+  query (29-domain taxonomy) **and** a passing producer profile:
+  identity and verification, credentials, publishing history and
+  representative content, audience and engagement, and cadence and
+  behavior.
+- Example: a long-running smartphone reviewer with a large audience
+  passes for "Is the iPhone 16 Pro worth buying?" despite a low
+  site-category authority grade. Allowing that kind of specialist
+  improved the answer pass rate by 5.2pp.
+- **Trust is a gate, not a blend.** Source, temporal and claim
+  checks are all pass/fail, and failing one filters the document. In
+  that system, trust can't be "averaged up" with good content.
+
+Takeaway: topical specialization plus a visible, consistent author
+footprint is what an AI engine can check mechanically. That is
+Experience and Expertise made measurable. See
+[[ai-search-context-construction]] and
+[[ai-context-readiness-checklist]].
+
 ## See also
 
 - [[how-google-search-works]] — the technical crawl/index/serve pipeline

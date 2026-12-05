@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-09-10
+updated: 2026-12-05
 ---
 
 # LLM-as-Judge Behavioral Grounding
@@ -107,7 +107,9 @@ this wiki's domain:
   stated limitations.
 
 ## See also
-
+- [[good-abandonment-and-search-success-metrics]] — Microsoft's
+  human-grounded success metric for search A/B tests (good
+  abandonment).
 - [[ai-citation-landscape]] — empirical patterns in what AI answer
   engines actually cite; this page's mechanism is a plausible
   contributor to why citation behavior isn't purely semantic.
