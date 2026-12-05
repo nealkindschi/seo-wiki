@@ -1664,3 +1664,19 @@ Saved PDF + text to `raw/studies/microsoft-good-abandonment-session-success-rate
 ## [2026-12-05] conflict | Uncorroborated unique data and AI citation
 
 [[similarweb-how-to-be-the-brand-ai-recommends-2026]] and [[growth-memo-why-most-original-data-never-gets-cited]] treat unique/original data as a citation driver; [[baidu-answer-oriented-context-construction-2026]]'s production pipeline filters documents with any unresolved (uncorroborated) answer-relevant claim. Leaning: engine-specific, and the two can coexist once data is independently repeated; hedge by pairing original data with third-party coverage. Unresolved; logged on [[ai-citation-landscape]].
+
+## [2026-12-05] ingest | Chen, Wang, Chen, Koudas — "Generative Engine Optimization: How to Dominate AI Search" (arXiv 2509.08919)
+
+Checked first: only cited in other raw papers' references, never ingested. Saved HTML + text to `raw/studies/chen-koudas-geo-dominate-ai-search-2025.*`. Created [[chen-koudas-geo-dominate-ai-search-2025]] and the concept [[ai-source-selection-biases]]. Updated [[ai-citation-landscape]] (Brand/Earned/Social mix by engine, intent and language; freshness context), [[reddit-and-community-sources-in-ai-search]], [[geo-content-optimization-tactics]] (multilingual earned authority; justification content; schema recommendation flagged as untested), [[digital-pr-strategy]], [[ai-answer-volatility]], [[generative-engine-optimization]]. 2025 API versions, ranking-style prompts, no significance tests.
+
+## [2026-12-05] conflict | Perplexity/Gemini UGC share
+
+[[brightedge-ai-search-same-brands-different-sources]] has UGC at 1.5% (Perplexity) and 0.2% (Gemini) of citations; [[chen-koudas-geo-dominate-ai-search-2025]] has Social at 17–24% (Perplexity, mostly YouTube) and 11–13% (Gemini) on product ranking prompts. Leaning: panel/period/API differences; both agree ChatGPT and Claude are most UGC-averse. Unresolved; logged on [[ai-citation-landscape]].
+
+## [2026-12-05] ingest | Jin, Liu, Li, Malik, Zhang — "SourceBench: Can AI Answers Reference Quality Web Sources?" (arXiv 2602.16942)
+
+Saved HTML + text to `raw/studies/sourcebench-ai-answer-source-quality-2026.*`. Created [[sourcebench-ai-answer-source-quality-2026]]. Updated [[e-e-a-t-and-page-quality]] (eight-rubric accountability section), [[ai-source-selection-biases]], [[ai-citation-landscape]] (AI-vs-Google overlap; freshness independence as context on the freshness conflict), [[geo-content-optimization-tactics]] checklist. Corresponding author affiliated with GenseeAI, which ranks well in the study; 100 queries.
+
+## [2026-12-05] ingest | Smirnov — "Exploring LLM biases to manipulate AI search overview" (arXiv 2605.00012)
+
+Saved HTML + text to `raw/studies/smirnov-llm-overview-bias-manipulation-2026.*`. Created [[smirnov-llm-overview-bias-manipulation-2026]]. Fed [[ai-source-selection-biases]] (comparative selection, length bias, URL weighting by model, context poisoning), [[geo-content-optimization-tactics]] ("Win the comparison, not an absolute score"), [[ai-answer-volatility]], [[ai-citation-landscape]]. Simplified snippet-only selection task with small GPT models; attack results anecdotal. No conflicts.

@@ -318,3 +318,4 @@ Sources that fed this page but aren't cited inline above:
 - [[seerinteractive-aio-ctr-impact-2026-update]]: the click economics that make citation worth pursuing.
 - [[semrush-optimize-for-agentic-web]]: the agentic-web sibling domain.
 - [[sparktoro-influence-happens-everywhere-2026]]: the scale check on AI traffic versus other channels.
+- [[chen-koudas-geo-dominate-ai-search-2025]]: University of Toronto comparison of AI engines vs Google (Sept 2025). It concludes that technical SEO is necessary but not sufficient, which agrees with the stage-based reading under Conflicting Evidence.

@@ -254,6 +254,9 @@ Backfilled during the 2026-09-04 lint.
 
 [[google-search-status-dashboard-history]]. Duration: 26 days, 15 hours.
 
+## 2025-09-10 — University of Toronto publishes "Generative Engine Optimization: How to Dominate AI Search": AI engines cite earned media far more than Google, barely cite social (except Perplexity/Gemini), diverge by language, and default to big brands
+[[chen-koudas-geo-dominate-ai-search-2025]] · created [[ai-source-selection-biases]]; updated [[ai-citation-landscape]]
+
 ## 2025-09-11 — Google publishes Search Quality Rater Guidelines (this edition)
 
 [[google-search-quality-evaluator-guidelines-2025-09]] · established
@@ -324,6 +327,9 @@ newer tools (e.g. Prisma 79%→0%, Drizzle 21%→100%).
 
 [[google-search-status-dashboard-history]]. Duration: 21 days, 17 hours. Only Discover-specific update in the dashboard's history.
 
+## 2026-02-18 — UCSD/GenseeAI publish SourceBench: GPT-5 cites the most accountable sources; only 16% of them are in Google's top results; freshness is independent of other quality signals
+[[sourcebench-ai-answer-source-quality-2026]] · updated [[e-e-a-t-and-page-quality]] and [[ai-source-selection-biases]]
+
 ## 2026-03 — Amplifying publishes "Codex vs Claude Code: AI Agent Tool Selection Study"
 
 [[amplifying-codex-vs-claude-code-picks-2026]] · updated
@@ -373,6 +379,9 @@ lint.
 ## 2026-03-27 — March 2026 core update
 
 [[google-search-status-dashboard-history]]. Duration: 12 days, 4 hours.
+
+## 2026-03-30 — "Exploring LLM biases to manipulate AI search overview" (Smirnov): simulated overview source selection is biased and comparative; RL snippet rewrites raise selection on small GPT models but not gpt-5-mini; context poisoning via a competitor snippet shown
+[[smirnov-llm-overview-bias-manipulation-2026]] · updated [[ai-source-selection-biases]]
 
 ## 2026-04-05 — Princeton publishes "Commercial Persuasion in AI-Mediated Conversations": LLM chat interfaces nearly triple sponsored-product selection vs. traditional search, mostly via disparaging alternatives; disclosure labels largely ineffective at helping users detect it
 [[princeton-commercial-persuasion-ai-conversations-2026]] · new concept [[ai-mediated-commercial-persuasion]]

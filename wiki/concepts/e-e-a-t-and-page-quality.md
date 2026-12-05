@@ -145,6 +145,32 @@ Experience and Expertise made measurable. See
 [[ai-search-context-construction]] and
 [[ai-context-readiness-checklist]].
 
+## Accountability signals in AI-cited sources (SourceBench)
+
+[[sourcebench-ai-answer-source-quality-2026]] scored 3,996 pages cited
+by 12 AI and search systems on eight rubrics. Five map closely onto
+E-E-A-T and the Page Quality guidelines:
+
+- **Ownership accountability:** owner, funding and contact info are
+  transparent.
+- **Author accountability:** named author with verifiable
+  credentials.
+- **Domain authority:** established reputation.
+- **Factual accuracy:** verifiable claims, cited, primary sources
+  preferred.
+- **Neutrality:** no single agenda pushed.
+
+The other three are content relevance, freshness, and **layout
+clarity** (ads, overlays and scraped fragments penalised).
+
+The best-scoring system, GPT-5, won mainly on ownership, author and
+domain accountability. It seems to prefer the more accountable source
+when content is comparable. Ownership transparency and domain
+authority were the most correlated pair. Freshness was unrelated to
+the rest. Practical reading: About/ownership pages, author bios and
+clean layout help a page get picked by at least some engines, on top
+of their role for Google's raters. See [[ai-source-selection-biases]].
+
 ## See also
 
 - [[how-google-search-works]] — the technical crawl/index/serve pipeline
@@ -178,3 +204,4 @@ Sources that fed this page but aren't cited inline above:
 
 - [[google-how-search-works]]: defines the crawl/index/serve basics that page quality sits on.
 - [[semrush-ranking-factors-study-2024]]: independent correlation data supporting quality signals.
+- [[sourcebench-ai-answer-source-quality-2026]]: AI-cited source quality scored on accountability rubrics (also inline above).

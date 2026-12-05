@@ -37,6 +37,19 @@ prompts, ChatGPT and Google AI Overviews, 70k+ responses).
   [[ai-citation-landscape]].
 - **Mixes still drift over weeks.** AIO video citations fell from ~14%
   to ~8% within the 28 days, so a source-mix snapshot can go stale fast.
+- **Language moves sources more than wording does.** Per
+  [[chen-koudas-geo-dominate-ai-search-2025]], translating a prompt
+  changed cited domains far more than seven kinds of paraphrase. Brand
+  lists stayed more stable than domain lists under both. GPT swapped
+  to almost entirely different local-language sites, and Claude reused
+  the same English domains. AI engines were steadier across
+  paraphrases than Google. Track each language as its own panel. A
+  paraphrase set mainly tests citation stability, not brand stability.
+- **Some sources win regardless of noise.** In a simulated overview
+  ([[smirnov-llm-overview-bias-manipulation-2026]]), the same result
+  was cited in all 7 reruns (temperature, order shuffles, prompt
+  rewording, model swap) for 48 of 90 queries. That's the selection-side
+  version of the stable core above. See [[ai-source-selection-biases]].
 
 ## How much of the churn is real?
 
