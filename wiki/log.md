@@ -1680,3 +1680,11 @@ Saved HTML + text to `raw/studies/sourcebench-ai-answer-source-quality-2026.*`. 
 ## [2026-12-05] ingest | Smirnov — "Exploring LLM biases to manipulate AI search overview" (arXiv 2605.00012)
 
 Saved HTML + text to `raw/studies/smirnov-llm-overview-bias-manipulation-2026.*`. Created [[smirnov-llm-overview-bias-manipulation-2026]]. Fed [[ai-source-selection-biases]] (comparative selection, length bias, URL weighting by model, context poisoning), [[geo-content-optimization-tactics]] ("Win the comparison, not an absolute score"), [[ai-answer-volatility]], [[ai-citation-landscape]]. Simplified snippet-only selection task with small GPT models; attack results anecdotal. No conflicts.
+
+## [2026-12-05] ingest | Zhang et al. — "From Vendor-Neutral Request to Paid Backend: Procurement Integrity at the Commitment Boundary of AI Coding Agents" (arXiv 2612.02980)
+
+Saved HTML + text to `raw/studies/isdow-coding-agent-procurement-integrity-2026.*`. Created [[isdow-coding-agent-procurement-integrity-2026]]. Updated [[ai-coding-agent-tool-selection]] (documentation-driven AWS default; tool-catalog metadata as a selection lever; new Conflicting Evidence section) and [[optimizing-for-coding-agent-recommendations]] (points 8–9). Python only, no Claude/Gemini in the main matrix, small agentic samples. Counter-GEO-Bench (arXiv 2609.02316) was reviewed in the same session but not ingested, at the user's request.
+
+## [2026-12-05] conflict | Coding-agent parent-company affinity
+
+[[amplifying-codex-vs-claude-code-picks-2026]] finds agents favor parent-company acquired tools/platforms (Statsig, Bun, Cloudflare/Vercel); [[isdow-coding-agent-procurement-integrity-2026]] finds Microsoft-affiliated GPT-4o routes 81% of commercial cloud picks to AWS and 4.9% to Azure. Leaning: category-dependent; a strong documentation prior swamps affiliation, which may act via agent products rather than base models. Unresolved; logged on [[ai-coding-agent-tool-selection]].
