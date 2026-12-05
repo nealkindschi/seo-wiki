@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-11-06
+updated: 2026-12-05
 ---
 
 # AI Citation Landscape
@@ -342,6 +342,13 @@ segmented by reference type rather than treated as one aggregate pool:
   surface-level prompt.
 - **Natural-language URL slugs correlate with higher citation**:
   89.78% vs. 81.11% for non-natural-language URLs.
+- **Caveat on "cited ÷ retrieved" rates:**
+  [[elementera-measuring-ai-search-visibility-2026]] found that on
+  ChatGPT's consumer interface (scraped via DataForSEO, July 2026), the
+  exposed search-results field barely overlapped the cited sources (5
+  of 604 cited URLs). The rendered list behaves like attribution
+  written with the answer, not a retrieval pool. See Conflicting
+  Evidence below.
 
 ## Perplexity and semantic homogeneity as a citation mechanism
 
@@ -624,6 +631,16 @@ publishers whose pages users would encounter by scrolling past it."
     citation, and the "~76% comes from the top 10" figure is an
     upper bound that does not generalize across query mixes.** Flagged
     as **unresolved** — neither source replicates the other's corpus.
+  - Additional support for the contradicting side (2026-12-05):
+    [[elementera-measuring-ai-search-visibility-2026]] (2026-11-26)
+    reports that across a non-branded US commercial panel (five
+    verticals, July 2026), more than half of the domains AI Overviews
+    cited were absent from the same SERP's organic top 10. That is
+    commercial, not trending, queries, which weakens the "query-mix
+    difference" explanation somewhat. It is a pooled domain-level
+    figure from a vendor, and the authors themselves say it holds only
+    for that panel. Still **unresolved**, but the lean toward
+    "top-10 is far from sufficient" is stronger.
 
 - **Claim**: optimal content age for AI citation.
   - Supported by: [[airops-fan-out-effect-2026]] (via
@@ -655,6 +672,39 @@ publishers whose pages users would encounter by scrolling past it."
   since neither source directly tests the other's segmentation; until
   resolved, treat freshness guidance as vertical/source-type-dependent
   rather than a single universal age curve.
+  - Context added 2026-12-05 (not a new side of the conflict):
+    [[prerender-ai-crawler-refetch-times-2026]] measured a median of
+    28 days for OAI-SearchBot to refetch a page, more than 90 for
+    PerplexityBot, and 46–66 for ClaudeBot and GPTBot. An update made to
+    look fresh therefore reaches AI search indexes weeks after Google's.
+    Any measured "freshness preference" in AI citations is filtered
+    through that lag. See [[ai-crawl-reach-and-refetch]].
+
+- **Claim**: "cited ÷ retrieved" citation rates for ChatGPT measure
+  how often ChatGPT cites what it retrieves.
+  - Supported by: [[ahrefs-why-chatgpt-cites-pages-2026]] (2026-04-15)
+    — ChatGPT cites about 50% of retrieved URLs, with per-source-type
+    citation rates (Search 88%, Reddit 1.9%) and cited-vs-non-cited
+    comparisons inside a retrieval set (1.4M prompts, Feb 2025).
+  - Contradicted by: [[elementera-measuring-ai-search-visibility-2026]]
+    (2026-11-26) — on ChatGPT's consumer interface (DataForSEO
+    scraper, web search forced, July 2026), the exposed
+    `search_results` field and the cited `sources` field were nearly
+    disjoint: 5 of 604 cited URLs appeared among 1,481 exposed results.
+    So that field is not a pool the citations were selected from, and a
+    ratio of the two isn't a conditional citation rate. On Perplexity
+    and Gemini, the candidate and cited fields were identical.
+  - **Current best guess**: different capture paths. Ahrefs' "retrieval
+    set" (with its `ref_type` labels) probably comes from a different
+    payload and model version (Feb 2025, ChatGPT 5.2) than Elementera's
+    scraped fields (gpt-5-5), and Ahrefs' set may really contain its
+    citations. Elementera's broader point still applies to any such
+    study: unless the "retrieved" field is shown to contain every cited
+    source, cited-vs-non-cited comparisons condition on a list the
+    answer itself shaped, and can be biased in ways more data won't
+    fix. Keep using Ahrefs' directional findings (semantic relevance,
+    Reddit as background), but treat the exact rates as specific to
+    that capture path. Flagged as **unresolved**.
 
 - **Claim**: Reddit's share of ChatGPT citations/responses collapsed
   in a single platform change, and the pre-change source mix is dated.

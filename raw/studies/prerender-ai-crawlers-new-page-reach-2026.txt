@@ -1,0 +1,1629 @@
+How soon AI crawlers fetch new pages: a paired comparison with
+Googlebot
+AI crawlers fetch less of every site, not later: a new page they miss in its first month mostly stays missed
+Jens E. d’Hondt, PhD∗
+
+Joe Walsh
+
+jens@prerender.io
+Prerender.io
+
+Prerender.io
+
+arXiv:2612.05157v1 [cs.DB] 3 Dec 2026
+
+Abstract
+A new page on a website, such as a product or an article, can enter an AI
+system’s own index or training corpus only after the system’s crawler has
+fetched it. How AI crawlers find and choose pages is undocumented, and
+the only published measurement of how soon they fetch new pages covers
+a single website. In this work, we measure whether and when eight AI
+crawlers and two search crawlers fetch a site’s new pages, using a KaplanMeier analysis of the time to first fetch, paired with smartphone Googlebot
+on the same pages, on 2,677 Prerender customer accounts from February
+2025 to September 2026. Within 30 days, the AI search crawlers reach 28 to
+47% of the new pages on the median site and the training crawlers 31 to 65%,
+against 80 to 97% for Googlebot on the same pages, and the user-triggered
+fetcher ChatGPT-User reaches 22%. Most of what a crawler reaches, it
+reaches on the first day; by day 180 it adds 12 to 17 points, but the gap
+to Googlebot remains. The gap is not specific to new pages: each crawler
+reaches a site’s established pages about as often as its new ones, it favors
+the pages Googlebot fetches most, and its reach does not grow on the same
+sites over 20 months. A bootstrap and a sign test over accounts find every
+gap significant. We conclude that AI crawlers fetch a smaller share of each
+site, chosen by importance, rather than reaching new pages late. Therefore,
+a page that is not among a site’s most-fetched pages may stay out of an AI
+system’s own index for months, while Google has it within days.
+
+1
+
+Introduction
+
+Prerender renders JavaScript pages for crawlers. When a crawler
+requests a page from a customer’s site, the customer’s integration
+forwards the request to Prerender, which returns a rendered copy
+and logs which crawler asked for which page on which day. These
+crawlers feed different systems: a search engine’s index [5, 21], the
+corpus on which a language model is trained [20], or the index and
+live lookups behind an AI answer engine such as ChatGPT search
+or Perplexity, which retrieves pages to ground its answers [18].
+A system can only hold a page its crawler has fetched. When a
+shop adds a product or a publisher posts an article, the new page
+is absent from every system whose crawler has not yet fetched
+it. How soon each crawler fetches a new page, and whether it
+fetches it at all, therefore decides how soon the page can appear
+in the system behind it. Search engines have long ordered their
+crawling to find valuable new content quickly within a limited
+budget [23], but the AI operators, which started crawling the web
+only in recent years, do not document how their crawlers find and
+choose pages [2, 24, 25].
+To illustrate, consider a shop that publishes the page of a new
+running shoe. On the median customer site, Googlebot fetches 94%
+of such new pages within 30 days, while OAI-SearchBot, which
+builds the index behind ChatGPT’s search, fetches 39% of the same
+pages (Figure 1). A shopper who asks ChatGPT for running shoes of
+∗ Corresponding author.
+
+crawler
+
+Googlebot, same pages
+
+SEARCH
+
+Bingbot
+Applebot
+OAI-SearchBot
+PerplexityBot
+TRAINING
+
+ClaudeBot
+Amazonbot
+Meta-ExternalAgent
+GPTBot
+Bytespider
+USER
+
+ChatGPT-User
+0
+
+20
+
+40
+
+60
+
+80
+
+100
+
+New pages reached in 30 days (%)
+
+Figure 1: Within 30 days, every AI crawler reaches fewer of a
+site’s new pages than Googlebot does on the same pages, from
+22% for ChatGPT-User to 65% for ClaudeBot; Bingbot keeps
+pace with Googlebot. For each crawler (blue), the share of
+new pages it fetched within 30 days of the first day on which
+either it or Googlebot fetched the page, and Googlebot’s share
+of the same pages (green), on the median account; crawlers
+grouped by kind (Section 2). New pages from February 2025
+to September 2026, on 2,677 accounts; crawlers as named by
+their user agent.
+that kind is answered from ChatGPT’s index, and in most cases the
+new shoe is not in it. Half a year later, OAI-SearchBot has fetched
+56% of these pages: the shoe that was missing after a month is,
+more often than not, still missing.
+Published measurements of AI crawlers do not answer this question. They fall short in at least one of the following ways: (a)
+they count requests or distinct pages over a vendor’s whole network [4, 9, 27], which says how much a crawler fetches but not
+whether it fetches a given site’s new pages, (b) the one measurement of first fetches of new pages covers a single website over
+three days [26], or, (c) they report “AI crawlers” as one group [16],
+although a training crawler, a search crawler and a fetcher that
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+runs when a user asks have different reasons to fetch a page. This
+leads us to the research question of this paper:
+Which share of a site’s new pages does each AI crawler
+fetch, how soon, and why does it miss the others?
+In this work, we measure the time from a page’s first appearance
+in our data to each crawler’s first fetch, for ten crawlers (eight
+of them AI crawlers), against smartphone Googlebot on the same
+pages. A new page is a URL the crawlers have not fetched before,
+such as a product just added to a shop. A page whose content
+changed under a URL the crawlers already hold, such as a product
+whose price was updated, is not new: how soon crawlers fetch
+such a page again is a different question, which our companion
+study answers [10]. Our measurement differs from existing work in
+two ways. First, it pairs each crawler with Googlebot on the same
+domain and the same pages, so that both meet a site of the same
+size and the same new pages, and it starts the clock on the first day
+on which either crawler of the pair fetched the page, so that neither
+crawler is favored by construction. Second, it follows each page up
+to 31 October 2026, counting the pages not yet fetched, so that it
+can tell a crawler that reaches a page late from one that does not
+reach it at all, and it compares new pages with the site’s established
+pages, so that it can tell a crawler that misses new pages from one
+that fetches few pages of any kind.
+We start by discussing how crawlers find pages, our definitions
+and related work in Section 2. Then, we present our contributions:
+• We define the time to first fetch of a new page, pairwise against
+Googlebot, and estimate it with the Kaplan-Meier estimator over
+accounts (Section 3).
+• We show that within 30 days the AI search crawlers reach 28 to
+47% of a site’s new pages and the training crawlers 31 to 65%,
+against 80 to 97% for Googlebot, that ChatGPT-User reaches 22%,
+and that a crawler reaches most of its pages on the first day and
+adds 12 to 17 points by day 180 (Sections 4.1 and 4.2).
+• We show that the AI crawlers miss new pages because they fetch
+a smaller share of each site, not because they fail to discover
+them: each crawler reaches established pages about as often
+as new ones, favors the pages Googlebot fetches most, skips
+account and checkout pages, reaches a little more where it reads
+the sitemap, and is rarely refused (Sections 4.3 and 4.4).
+• We show that the AI crawlers are not catching up with the web:
+on the same sites, their reach does not grow over 20 months
+(Section 4.5).
+
+2 Preliminaries
+2.1 How crawlers find and choose pages
+A crawler cannot fetch every page of the web, nor keep every
+fetched page current, so it fetches selectively and in a controlled
+order: its goals are to acquire valuable content quickly, eventually
+cover all worthwhile content, and keep its copies fresh, within each
+site’s rate limits [23]. Figure 2 shows the loop that the textbook
+architecture runs [21, 23]. A crawler learns of a URL in three ways:
+from the links in pages it has already fetched, from a site’s sitemaps
+and feeds, which list a site’s URLs with hints about their importance
+and how often they change, and from URLs that a site submits
+to the engine, for example through IndexNow [14] or a search
+
+engine’s webmaster tools. The discovered URLs wait in the frontier,
+a queue that a prioritizer orders by estimated page importance or
+rate of change [23]. A scheduler releases URLs from the frontier
+while respecting each site’s limits, both what the site can serve
+(politeness) and how much the crawler judges the site worth (the
+site’s crawl budget) [23]. Each fetched page is parsed, its content
+goes to the index or the training corpus, and its links go back to the
+frontier. Crawling began as a pure pull of linked pages; sitemaps
+and feeds added a push from the site’s side, and modern commercial
+crawlers combine the two [23].
+Two properties of this loop decide whether a new page is fetched.
+First, the page must be discovered, through a link, a sitemap or a
+submission. Second, it must rank high enough in the frontier to be
+fetched within the site’s budget. A crawler that has discovered a
+page but gives the site a small budget fetches only the pages it ranks
+highest, so it misses new and established pages alike. A crawler
+that does not discover new pages misses new pages in particular,
+even on a site whose established pages it fetches often.
+To illustrate, consider a shop that adds the page of a new running
+shoe on a Monday, links it from its category page and lists it in its
+sitemap. A crawler that reads the sitemap that day puts the shoe’s
+URL in its frontier (step 1 in Figure 2); its scheduler releases the
+URL if the page ranks among the pages the shop’s budget covers
+(step 2), and the page is fetched on Tuesday (step 3). A crawler that
+reads neither the sitemap nor the category page in the following
+weeks never puts the URL in its frontier, so it misses the shoe
+however large the shop’s budget, while it keeps fetching the shop’s
+established product pages, whose URLs it already holds. A crawler
+that does hold the URL but gives the shop a small budget misses the
+shoe only if it ranks below the pages the budget covers, and then
+it misses the established pages of the same rank too. Comparing a
+crawler’s reach of new pages with its reach of established pages on
+the same site therefore separates the two, and Section 4.3 does so.
+Google and Bing document that they read sitemaps and accept
+submitted URLs [6, 12, 14]. OpenAI, Anthropic and Perplexity document what each of their crawlers is for, but not how it finds URLs
+or ranks them [2, 24, 25].
+
+2.2
+
+Definitions and notation
+
+Crawler. A crawler is a program that fetches web pages on behalf
+of a system, such as a language model’s training corpus, a search
+engine’s index, or an AI answer engine that answers a user’s prompt.
+Every request a crawler sends carries a user agent, a string that
+names the crawler, for example GPTBot, and we name crawlers by
+it. Anyone can send any user agent, and our customer data hold
+no client IP addresses to check the claim, so we never state that a
+request came from GPTBot, only that it identified as GPTBot.
+Kind. A crawler’s kind is what its operator documents it is for (Table 1). A search crawler collects pages for an index that answers
+queries, a classic search engine’s or an AI answer engine’s. A training crawler collects pages for a language model’s training corpus.
+A user fetcher retrieves a page only when a user’s prompt needs
+it: OpenAI documents that ChatGPT-User is not used to crawl the
+web automatically [24]. A user fetcher has no frontier (Figure 2,
+step 5), so how many new pages it reaches says how often users
+ask about them, not how the operator crawls. Meta, Apple and
+
+How soon AI crawlers fetch new pages: a paired comparison with Googlebot
+5
+
+A user’s prompt names a
+URL (user fetcher, no frontier)
+Links in fetched pages
+
+Sitemaps and feeds
+
+2
+
+1
+
+3
+
+Frontier
+
+Scheduler
+
+URLs waiting, ordered by
+importance and change rate
+
+per-site budget
+and politeness
+
+Submitted URLs (IndexNow, webmaster tools)
+
+Fetch
+request the page
+
+4
+
+Parse
+Index or corpus
+
+extract text
+and links
+
+Figure 2: A crawler fetches only the URLs it has discovered and its scheduler lets through; a user fetcher skips both steps. (1)
+Discovered URLs wait in the frontier, ordered by estimated importance and rate of change; they come from links in pages
+already fetched, from sitemaps and feeds, and from URLs submitted to the engine. (2) A scheduler releases URLs within each
+site’s budget and politeness limits. (3) The page is fetched, (4) parsed, and stored in the index or corpus, while its links return to
+the frontier. (5) A user fetcher fetches the URL a user’s prompt names, without a frontier. After the architecture described by
+Manning et al. [21] and Olston and Najork [23].
+Amazon document more than one use for their crawler, so we class
+each by its main documented use: search for Applebot, training
+for Meta-ExternalAgent and Amazonbot. ByteDance documents
+no use for Bytespider, and we class it with the training crawlers;
+since every result is reported per crawler, its kind only decides the
+group it is listed in.
+Googlebot. Throughout, Googlebot means the smartphone Googlebot user agent (the Googlebot string that contains “Android”), the
+agent Google has crawled with since July 2024 [11]. Our companion study found that most requests sending the desktop Googlebot string are not from Google, against few for the smartphone
+string [10]. Googlebot shares its purpose with the search crawlers,
+so for them it is a fair baseline; for the training crawlers and the
+user fetcher it is a reference point, not a standard they should meet.
+Page, account and domain. A page is a URL path on a domain without its query string, so /shoes?color=red and /shoes are the same
+page. An account is one Prerender customer account, and it can
+hold several domains; a domain-month is one domain in one month.
+Fetch days. For each month, crawler and page, our data hold the
+set of days of the month on which the crawler fetched the page, in
+UTC. A fetch is any request the crawler sent for the page, whatever
+the response. Since only days are kept, the times in this paper are
+exact to the day, and several fetches on one day count as one.
+New page. A page is new to a crawler pair in month 𝑡 when neither
+the crawler nor Googlebot fetched it in any month from November
+2024, when our data start, to the month before 𝑡. The look-back
+therefore grows with 𝑡: three months for the first cohort, February
+2025, and 22 months for the last, September 2026. “New” means new
+to our logs, not newly published: an old page that neither crawler of
+the pair fetched since November 2024 counts as new, and the shorter
+look-back of the early cohorts lets more such pages in. Within new
+pages we tell apart those that none of the ten crawlers fetched
+
+before (new to all) and those that another crawler fetched first (new
+to the pair); the results pool both, since the gap to Googlebot holds
+in each (Section 4.1). A page the pair fetched in the three months
+before 𝑡 is established, and a page the pair fetched earlier but not in
+those three months is left out, since it is neither new nor part of
+the pages the pair keeps fetching.1 A page that changed, such as
+a product whose price was updated, is not new: our data hold no
+page content, so it counts as established like any other known page.
+Time to first fetch. For a new page, its anchor is the first day on
+which either the crawler or Googlebot fetched it, and each crawler’s
+time to first fetch is the number of days from the anchor to its own
+first fetch, 0 for the crawler that fetched on the anchor day. The
+anchor is pairwise on purpose: had it been the first fetch by any
+crawler, the busiest crawler would fetch most pages on day 0 by
+construction. A page the crawler has not fetched by 31 October 2026,
+the last day of our data, is censored: we only know that its time to
+first fetch is longer than the days we followed it. For an established
+page, the same definition applies with the pair’s first fetch day of
+the month as the anchor, and the next fetch on or after it.
+Kaplan-Meier estimator. Survival analysis studies how long subjects
+wait for an event when some leave the observation before it happens.
+The Kaplan-Meier estimator [15] estimates, for every waiting time
+𝑘, the share of subjects still waiting after 𝑘, counting each censored
+subject for as long as it was observed [17]. Here, a subject is a page,
+the event is the crawler’s first fetch, and one minus the estimate
+is the share of pages reached within 𝑘 days.
+1 The window is three months because that is the whole look-back of the first cohort:
+
+a longer window would hold fewer months of history in the early cohorts than in
+the late ones, so that their established pages would not be comparable. The window
+matters only where established pages are used, and Section 4.3 shows that lengthening
+it to all history leaves the comparison of new with established pages unchanged.
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+Table 1: The crawlers, by kind, with what each operator documents its crawler is for.
+Crawler
+
+Operator
+
+Kind
+
+What the operator documents
+
+OAI-SearchBot
+PerplexityBot
+Applebot
+Bingbot
+GPTBot
+ClaudeBot
+Meta-ExternalAgent
+Amazonbot
+Bytespider
+ChatGPT-User
+Perplexity-User∗
+
+OpenAI
+Perplexity
+Apple
+Microsoft
+OpenAI
+Anthropic
+Meta
+Amazon
+ByteDance
+OpenAI
+Perplexity
+
+Search
+Search
+Search
+Search
+Training
+Training
+Training
+Training
+Training
+User
+User
+
+Surfacing websites in ChatGPT’s search; a site that blocks it is not shown in ChatGPT search answers [24]
+Surfacing and linking websites in Perplexity’s results; not used for training [25]
+Search in Spotlight, Siri and Safari; may also train Apple’s models [3]
+Microsoft’s search crawler
+Crawling content that may train OpenAI’s foundation models; blocking it does not affect search [24]
+Collecting content that could contribute to model training [2]
+Training AI models, or improving products by indexing content [22]
+Improving Amazon’s products and services; may train Amazon’s models [1]
+No purpose published by ByteDance
+Fetching pages for a user’s request, not crawling automatically [24]
+Fetching pages when a user’s question needs them [25]
+
+∗ Measured only against its operator’s search crawler (Section 4.6).
+
+2.3
+
+Problem definition
+
+Problem 1 (Reach curve). Given a crawler 𝑐 and an account 𝑎, let
+𝑃𝑐,𝑎 be the new pages of 𝑎’s paired domain-months (Section 3.1),
+each with the crawler’s and Googlebot’s time to first fetch or censoring time. Estimate the reach curve, the share of the pages fetched
+within 𝑘 days of the anchor (Figure 3 plots one per crawler),
+Ö
+𝑒𝑗 
+𝑅𝑐,𝑎 (𝑘) = 1 −
+1−
+,
+𝑛𝑗
+𝑗 ≤𝑘
+
+where 𝑒 𝑗 is the number of pages of 𝑃𝑐,𝑎 the crawler first fetched
+on day 𝑗 and 𝑛 𝑗 the number not yet fetched and still followed on
+day 𝑗; take its median over accounts, 𝑅𝑐 (𝑘), and compare it with
+Googlebot’s 𝐺𝑐 (𝑘) on the same pages. Intuitively, 𝑅𝑐 (30) is the share
+of a typical customer’s new pages the crawler fetched within a month,
+and 𝑅𝑐 (180) within half a year.
+Problem 2 (Why pages are missed). For the same pairs, compare
+𝑅𝑐 (30) on new pages with the same share on established pages, and
+split it by properties of the page: how often Googlebot fetched it,
+its type, its depth, and whether the crawler read the site’s sitemap.
+Intuitively, if a crawler misses new and established pages alike, it
+fetches a small share of the site; if it misses new pages only, it does
+not discover them.
+The inputs are only the days on which each crawler fetched each
+page, the page’s path, and the response status. No page content, no
+client IP address and no publication date enter the measurement.
+As such, a first fetch says that a crawler fetched a page, not that
+the system behind it indexed, learned from or cited it.
+
+2.4
+
+Related work
+
+Crawl ordering. How a crawler should order its frontier is an old
+question for search engines. Olston and Najork survey the policies
+that rank URLs by importance, such as link-based scores [5], or by
+how often pages change [7], so that a crawler with a limited budget
+fetches the most valuable pages first [23]. These works design the
+order from the crawler’s side. We observe from the sites’ side which
+new pages deployed crawlers actually fetch, without knowing their
+order.
+Volume and share of traffic. Cloudflare reports each crawler’s share
+of requests across its network [4] and how its traffic splits by purpose [8], Vercel and MERJ measured the volume of each AI crawler
+
+and whether it runs JavaScript [27], and Botify measured the growth
+of OpenAI’s crawling against Google’s in enterprise logs [19]. A
+crawler that fetches the same 1,000 pages every day and one that
+fetches 1,000 new pages every day send the same number of requests, so these counts cannot say whether a crawler reaches a
+site’s new pages.
+Breadth. Cloudflare reports that Googlebot reaches about 1.70 times
+as many unique URLs as ClaudeBot and 1.76 times as many as
+GPTBot across its network [9]. Pooled over a network, a count
+of unique URLs mixes how many sites a crawler visits with how
+much of each site it fetches, and it does not separate new pages
+from established ones.
+First fetch of new pages. Presenc AI published 300 new pages on
+one domain in March 2026, followed them for 72 hours, and reports
+when AI crawlers first requested them [26]. One site over three
+days cannot say how a crawler treats sites in general, nor whether
+a page it missed is reached later.
+Refetch times. Our companion study measured how long each of
+the same crawlers takes to fetch a page again, against Googlebot
+on the same domains [10]. The present study measures the first
+fetch: refetching keeps a known page current, while a first fetch
+decides whether the system has the page at all.
+To the best of our knowledge, no published work measures across
+many sites which share of their new pages each AI crawler fetches,
+how soon, and against which baseline. Since there is no published
+figure to compare against, our baseline is Googlebot on the same
+pages, with Bingbot alongside as a second search crawler.
+
+3
+
+Methodology: measuring the reach of new
+pages across sites and crawlers
+
+Measuring which new pages a crawler reaches involves two key
+challenges. First, a crawler’s reach depends on the site as much as
+on the crawler: a site whose new pages are deep in a large catalog
+gives every crawler fewer of them. Second, a page a crawler has
+not fetched yet may be fetched tomorrow, so a share counted at
+one moment mixes late pages with missed ones. Our measurement
+addresses these challenges in three steps: (a) it pairs each crawler
+with Googlebot on the same domain in the same month and on
+the same pages, (b) it follows each new page from the pair’s first
+
+How soon AI crawlers fetch new pages: a paired comparison with Googlebot
+
+fetch to the end of the data, and, (c) it estimates the reach curve
+per account with the Kaplan-Meier estimator and takes the median
+over accounts, with intervals from a bootstrap over accounts. We
+now present the pairing (Section 3.1), followed by the following
+of pages (Section 3.2), and finally the aggregation and the splits
+behind Problem 2 (Section 3.3). Table 2 lists every setting with its
+reason; unless mentioned otherwise, all results use it.
+
+3.1
+
+Pairing each crawler with Googlebot
+
+Without pairing, a crawler that visits mostly large catalogs would
+look like a crawler that misses new pages. We remove this by
+comparing two crawlers only on domains where both crawl, in
+the same month, and only on the pages either of them fetched.
+Formally, a domain-month (𝑑, 𝑡) is paired for crawler 𝑐 when both 𝑐
+and Googlebot made at least 1,000 requests to 𝑑 in 𝑡. Over our data,
+218,795 crawler domain-months on 2,677 accounts are paired. A
+page enters the comparison when either crawler of the pair fetched
+it in a paired month, so a page only Googlebot fetched counts as
+missed by the crawler, and the reverse. Pages that neither crawler
+fetched are invisible to us, as to any study of crawler logs; Section 6
+returns to what this means.
+User fetchers against their search crawler. A user fetcher is paired
+a second time, with its own operator’s search crawler in place
+of Googlebot: ChatGPT-User with OAI-SearchBot, and PerplexityUser with PerplexityBot. The pairing, the pages, the anchor and the
+following are the same, with 100 requests in place of 1,000 (Table 2).
+This pairing asks whether the user fetcher reaches pages its search
+crawler does not.
+
+3.2
+
+Following each page across months
+
+For each crawler pair and page, we merge the page’s fetch days over
+all its rows (one per user agent string and set of query parameter
+names), find the anchor, and look for each crawler’s first fetch on
+or after the anchor, in the rest of the month and then in every later
+month up to 31 October 2026. To illustrate, consider a page that
+Googlebot first fetches on 3 March 2026 and GPTBot on 10 March:
+the anchor is 3 March, Googlebot’s time to first fetch is 0 days and
+GPTBot’s 7. A page that GPTBot never fetches is censored after 242
+days, the days from 3 March to 31 October 2026: it counts as not yet
+reached on each of those days, and then leaves the estimate, neither
+dropped nor counted as reached. Beyond 30 days, our data keep
+the times in bins (up to 45, 60, 90, 120 and 180 days and beyond),
+which is exact at every bin edge, the days at which we report.
+
+3.3
+
+Aggregation over accounts, and the splits
+behind Problem 2
+
+For each crawler and account, we pool the new pages of all its paired
+domain-months from February 2025 to September 2026 and estimate
+the reach curve 𝑅𝑐,𝑎 (𝑘), then take the median over accounts, so
+that a customer with many domains or many months counts once.
+Every page of these cohorts was followed for at least 30 days, so
+the share within 30 days needs no estimate: it is the share of pages
+reached, the same on the curve. Googlebot’s curve is built the same
+way on the same pages.
+
+For Problem 2, we repeat the 30-day share per account on groups
+of pages and compare the medians:
+(1) Established pages, with their anchor and next fetch as defined
+in Section 2.
+(2) Googlebot’s fetch days: the number of days Googlebot fetched
+the page in the 30 days from the anchor (1, 2 to 3, or 4 or more),
+a proxy for the weight Googlebot gives the page.
+(3) Page type: read from the path by rules: account and checkout
+pages, search, tag and author pages, information pages (about,
+terms, help), articles, products and categories by the words in
+the path, and otherwise a detail page when the last segment is
+an identifier or a long slug, and a listing page when not. Each
+account’s share for a type is divided by its share for all its new
+pages, so that a site’s mix of types does not drive the result.
+(4) Sitemaps: on the domain-months where some crawler’s sitemap
+requests reach Prerender, the share on those where the crawler
+itself fetched a sitemap that month against those where it did
+not, within the same account.
+(5) Crawl waste: the share of a site’s main pages (established pages
+fetched without query parameters, search pages left out) that a
+crawler reached, by how much of the site’s crawling goes to URLs
+with query parameters, such as sorted, filtered or tracked copies
+of a page. We measure the latter as the share of Googlebot’s
+requests to the site that carried query parameters, so that it
+describes the site and not the crawler being compared: a crawler’s
+own share would fall whenever it fetches more main pages.
+To see whether a crawler catches up over time, we compare the same
+accounts’ 30-day share in the cohorts of February to September
+2025 and of March to September 2026.
+
+4
+
+Results
+
+The purpose of our experiments was threefold: (a) to measure which
+share of a site’s new pages each crawler reaches and how soon,
+against Googlebot, (b) to explain the misses by the site’s established
+pages and by properties of the pages, and, (c) to test whether the
+AI crawlers catch up over time. We do not assess whether a system
+indexed, learned from or cited a page, nor which pages exist that
+no crawler fetched (Section 2).
+Data. Our data hold, for every customer site, month, crawler user
+agent and page, the days on which the page was fetched, from
+November 2024 on. The cohorts hold 1.7 billion new pages, counting
+a page once for each crawler it was paired with, on 2,240 accounts
+with at least 50 of them. These are Prerender’s customers, mostly
+sites built on JavaScript frameworks, and a crawler appears only
+when the customer’s integration forwards its requests to Prerender.
+The results therefore describe how crawlers treat these sites, not
+the web as a whole.
+What the logs hold. Prerender logs a crawler’s request whether or
+not it renders the page: a page served from the cache, a fresh render,
+and a cache miss that Prerender declines to render each leave a
+row with the page and the response status. Some requests leave no
+row at all: those for domains or paths a customer told Prerender
+to ignore, those for static files, and those refused because a trial
+ran out or a subscription is being cancelled. A page that answered
+most of a pair’s requests with an error, such as the status 504 that
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+Table 2: Default configuration. Unless mentioned otherwise, every result in Section 4 uses these settings.
+Setting
+
+Value
+
+Reason
+
+Data
+
+November 2024 to October 2026
+
+Cohorts
+
+New pages first fetched by the pair from February 2025 to September
+2026 (20 months)
+To 31 October 2026
+Crawler and Googlebot each 1,000+ requests on the domain in the
+month
+User fetcher and its operator’s search crawler each 100+ requests on
+the domain in the month
+Paths that answered with a 2xx status for most of the pair’s requests
+that month; scanners’ probes and asset paths left out
+An account counts with 50+ new pages in the cell; a cell needs 20+
+accounts
+95%, bootstrap over accounts, 2,000 resamples, fixed seed
+Sign test over accounts, Holm-corrected over the ten crawlers
+
+Every month for which our data hold fetch days per page; November
+2026 is held out for a confirmation
+Three months of look-back before, 30 days of follow-up after
+
+Follow-up
+Pairing
+User pairing
+Pages
+Smallest cell
+Interval
+Tests
+
+Prerender returns when it declines to render, counts as refused and
+is left out (Table 2).
+Baselines. Smartphone Googlebot on the same pages is the baseline
+(Section 2); Bingbot, the other search engine’s crawler, is reported
+alongside as a second search crawler.
+Metrics. The headline metric is the share of new pages a crawler
+reached within 30 days on the median account, 𝑅𝑐 (30), against
+Googlebot’s on the same pages; the gap is the median over accounts
+of the difference, in points. The reach curve gives the share by any
+day, and the share reached on day 0, over the share reached within
+30 days, says how much of a crawler’s reach comes at once.
+Significance tests. We test whether a crawler’s 30-day share differs
+from Googlebot’s in two ways, both with accounts as the independent unit. First, a bootstrap over accounts gives a 95% interval for
+the median gap; an interval that excludes 0 marks a significant
+gap. Second, a sign test counts the accounts on which the crawler
+reached a smaller share than Googlebot and asks whether that count
+differs from one half; it is corrected for testing ten crawlers with
+Holm’s method [13]. We do not use the log-rank test, the textbook
+test for comparing two Kaplan-Meier curves [17], because it treats
+every page as independent: pages of one site share its crawl budget,
+so with millions of pages the test would call any gap significant.
+
+4.1
+
+Reach of new pages within 30 days
+
+Figure 1 plots, for each crawler, the share of new pages it reached
+within 30 days on the median account, next to Googlebot’s share of
+the same pages, and Table 3 gives the numbers. We see that every
+AI crawler reaches fewer new pages than Googlebot. Among the
+search crawlers, PerplexityBot reached 28% against Googlebot’s
+97%, OAI-SearchBot 39% against 94%, and Applebot 47% against
+81%. Among the training crawlers, the share runs from 31% for
+Bytespider and 56% for GPTBot to 65% for ClaudeBot, against 80 to
+92% for Googlebot on the same pages. The user fetcher ChatGPTUser reached 22%, the fewest. Bingbot is the exception: it reached
+69%, as many as Googlebot’s 67% on the same pages.
+
+The end of the data
+Both crawlers active on the site that month, as in our companion
+study [10]
+Perplexity-User rarely sends 1,000 requests to one domain in a month
+A page that redirects or is gone is not a page a crawler should index
+One page more or less moves an account’s share by at most two points;
+no number rests on a few customers
+Accounts are the independent unit
+Pages of one site share its crawl budget, so they are not independent
+
+Every gap of an AI crawler is significant: its bootstrap interval
+excludes 0, and the sign test rejects parity (all 𝑝 < 10−4 after Holm’s
+correction), while for Bingbot it does not (p = 1.00). The gaps are not
+driven by a few large customers: without the 10 largest accounts,
+no crawler’s median share moves by more than 1 points. Pooled
+over all pages instead of taken per account, the shares rank the AI
+crawlers in nearly the same order (Spearman’s 𝜌 = 0.93). Nor do the
+gaps come from mixing the two groups of new pages (Section 2):
+77% of the new pages are new to all ten crawlers, and on these OAISearchBot reached 39% against Googlebot’s 96%, while on the pages
+another crawler fetched first it reached 37% against 86%; GPTBot
+reached 55 and 56%, against 84 and 73% for Googlebot.
+Note that Googlebot’s share differs between pairings: the pages
+paired with PerplexityBot are those either crawler fetched, and
+since PerplexityBot fetched few of them, Googlebot fetched almost
+all, while on the pages paired with ClaudeBot both crawlers left
+some unfetched. The gaps are therefore best read within a row.
+Summary. Every AI crawler reaches fewer of a site’s new
+pages within a month than Googlebot: the search crawlers 28
+to 47% against 81 to 97% for Googlebot on the same pages, and
+the training crawlers 31 to 65% against 80 to 92%. A new page
+is, for most AI crawlers, more likely missing than present after
+its first month.
+
+4.2
+
+Time to first fetch
+
+Figure 3 plots each crawler’s reach curve against Googlebot’s, from
+the anchor day to half a year later. We see that a crawler reaches
+most of its new pages at once: of what it reached within 30 days, the
+AI search and training crawlers reached 48 to 81% on the anchor
+day itself, GPTBot 81% and ClaudeBot 76% (Table 3). PerplexityBot
+(48%) and ChatGPT-User (40%) are slower to start. After 30 days,
+the curves keep rising, but slowly: by day 180, the AI crawlers add
+12 to 17 points, so that OAI-SearchBot reaches 56% and GPTBot
+68%, while Googlebot also rises, to 97 and 89% on the same pages.
+This is expected, since a crawler that discovers a page through the
+same channels as Googlebot (Figure 2) learns of it at about the same
+
+How soon AI crawlers fetch new pages: a paired comparison with Googlebot
+
+Table 3: Reach of new pages within 30 days and 180 days, per crawler, against Googlebot on the same pages, February 2025 to
+September 2026. Shares in %, on the median account; brackets are 95% bootstrap intervals over accounts. Gap: the median over
+accounts of Googlebot’s 30-day share minus the crawler’s, in points. Lower on: the share of accounts on which the crawler
+reached fewer new pages than Googlebot. Day 0: the share of the crawler’s 30-day reach that came on the anchor day. G:
+Googlebot. Crawlers as named by their user agent.
+Within 30 days
+Crawler
+
+Kind
+
+PerplexityBot
+OAI-SearchBot
+Applebot
+Bingbot
+
+Within 180 days
+
+Accounts
+
+Crawler
+
+G
+
+Gap
+
+Lower on
+
+Day 0
+
+Crawler
+
+G
+
+Search
+Search
+Search
+Search
+
+568
+549
+1,273
+2,135
+
+28
+39
+47
+69
+
+97
+94
+81
+67
+
+66 [62, 70]
+50 [47, 54]
+30 [28, 34]
+-0 [-2, 2]
+
+91
+87
+72
+50
+
+48
+59
+72
+85
+
+45
+56
+64
+79
+
+99
+97
+88
+72
+
+Bytespider
+GPTBot
+Meta-ExternalAgent
+Amazonbot
+ClaudeBot
+
+Training
+Training
+Training
+Training
+Training
+
+339
+638
+420
+565
+581
+
+31
+56
+57
+62
+65
+
+92 57 [52, 66]
+82 24 [17, 30]
+85 23 [16, 26]
+81 17 [10, 22]
+80 13 [9, 19]
+
+86
+65
+68
+63
+59
+
+63
+81
+70
+70
+76
+
+44
+68
+71
+75
+80
+
+97
+89
+94
+92
+92
+
+ChatGPT-User
+
+User
+
+795
+
+22
+
+97
+
+96
+
+40
+
+34
+
+98
+
+PerplexityBot (568)
+
+74 [71, 77]
+
+crawler
+Googlebot
+OAI-SearchBot (549)
+Applebot (1273)
+
+Bingbot (2135)
+
+Bytespider (339)
+
+ClaudeBot (581)
+
+ChatGPT-User (795)
+
+100
+
+New pages reached (%)
+
+50
+0
+GPTBot (638)
+
+Meta-ExternalAgent (420)
+
+Amazonbot (565)
+
+100
+50
+0
+0
+
+100
+
+0
+
+100
+
+0
+
+100
+
+0
+
+100
+
+0
+
+100
+
+Days since the first fetch by either crawler of the pair
+
+Figure 3: A crawler reaches most of its new pages on the first day and adds slowly after; none of the AI crawlers closes its gap to
+Googlebot within half a year. Each panel is one crawler: the share of new pages it had fetched within 𝑘 days of the anchor, for 𝑘
+from 0 to 180 (blue), and Googlebot’s on the same pages (green), on the median account (Kaplan-Meier, Section 3.3); the number
+of accounts in brackets. Points at 0, 1, 2, 3, 7, 14, 30, 60, 90 and 180 days, joined by lines. Crawlers as named by their user agent.
+time, and then either ranks it high enough to fetch it at once or
+leaves it in the frontier, from which only a few pages a month are
+released. Therefore, the AI crawlers are not late to new pages; they
+fetch fewer of them, and the ones they miss mostly stay missed.
+Summary. The AI crawlers are not slow to new pages, they
+skip most of them: what they reach, they mostly reach on the
+first day, and after a month they add only 12 to 17 points by
+
+half a year. A page an AI crawler missed in its first month is
+likely still missing after six.
+
+4.3
+
+New pages against the site’s established
+pages
+
+If a crawler misses new pages because it does not discover them,
+it should reach the site’s established pages, which it has known
+for months, far more often than its new ones. Figure 4 plots both
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+new pages
+
+Summary. The AI crawlers do not miss new pages for being
+new: they fetch a smaller share of every page a site has, new
+or established. Getting a new page discovered is therefore not
+enough; it has to be among the pages a crawler’s budget for
+the site covers.
+
+established pages
+
+SEARCH
+
+Bingbot
+Applebot
+OAI-SearchBot
+PerplexityBot
+
+4.4
+
+TRAINING
+
+ClaudeBot
+Amazonbot
+Meta-ExternalAgent
+GPTBot
+Bytespider
+USER
+
+ChatGPT-User
+0
+
+20
+
+40
+
+60
+
+80
+
+100
+
+Pages reached in 30 days (%)
+
+Figure 4: Each AI crawler reaches a site’s new pages about as
+often as its established pages; only ChatGPT-User reaches
+fewer new ones. For each crawler, the share of new pages
+(filled) and of established pages (open) it reached within 30
+days on the median account, on the accounts with 50+ pages
+of each. Crawlers grouped by kind, as named by their user
+agent.
+shares per crawler. We see that they are about equal: the median
+account’s share of new pages over its share of established pages
+lies between 0.86 and 1.13 for the AI search and training crawlers,
+and the crawlers rank alike on both (Spearman’s 𝜌 = 0.83). OAISearchBot reached 39% of new pages and 46% of established ones,
+GPTBot 56% and 47%, and ClaudeBot 65% and 66%, while Googlebot
+reached 96% of the established pages paired with OAI-SearchBot.
+This does not depend on the three-month window that defines
+established pages (Section 2). Counting as established every page
+the pair fetched in any earlier month, which adds the 13% of known
+pages that the pair had not fetched in the three months before, gives
+ratios between 0.86 and 1.13 and 𝜌 = 0.87. The pages added this
+way are reached no more often than new ones, with ratios of new
+over added pages between 1.00 and 1.57, as expected of pages the
+crawlers have stopped fetching, but they are too few to move the
+comparison. We did not test windows shorter than three months.
+This can be attributed to the crawl budget of Section 2.1: a crawler
+that gives a site a small budget fetches the same small share of
+every page, whether it learned of the page yesterday or a year ago.
+ChatGPT-User is the exception, with a ratio of 0.60: it reached 22%
+of new pages and 38% of established ones. This is expected of a user
+fetcher, since users ask about pages that exist and are known, and
+a page needs time to be linked to and talked about.
+
+Which pages the crawlers choose
+
+Importance. If a crawler with a small budget fetches the pages it
+ranks highest, it should favor the pages a search engine also treats
+as important. Figure 5 plots each crawler’s share of new pages by
+how many days Googlebot fetched the page in its first 30 days.
+We see that every crawler reaches more of the pages Googlebot
+fetches often: GPTBot reached 24% of the pages Googlebot fetched
+on one day and 40% of those it fetched on four days or more, OAISearchBot 15% and 49%, and PerplexityBot 8% and 37%. Most new
+pages are of the first kind: Googlebot fetched 66% of the new pages
+it reached on one day only, and 11% on four days or more. This
+confirms, for deployed AI crawlers, the importance ordering that
+crawling research prescribes [23], though we cannot tell whether
+the crawlers share Google’s signals or reach the same conclusions
+on their own, for example from links.
+Page types. Detail pages, listings and products, which hold 54, 25
+and 12% of the new pages, are reached at the rate of the crawler’s
+other pages on the same site. The exception is pages for accounts,
+carts, checkout and login: the AI crawlers reached them at 0.08
+(Applebot) to 0.27 (Meta-ExternalAgent) times their usual rate,
+while Googlebot reached them at 1.11 times its own, so the AI
+crawlers avoid pages that hold no content. ChatGPT-User leans
+most to articles (1.22 times its usual rate) and to pages fetched with
+query parameters (1.64 times), the pages users link to.
+Sitemaps. A sitemap request reaches Prerender only where the customer’s integration forwards it, which 4,192 accounts’ integrations
+do in at least one month. On these sites, in the months in which
+some crawler’s sitemap requests are visible, a crawler reached more
+new pages in the months in which it fetched a sitemap itself than
+in those in which it did not: +10 points for GPTBot (113 accounts),
++6 for ClaudeBot (94) and +3 for OAI-SearchBot (65), within the
+same accounts. This should not be interpreted as an effect of the
+sitemap: a crawler may fetch a sitemap in the months in which it
+gives a site more budget anyway.
+Crawl waste. A crawler that spends its budget on sorted, filtered
+or tracked copies of a site’s pages may have less of it left for the
+main pages. Few sites have many such URLs: on the median site,
+1% of Googlebot’s requests carried query parameters, and on 10%
+of the 2,510 sites, 30% or more did. Figure 6 plots each crawler’s
+reach of main pages by this share. On the sites at 30% or more,
+OAI-SearchBot reached 25% of the main pages against 45% on the
+sites under 5%, and PerplexityBot 11% against 22%, while Googlebot reached as many on both. Only PerplexityBot’s difference is
+significant (-10 points, interval -15 to -2); GPTBot (-1) and MetaExternalAgent (-3) show almost none. Over all sites, the share and
+an AI crawler’s reach barely rank together (|𝜌 | ≤ 0.09), whereas the
+site’s size does (𝜌 from -0.55 to -0.14): larger sites get a smaller share
+of their main pages fetched. On the same accounts, from 2025 to
+
+How soon AI crawlers fetch new pages: a paired comparison with Googlebot
+
+PerplexityBot
+
+Applebot
+
+OAI-SearchBot
+
+Bingbot
+
+Bytespider
+
+100
+
+Reached in 30 days (%)
+
+50
+0
+1
+
+2-3
+
+4+
+
+1
+
+GPTBot
+
+2-3
+
+4+
+
+Amazonbot
+
+1
+
+2-3
+
+4+
+
+1
+
+Meta-ExternalAgent
+
+2-3
+
+4+
+
+1
+
+ClaudeBot
+
+2-3
+
+4+
+
+ChatGPT-User
+
+100
+50
+0
+1
+
+2-3
+
+4+
+
+1
+
+2-3
+
+4+
+
+1
+
+2-3
+
+4+
+
+1
+
+2-3
+
+4+
+
+1
+
+2-3
+
+4+
+
+Days Googlebot fetched the page in its first 30 days
+
+Figure 5: The more often Googlebot fetches a new page, the more likely every AI crawler fetches it too. Each panel is one
+crawler: the share of new pages it reached within 30 days on the median account, by the number of days Googlebot fetched the
+page in the same 30 days (1, 2 to 3, 4 or more). Crawlers as named by their user agent.
+
+PerplexityBot
+
+Googlebot, same pages
+OAI-SearchBot
+Applebot
+
+crawler
+Bingbot
+
+Bytespider
+
+Main pages reached in 30 days (%)
+
+100
+50
+0
+<5%
+
+5-30%
+
+30%+
+
+<5%
+
+Meta-ExternalAgent
+
+5-30%
+
+30%+
+
+<5%
+
+GPTBot
+
+5-30%
+
+30%+
+
+<5%
+
+ClaudeBot
+
+5-30%
+
+30%+
+
+Amazonbot
+
+<5%
+
+5-30%
+
+30%+
+
+ChatGPT-User
+
+100
+50
+0
+<5%
+
+5-30%
+
+30%+
+
+<5%
+
+5-30%
+
+30%+
+
+<5%
+
+5-30%
+
+30%+
+
+<5%
+
+5-30%
+
+30%+
+
+<5%
+
+5-30%
+
+30%+
+
+Share of Googlebot's requests on the site that carry query parameters
+
+Figure 6: Sites whose crawling goes largely to URLs with query parameters do not get consistently fewer of their main pages
+fetched by AI crawlers. Each panel is one crawler: the share of the site’s main pages it reached within 30 days on the median
+account (bars), and Googlebot’s on the same pages (dots), by the share of Googlebot’s requests to the site that carried query
+parameters. Bands with fewer than 20 accounts left out. Crawlers as named by their user agent.
+2026, the 58 sites whose share fell by 10 points or more saw the AI
+crawlers’ reach of their main pages change by +3 points, against +0
+for the 661 sites whose share held; the difference (+3 points) has an
+interval from -3 to +8. Our data therefore do not show that cutting
+parameter URLs raises AI crawlers’ reach of a site’s main pages.
+
+They cannot show why a site’s share changed either, since robots.txt
+rules, canonical tags and removed links never reach Prerender.
+Refused requests. A crawler may also miss pages because the site
+refuses it. The median account answered a fraction of 3.5 × 10−4
+of GPTBot’s requests and 2.3 × 10−4 of OAI-SearchBot’s with 403,
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+PerplexityBot
+
+OAI-SearchBot
+
+Amazonbot
+
+GPTBot
+
+crawler
+
+Googlebot
+Applebot
+
+Bingbot
+
+Bytespider
+
+Meta-ExternalAgent
+
+ClaudeBot
+
+ChatGPT-User
+
+New pages reached in 30 days (%)
+
+100
+50
+0
+100
+50
+
+2026-07
+
+2026-01
+
+2025-07
+
+2026-07
+
+2026-01
+
+2025-07
+
+2026-07
+
+2026-01
+
+2025-07
+
+2026-07
+
+2026-01
+
+2025-07
+
+2026-07
+
+2026-01
+
+2025-07
+
+0
+
+Figure 7: The gaps hold in every cohort month; where a crawler’s monthly median rises, it is because new sites entered, not
+because the crawler reached more on the same sites. Each panel is one crawler: the share of new pages it reached within 30
+days on the median account in each cohort month (blue), and Googlebot’s (green); months with fewer than 20 accounts left out.
+Crawlers as named by their user agent.
+429 or a server error, and at most 6% for nine accounts out of ten
+for any AI crawler, so refusals do not explain the gap. Robots.txt
+rules, which tell a crawler not to request a path at all, do not reach
+Prerender [10], so we cannot measure them; a path a site disallows
+for a crawler is missed by our count whether or not the crawler
+would have chosen it.
+Summary. Within their smaller budget, the AI crawlers
+choose the pages Googlebot fetches most, skip account and
+checkout pages, and are rarely refused; a site’s parameter URLs
+do not consistently take the place of its main pages. A new
+page that a site links to prominently, so that crawlers treat it
+as important, has the best chance to be among the pages they
+fetch.
+
+4.5
+
+Over time: are the AI crawlers catching up?
+
+A natural objection is that the AI crawlers are young: Googlebot
+has crawled the web for decades, and the AI crawlers may simply
+not have caught up yet. Three of our results speak against this. First,
+a new page is new to every crawler, so Googlebot’s head start on
+the old web does not help it find a page published yesterday; only a
+better way of discovering and choosing pages does. Second, the AI
+crawlers reach established pages, which they have had months to
+find, no more often than new ones (Section 4.3). Third, a crawler that
+is catching up should reach more of the same sites’ new pages over
+time. Figure 7 plots each crawler’s 30-day share per cohort month.
+Some monthly medians rise, but the set of sites changes with the
+months, as customers started forwarding AI crawlers to Prerender
+at different times. On the same accounts, from the cohorts of 2025
+
+to those of 2026, OAI-SearchBot moved +1 points (143 accounts),
+PerplexityBot +2 and ClaudeBot +0, GPTBot moved -8, and only
+Applebot (+11) and Meta-ExternalAgent (+9) rose by more than five
+points, staying far below Googlebot.
+Summary. The AI crawlers are not catching up: on the same
+sites, their reach of new pages stayed about the same from
+2025 to 2026, and GPTBot’s fell. The gap is a choice of how
+much of each site to fetch, not a backlog.
+
+4.6
+
+User fetchers against their search crawler
+
+A user fetcher fetches a page when a user’s prompt needs it, without
+a frontier (Section 2), so it might reach pages its operator’s search
+crawler skips. We paired ChatGPT-User with OAI-SearchBot on
+1,197 accounts, and Perplexity-User with PerplexityBot on 567 (Section 3.1). Of the new pages ChatGPT-User fetched within 30 days,
+OAI-SearchBot had not fetched 32% by then on the median account,
+and 21% it had still not fetched by 31 October 2026 (interval 20
+to 23%); for Perplexity-User and PerplexityBot, these shares were
+33 and 15%. Where both fetched a new page, neither came first
+consistently: ChatGPT-User on 31% of these pages, OAI-SearchBot
+on 27%, and both on the same day on the rest. How many new
+pages a user fetcher reaches depends on how often users ask about
+them: ChatGPT-User reached 61% of the new pages in its pairs
+within 30 days, against 84% for OAI-SearchBot, while PerplexityUser reached 6%, against 98% for PerplexityBot (shares of the pages
+either crawler of the pair fetched, so not comparable with Table 3).
+The user fetchers therefore behave partly independently of their
+search crawlers, but a site cannot call on them: they reach a page
+
+How soon AI crawlers fetch new pages: a paired comparison with Googlebot
+
+Table 4: Guidelines for publishers. M: follows from our measurements; D: derived from documentation or reasoning, not
+tested here.
+Primary concern
+
+What to do
+
+Basis
+
+A new page in AI
+search
+
+Make it important: link it prominently
+
+M, D
+
+Knowing it was
+fetched
+
+Check the logs in the first days
+
+M
+
+Discovery
+
+Keep the sitemap current
+
+M, D
+
+Access
+
+Do not refuse the crawlers you want
+
+M, D
+
+only once a user asks about it, and ChatGPT-User reached a site’s
+new pages less often than its established ones (Section 4.3).
+Summary. The user fetchers reach some new pages their
+search crawler never fetches, but only those users ask about.
+A site cannot trigger them, so they do not make up for a new
+page missing from the search crawler’s share of the site.
+
+5
+
+Guidelines for publishers
+
+Based on our results, we provide the following guidelines for a
+publisher who wants a new page to reach AI systems, summarized
+in Table 4.
+• In the case of a new page that should appear in AI search,
+give it the signals of an important page. Measured: every AI
+crawler reached more of the new pages Googlebot fetched often,
+for example GPTBot 40% of those Googlebot fetched on four days
+or more against 24% of those it fetched on one day (Section 4.4).
+Derived: crawlers rank their frontier by importance, which links
+from prominent pages raise [5, 23].
+• In the case of knowing whether a crawler has the page, check
+the site’s own logs in the first days after publishing. Measured:
+what an AI crawler reaches, it mostly reaches on the anchor day,
+and a page missed after a month is likely missed after six (Section 4.2). Verify the requester’s IP address against the operator’s
+published ranges, since user agents can be spoofed [10].
+• In the case of discovery, keep the sitemap current and, for
+Bing, submit new URLs. Measured: crawlers reached a few points
+more in the months they read the sitemap, an association, not a
+proven effect (Section 4.4). Derived: Google and Bing document
+reading sitemaps and accepting submitted URLs [6, 12, 14]; the
+AI operators do not document either.
+• In the case of access, make sure the site does not refuse the
+crawlers it wants. Measured: refusals were rare on our customers’
+sites. Derived: a site that blocks OAI-SearchBot is not shown in
+ChatGPT search answers [24].
+These guidelines were obtained on Prerender customer domains
+where both the crawler and Googlebot are busy, from February
+2025 to September 2026.
+
+6
+
+Conclusions
+
+We considered the problem of which share of a site’s new pages an
+AI crawler fetches and how soon, and measured it for ten crawlers
+against smartphone Googlebot on the same pages, with a measurement that (a) holds the site, the month and the pages fixed, and
+(b) follows each page to the end of the data, counting the pages
+not yet fetched. Our evaluation revealed that within 30 days the
+AI search crawlers reached 28 to 47% of a site’s new pages and
+the training crawlers 31 to 65%, against 80 to 97% for Googlebot,
+and ChatGPT-User 22%. They reached most of these on the first
+day, added 12 to 17 points by half a year, reached established pages
+about as often as new ones, favored the pages Googlebot fetches
+most, and did not reach more of the same sites over 20 months.
+We conclude that AI crawlers fetch a smaller share of each site,
+chosen by importance, rather than reaching new pages late.
+Limitations and next steps. Crawler identity rests on the user agent,
+which can be spoofed; our companion study bounds how much this
+moves refetch times [10], and only client IP addresses on customer
+sites could settle it here. “New” means new to our logs: an old page
+that neither crawler of a pair fetched since November 2024 counts
+as new, and pages that no crawler fetched are invisible, which raises
+every crawler’s share alike. Only crawlers that customers forward
+to Prerender appear, only domains where both the crawler and
+Googlebot are busy enter, a page is a path, and robots.txt rules are
+not visible to us. A first fetch shows that a crawler has a page, not
+that the system behind it indexed, learned from or cited it. The
+crawl-waste result is an association: whether cutting parameter
+URLs frees budget for a site’s main pages needs an experiment
+that changes them on chosen sites. The study was chosen after
+exploring August 2026; next, the same queries run unchanged on
+November 2026, which no part of this study has used, and a controlled experiment, publishing pages with and without prominent
+links, can test whether importance causes the choice.
+Conflict of interest. The author works for Prerender, a company
+that sells server-side rendering, and so has a commercial interest
+in understanding how crawlers behave.
+
+References
+[1] Amazon. Amazon web search crawlers: Amazonbot. Amazon Developer, 2026.
+Accessed 20 November 2026. URL: https://developer.amazon.com/amazonbot.
+[2] Anthropic. Does Anthropic crawl data from the web, and how can site owners
+block the crawler? Claude Help Center, 2026. Describes ClaudeBot, Claude-User
+and Claude-SearchBot; accessed 20 November 2026. URL: https://support.claude
+.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-howcan-site-owners-block-the-crawler.
+[3] Apple. About Applebot. Apple Support, 2026. Describes Applebot and ApplebotExtended; accessed 20 November 2026. URL: https://support.apple.com/enus/119829.
+[4] David Belson. The 2025 Cloudflare Radar year in review. The Cloudflare Blog,
+December 2025. Published 15 December 2025; data 1 January to 2 December
+2025. URL: https://blog.cloudflare.com/radar-2025-year-in-review/.
+[5] Sergey Brin and Lawrence Page. The anatomy of a large-scale hypertextual web
+search engine. Computer Networks and ISDN Systems, 30(1–7):107–117, 1998.
+http://infolab.stanford.edu/~backrub/google.html.
+[6] Fabrice Canel and Krishna Madhavan. Keeping content discoverable with
+sitemaps in AI powered search. Bing Webmaster Blog, July 2025. Published 31 July
+2025; accessed 20 November 2026. URL: https://blogs.bing.com/webmaster/July2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search.
+[7] Junghoo Cho and Hector Garcia-Molina. Effective page refresh policies for web
+crawlers. ACM Transactions on Database Systems, 28(4), 2003. doi:10.1145/95
+8942.958945.
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+[8] Cloudflare. A deeper look at AI crawlers: Breaking down traffic by purpose and
+industry. The Cloudflare Blog, August 2025. https://blog.cloudflare.com/aicrawler-traffic-by-purpose-and-industry/.
+[9] Cloudflare. Google’s AI advantage: why crawler separation is the only path to
+a fair internet. The Cloudflare Blog, January 2026. Published 30 January 2026.
+URL: https://blog.cloudflare.com/uk-google-ai-crawler-policy/.
+[10] Jens E. d’Hondt and Joe Walsh. Refetch times of AI crawlers: A paired comparison
+with Googlebot. arXiv preprint, 2026. arXiv:2612.02670. doi:10.48550/arXiv
+.2612.02670.
+[11] Google Search Central. Mobile indexing vLast final final (1).doc. Google Search
+Central Blog, June 2024. Published 3 June 2024. URL: https://developers.google.
+com/search/blog/2024/06/mobile-indexing-vlast-final-final.doc.
+[12] Google Search Central. Build and submit a sitemap. Google Search Central
+documentation, 2026. Google uses lastmod if it is consistently and verifiably
+accurate; accessed 20 November 2026. URL: https://developers.google.com/sear
+ch/docs/crawling-indexing/sitemaps/build-sitemap.
+[13] Sture Holm. A simple sequentially rejective multiple test procedure. Scandinavian
+Journal of Statistics, 6(2):65–70, 1979.
+[14] IndexNow. IndexNow FAQ. indexnow.org, 2026. Participating engines (Amazon,
+Bing, Naver, Seznam.cz, Yandex, Yep) share submissions; accessed 20 November
+2026. URL: https://www.indexnow.org/faq.
+[15] Edward L. Kaplan and Paul Meier. Nonparametric estimation from incomplete
+observations. Journal of the American Statistical Association, 53(282):457–481,
+1958. doi:10.1080/01621459.1958.10501452.
+[16] Kinsta. For AI traffic, the average website doesn’t exist. Kinsta, 2026. Page
+metadata dates it 17 September 2026; vendor-authored. URL: https://kinsta.com
+/ai-crawler-traffic/.
+[17] John P. Klein and Melvin L. Moeschberger. Survival Analysis: Techniques for
+Censored and Truncated Data. Springer, New York, 2nd edition, 2003. doi:
+10.1007/b97377.
+[18] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela. Retrieval-augmented generation for
+
+knowledge-intensive NLP tasks. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020), 2020. arXiv:2005.11401, https://arxiv.org/abs/2005.11401.
+[19] Chris Long. OpenAI has tripled their crawl of the web: An analysis of 7B+ log files.
+Botify blog (guest post), April 2026. Published 23 April 2026; vendor-authored.
+URL: https://www.botify.com/blog/openai-tripled-web-crawl.
+[20] Shayne Longpre, Robert Mahari, Ariel Lee, Campbell Lund, Hamidah Oderinwale,
+William Brannon, Nayan Saxena, Naana Obeng-Marnu, Tobin South, Cole Hunter,
+et al. Consent in crisis: The rapid decline of the AI data commons. Advances in
+Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks
+Track, 2024. arXiv:2407.14933, https://arxiv.org/abs/2407.14933.
+[21] Christopher D. Manning, Prabhakar Raghavan, and Hinrich Schütze. Introduction
+to Information Retrieval. Cambridge University Press, Cambridge, UK, 2008.
+Chapter 20, “Web crawling and indexes”. https://nlp.stanford.edu/IR-book/.
+[22] Meta. Meta web crawlers. Meta for Developers, 2026. Describes MetaExternalAgent and Meta-WebIndexer; accessed 24 November 2026. URL: https:
+//developers.facebook.com/docs/sharing/webmasters/web-crawlers.
+[23] Christopher Olston and Marc Najork. Web crawling. Foundations and Trends in
+Information Retrieval, 4(3):175–246, 2010. http://infolab.stanford.edu/~olston/pu
+blications/crawling_survey.pdf.
+[24] OpenAI. Bots. OpenAI developer documentation, 2026. Describes GPTBot,
+OAI-SearchBot and ChatGPT-User; read via the 2026-11 field scan. URL: https:
+//developers.openai.com/api/docs/bots.
+[25] Perplexity. Perplexity crawlers. Perplexity documentation, 2026. Describes
+PerplexityBot and Perplexity-User; accessed 20 November 2026. URL: https:
+//docs.perplexity.ai/guides/bots.
+[26] Presenc AI. How fast AI crawlers index new pages. Presenc AI research, 2026.
+300 new pages on one domain, March 2026, AI crawler requests over 72 hours;
+accessed 2026-12-01. URL: https://presenc.ai/research/how-fast-ai-crawlersindex-new-pages.
+[27] Vercel and MERJ. The rise of the AI crawler. Vercel Engineering Blog, December
+2024. URL: https://vercel.com/blog/the-rise-of-the-ai-crawler.
+
+

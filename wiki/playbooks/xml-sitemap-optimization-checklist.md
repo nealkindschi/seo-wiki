@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo]
-updated: 2026-09-10
+updated: 2026-12-05
 ---
 
 # XML Sitemap Optimization Checklist
@@ -64,6 +64,18 @@ Per Google's own analysis, sitemaps drive ~20% of URL discovery. The other 80% c
 - **Signal importance** through organized sections (products/blog/resources)
 - **Reduce crawl waste** on 404s, redirects, and noindexed pages
 - **Enable GSC monitoring** per section so you can spot indexation gaps quickly
+
+## AI crawlers
+
+- [ ] Add new URLs to the sitemap on publish, with an accurate
+      `lastmod`. In [[prerender-ai-crawlers-new-page-reach-2026]],
+      GPTBot, ClaudeBot and OAI-SearchBot reached 3–10 points more new
+      pages in months they read the sitemap. That is an association,
+      and OpenAI and Perplexity don't document reading sitemaps or
+      `lastmod`.
+- [ ] A sitemap gets a page discovered, but AI crawlers still fetch
+      only the pages they rank inside a small per-site budget. Pair it
+      with prominent internal links. See [[getting-pages-into-ai-indexes]].
 
 ## Related pages
 

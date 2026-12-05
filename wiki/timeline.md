@@ -702,3 +702,11 @@ Google's own.
 ## 2026-12-01 — Search Console adds AI query groups, impression share, AI clicks/CTR, platform-property AI reporting and property groups
 
 [[google-search-generative-ai-insights-2026]] · created [[google-ai-search-visibility-measurement]]
+
+## 2026-11-26 — Elementera publishes a measurement framework for AI citation/visibility metrics (draw noise, fan-out marginalization, collider bias)
+
+[[elementera-measuring-ai-search-visibility-2026]] · created [[ai-visibility-measurement-checklist]]; updated [[ai-answer-volatility]]
+
+## 2026-12-03 — Prerender publishes paired studies: AI crawlers fetch 28–65% of new pages in 30 days and refetch 2–5× slower than Googlebot
+
+[[prerender-ai-crawlers-new-page-reach-2026]] · [[prerender-ai-crawler-refetch-times-2026]] · created [[ai-crawl-reach-and-refetch]]

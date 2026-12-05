@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-11-02
+updated: 2026-12-05
 ---
 
 # AI Answer Volatility
@@ -38,6 +38,32 @@ prompts, ChatGPT and Google AI Overviews, 70k+ responses).
 - **Mixes still drift over weeks.** AIO video citations fell from ~14%
   to ~8% within the 28 days, so a source-mix snapshot can go stale fast.
 
+## How much of the churn is real?
+
+[[elementera-measuring-ai-search-visibility-2026]] shows that a design
+with one run per prompt per day can't separate sampling noise (the
+engine re-samples sources on each request) from real change in which
+sources it uses. The study above used one run per prompt per day, so
+its churn figures include both.
+
+- In a ChatGPT panel with 3 same-occasion runs, cited-domain Jaccard
+  similarity was about the same within one occasion (0.30) as across
+  days (0.28). 66% of variance came from redraws and under 4% from day
+  or occasion effects.
+- On AI Overviews, two identical same-day requests agreed on about
+  two-thirds of cited URLs. A raw 46% per-wave exit rate modelled down
+  to about 4.5% real exits (that model is still under the authors'
+  internal review).
+- Their recurrence data agree with the core/tail picture: sources cited
+  on all of the first 3 days were still cited on the last day 82–84% of
+  the time, against 15–18% for one-day sources. This held at both URL
+  and domain level, so it is the fringe that churns, not "URLs vs.
+  domains".
+
+So read "tail churn" mostly as sampling noise around a fairly stable
+underlying set, and measure it with repeated same-day runs. See
+[[ai-visibility-measurement-checklist]].
+
 ## Measurement implications
 
 - Don't report single-run screenshots or exact-match rank as AI
@@ -48,6 +74,9 @@ prompts, ChatGPT and Google AI Overviews, 70k+ responses).
 - Classify brands per prompt as core / tail / absent; moving from tail
   to core is the meaningful win.
 - Treat position-1 changes as noise unless they persist.
+- Run each prompt at least twice per check and report the same-day
+  noise floor next to any change
+  ([[elementera-measuring-ai-search-visibility-2026]]).
 - A 14-day window predicted the next 14 days' leader reasonably well
   (79–85% presence), which suggests two weeks as a usable minimum
   baseline. This is an inference from one study, not a tested rule.

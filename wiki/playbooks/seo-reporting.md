@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 Why / when to use this: use when setting up or refreshing recurring
@@ -101,6 +101,8 @@ period.
   — background on what AI Visibility metrics actually measure.
 - [[ai-answer-volatility]] — why AI visibility needs window-based
   measurement.
+- [[ai-visibility-measurement-checklist]] — what any AI citation or
+  visibility number must declare before it can be compared.
 - [[seo-competitive-analysis]] — competitor benchmarking data that can
   feed into the same report.
 - [[google-search-traffic-attribution]] — Google's referrer values and

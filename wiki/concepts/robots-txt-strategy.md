@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Robots.txt Strategy: What It Is, What It Isn't
@@ -221,6 +221,16 @@ you out of the answer. It removes your own pages as the evidence. Weigh
 any AI-user-agent disallow against this, and check that WAF/bot-
 protection rules aren't 403ing agent fetches unintentionally. See
 [[agent-experience-ax]].
+
+## Parameter URLs and AI crawlers
+
+Blocking or cutting parameter URLs saves Googlebot crawl budget, but
+[[prerender-ai-crawlers-new-page-reach-2026]] found no consistent gain
+in AI crawlers' reach of a site's main pages from it. Only PerplexityBot
+reached significantly fewer main pages on parameter-heavy sites, and
+sites that cut their parameter share saw no measurable lift. Site size
+mattered more. Keep doing it for Google; don't count on it for AI
+crawlers. See [[ai-crawl-reach-and-refetch]].
 
 ## Related pages
 
