@@ -1628,3 +1628,23 @@ Unresolved.
   per [[semrush-ai-search-strategy-4-layers]].
 - [[canonicalization]]'s "Tensions" section became a record of these
   corrections.
+
+## [2026-12-05] ingest | Prerender "How soon AI crawlers fetch new pages" (arXiv 2612.05157)
+
+Saved PDF + text to `raw/studies/prerender-ai-crawlers-new-page-reach-2026.*`. Created [[prerender-ai-crawlers-new-page-reach-2026]], the concept [[ai-crawl-reach-and-refetch]] and the playbook [[getting-pages-into-ai-indexes]]. Updated [[ai-crawlers-and-user-agents]] (reach/refetch section), [[xml-sitemap-optimization-checklist]] (AI-crawler items), [[robots-txt-strategy]] (parameter URLs don't measurably raise AI reach). No conflicts. Vendor study (Prerender sells rendering); UA-only crawler identity; JS-framework customer sites.
+
+## [2026-12-05] ingest | Prerender "Refetch times of AI crawlers" (arXiv 2612.02670)
+
+Saved PDF + text to `raw/studies/prerender-ai-crawler-refetch-times-2026.*`. Created [[prerender-ai-crawler-refetch-times-2026]]; fed [[ai-crawl-reach-and-refetch]], [[getting-pages-into-ai-indexes]], [[ai-crawlers-and-user-agents]] (spoofing data point). Added refetch-lag context (not a new side) to the content-freshness conflict on [[ai-citation-landscape]]. No new conflicts.
+
+## [2026-12-05] ingest | Elementera "Measuring AI Search Visibility for AEO and GEO" (arXiv 2611.36697)
+
+Saved HTML + text (math kept as LaTeX) to `raw/studies/elementera-measuring-ai-search-visibility-2026.*`. Created [[elementera-measuring-ai-search-visibility-2026]] and the playbook [[ai-visibility-measurement-checklist]]. Updated [[ai-answer-volatility]] (draw noise vs real churn; core/fringe at both grains), [[ai-citation-landscape]] (caveat on cited÷retrieved rates; extra support in the top-10 conflict), [[seo-reporting]], [[google-ai-search-visibility-measurement]], and a later-challenge note on [[ahrefs-why-chatgpt-cites-pages-2026]]. Vendor authors (sell AI-visibility measurement); small illustrative panels.
+
+## [2026-12-05] conflict | ChatGPT "cited ÷ retrieved" citation rates
+
+[[ahrefs-why-chatgpt-cites-pages-2026]] reports ChatGPT cites ~50% of retrieved URLs with per-source-type rates; [[elementera-measuring-ai-search-visibility-2026]] found ChatGPT's exposed search_results nearly disjoint from cited sources (5 of 604) on a scraped capture path, so such ratios aren't conditional citation rates. Leaning: different capture paths; keep Ahrefs' directional findings, treat exact rates as path-specific. Unresolved; logged on [[ai-citation-landscape]].
+
+## [2026-12-05] conflict | AI Overview citations vs Google top 10 (update)
+
+New support for the contradicting side: [[elementera-measuring-ai-search-visibility-2026]] reports >50% of AIO-cited domains outside the organic top 10 on a non-branded US commercial panel, weakening the query-mix explanation for the gap with [[ahrefs-b2b-seo-statistics-2025]]'s 76%. Still unresolved; updated on [[ai-citation-landscape]].

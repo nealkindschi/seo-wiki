@@ -1,0 +1,2287 @@
+Refetch times of AI crawlers: a paired comparison with Googlebot
+AI search crawlers take at least twice as long as Googlebot to fetch a page again, and OpenAI’s and
+Anthropic’s training crawlers three to five times as long
+Jens E. d’Hondt, PhD∗
+
+Joe Walsh
+
+jens@prerender.io
+Prerender.io
+
+Prerender.io
+
+arXiv:2612.02670v2 [cs.DB] 3 Dec 2026
+
+Abstract
+AI answer engines learn about the web through three types of crawlers:
+training crawlers collect pages for future models, search crawlers keep the
+engine’s index up-to-date, and user fetchers retrieve a page when a user’s
+prompt triggers it. When a publisher changes a page, an answer engine
+can show the change only after one of these crawlers fetches the page
+again. Previous works have analyzed request counts and distinct pages,
+but none have measured how long a crawler takes to refetch a page. In
+this work, we measure the refetch time of ten crawlers (including eight
+AI crawlers) on Prerender customer sites using a Kaplan-Meier survival
+analysis, and compare it with Googlebot on the same domains in the same
+months. Googlebot fetched half of its pages again within 13 days on a typical
+customer’s site. AI search crawlers are slower: OpenAI’s took 28 days and
+Perplexity’s more than 90. Training crawlers differ by operator, from 6 days
+for Meta’s to 46 for Anthropic’s and 66 for OpenAI’s. User fetchers come
+back as often as users ask: OpenAI’s took 10 days. A bootstrap and a sign
+test over customer accounts find these gaps significant, and they survive
+our robustness checks. We conclude that a change to a page can take weeks
+longer to reach AI search indexes than to reach Google’s, and one and a
+half to two months to reach OpenAI’s and Anthropic’s training crawlers,
+which matters to every publisher whose prices, stock or facts change.
+
+1
+
+Introduction
+
+Prerender renders JavaScript pages for crawlers. When a crawler
+requests a page from a customer’s site, the customer’s integration
+forwards the request to Prerender, which returns a rendered copy
+and logs which crawler asked for which page on which day. These
+crawlers feed different systems: a search engine’s index [6, 29], the
+corpus on which a language model is trained [28], or the index and
+live lookups behind an AI answer engine such as ChatGPT search
+or Perplexity, which retrieves pages to ground its answers [26,
+39]. Each system holds a page in the form its crawler last fetched.
+When a publisher changes a price, corrects an article or updates
+a product page, a system whose crawler has not fetched the page
+again still holds the old version. As such, how long a crawler takes
+to fetch a page again decides how long a change can take to reach
+the system behind it. Search engines have long scheduled their
+recrawls to keep their copies fresh [31]. For AI answers, there is
+an indication that freshness matters too: one study found that the
+language models that rank retrieved pages tend to prefer content
+that looks recent [15].
+Published measurements of AI crawlers do not measure refetch
+times. They fall short in at least one of the following ways: (a) they
+count requests or distinct pages [12, 38], not whether a crawler
+fetches a page it has already fetched, (b) they pool traffic over a vendor’s whole network [4, 11], which mixes how often a crawler
+refetches with how many sites it visits, or, (c) they report “AI
+∗ Corresponding author.
+
+crawlers” as one group [23], although a training crawler, an AI
+search crawler and a fetcher that runs when a user asks have different reasons to come back to a page. This leads us to the research
+question of this paper:
+How long does each AI system’s crawler take to fetch
+a page again, compared with Googlebot on the same
+sites?
+In this work, we measure the refetch time of ten crawlers (including eight AI crawlers): for each page a crawler fetched in a
+month, the number of days until it fetched the page again. Our measurement differs from existing work in two ways. First, it follows
+pages, not requests: a crawler that fetches a page twenty times on
+one day and never again has not refetched it, because all twenty
+fetches saw the same version of the page. Second, it compares each
+crawler with Googlebot on the same domain in the same month,
+so that both crawlers meet a site of the same size, whose pages
+change equally often and which is equally popular, and it reports
+the crawlers by their type (training, AI search and AI user). Figure 1
+previews the result for OpenAI’s crawlers: over 21 months, half of
+OAI-SearchBot’s pages on a typical customer’s site had been fetched
+again within 28 days, and half of GPTBot’s within 66, against 13 and
+14 days for Googlebot on the same domains. The gaps are largest on
+e-commerce sites, whose prices and stock are what a shopper asks
+an AI about (lower half of the figure): there, Googlebot refetched
+half of its pages within 7 days, OAI-SearchBot took 3.9 times as
+long, and GPTBot 8.1 times.
+We start by discussing preliminaries and related work in Section 2. Then, we present our contributions:
+• We define the refetch time of a page and measure it with the
+Kaplan-Meier estimator, pairing each crawler with Googlebot
+on the domains where both are busy (Section 3).
+• We show that the AI search crawlers take at least twice as long as
+Googlebot (OAI-SearchBot 28 days against 13, and PerplexityBot
+more than 90), that the training crawlers split by operator (MetaExternalAgent and Amazonbot as fast as Googlebot, ClaudeBot
+and GPTBot 46 and 66 days), that the user fetcher ChatGPT-User
+is slightly faster than Googlebot, and that ClaudeBot returns on
+a cycle of about 45 days (Sections 4.1 to 4.3).
+• We test these gaps against alternative explanations: they hold on
+most accounts, on sites of every size and type, under ten variants
+of our settings and in every six-month cohort, and spoofed traffic
+would have to make up 59% of OAI-SearchBot’s pages to close
+its gap (Sections 4.4 to 4.7).
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+All sites
+28 days
+
+OAI-SearchBot (AI search)
+Googlebot, same domains
+
+13 days
+66 days
+
+GPTBot (AI training)
+Googlebot, same domains
+
+14 days
+
+E-commerce sites
+27 days
+
+OAI-SearchBot (AI search)
+Googlebot, same domains
+
+7 days
+57 days
+
+GPTBot (AI training)
+Googlebot, same domains
+
+7 days
+
+Figure 1: Googlebot fetches half of its pages again within about two weeks; OpenAI’s search crawler takes about a month, and its
+training crawler about two months, and on e-commerce sites the gaps are larger still. Each bar is a crawler’s median refetch time:
+the number of days by which it had fetched half of the pages it fetched in a month again, on a typical customer’s site (Section 3.3),
+November 2024 to July 2026, on 475 accounts for OAI-SearchBot and 547 for GPTBot; Googlebot is the smartphone Googlebot
+user agent on the same domain-months. The lower block repeats the comparison on the domain-months of e-commerce sites
+(Section 4.6).
+
+2 Preliminaries
+2.1 Definitions and notation
+Crawler. A crawler is a program that fetches web pages on behalf
+of a system, such as a language model’s training corpus, a search
+engine’s index, or an AI answer engine that answers a user’s prompt.
+Every request a crawler sends carries a user agent, a string that
+names the crawler, for example GPTBot, and we name crawlers by
+it. Anyone can send any user agent. A request is spoofed when it
+sends a crawler’s user agent from an IP address outside the ranges
+the crawler’s operator publishes. The customer logs hold no client
+IP addresses to check this, so we never state that a request came
+from GPTBot, only that it identified as GPTBot: we write “requests
+identifying as GPTBot”. Section 4.7 measures how often requests
+are spoofed on the one site where we can check them.
+Type. A crawler’s type is the way a page it fetches reaches a system,
+after what its operator documents (Table 1). An AI training crawler
+collects pages for a language model’s training corpus, which is
+collected in rounds, so a long refetch time is expected. A search
+or AI search crawler collects pages for a search index, which is
+only useful while it matches the live page, so we expect it to refetch
+about as fast as Googlebot. An AI user fetcher retrieves a page when
+a user’s prompt needs it, so it refetches a page as often as users
+ask about it. Meta, Apple and Amazon document more than one
+use for their crawler, and ByteDance none for Bytespider; for these
+four, the type is the main use.
+The difference between an AI search crawler and an AI user
+fetcher is subtle, since both serve the answers of the same engine. OpenAI runs one of each: OAI-SearchBot crawls on OpenAI’s
+own initiative to build the index behind ChatGPT’s search, while
+ChatGPT-User fetches a page only when a user’s prompt leads ChatGPT to it and, as OpenAI documents, is not used to crawl the web
+automatically [33]. To illustrate, a user who asks ChatGPT which
+
+shops sell a certain pair of running shoes gets an answer from
+ChatGPT’s index, built by OAI-SearchBot, without any request to
+the shop. A user who pastes the link to the shop’s product page and
+asks what the shoes cost makes ChatGPT fetch that page live, and
+the request reaches the shop as ChatGPT-User. OpenAI documents
+these two roles, but not how ChatGPT decides between its index
+and a live fetch for a given prompt [33].
+Anthropic, Meta and Perplexity have launched an AI search
+crawler or a user fetcher more recently: Claude-SearchBot and
+Claude-User [2], Meta-WebIndexer [30] and Perplexity-User [36].
+We leave these four out, because too few accounts have enough
+data for them yet: the aggregation of Section 3.3 needs 20 accounts
+with a domain on which both the crawler and Googlebot are busy,
+and the four meet this in only 0, 1, 9 and 6 of the 21 months. The
+same queries can measure them once they have a longer history.
+Googlebot. Throughout, Googlebot means the smartphone Googlebot user agent (the Googlebot string that contains “Android”). We
+use it for two reasons. First, Google has crawled with the smartphone agent since July 2024 [17], so it is the Googlebot that indexes
+the pages. Second, most requests sending the desktop Googlebot
+string are not from Google: only 9.4% of the 107,428 such requests
+pass verification on the one site where we can check, against 55.5%
+for the smartphone string (Section 4.7). Googlebot shares its purpose with the search and AI search crawlers, so for them it is a
+fair baseline; for the training crawlers it is a reference point, not
+a standard they should meet.
+Page. A page is a URL path on a domain without its query string,
+so /shoes?color=red and /shoes are the same page.1
+1 This merges few pages: in October 2026, 0.8% of OAI-SearchBot’s pages and 0.3%
+
+of GPTBot’s were fetched with two or more sets of query parameter names (such as
+?color= and ?size=), against 1.1% of Googlebot’s and, the most of any crawler, 3.5%
+of Bingbot’s. Counting a page as its path plus its query parameter names changes no
+median by more than 4 days (Section 4.5).
+
+Refetch times of AI crawlers: a paired comparison with Googlebot
+
+Table 1: The ten crawlers, by type, with what each operator documents its crawler is for.
+Crawler
+
+Operator
+
+Type
+
+What the operator documents
+
+OAI-SearchBot
+PerplexityBot
+ChatGPT-User
+GPTBot
+ClaudeBot
+Meta-ExternalAgent
+Amazonbot
+Bytespider
+Bingbot
+Applebot
+
+OpenAI
+Perplexity
+OpenAI
+OpenAI
+Anthropic
+Meta
+Amazon
+ByteDance
+Microsoft
+Apple
+
+AI search
+AI search
+AI user
+AI training
+AI training
+AI training
+AI training
+AI training
+Search
+Search
+
+Surfacing websites in ChatGPT’s search; a site that blocks it is not shown in ChatGPT search answers [33]
+Surfacing and linking websites in Perplexity’s results; not used for training [36]
+Fetching pages for a user’s request, not crawling automatically [33]
+Crawling content that may train OpenAI’s foundation models; blocking it does not affect search [33]
+Collecting content that could contribute to model training [2]
+Training AI models, or improving products by indexing content [30]
+Improving Amazon’s products and services; may train Amazon’s models [1]
+No purpose published by ByteDance
+Microsoft’s search crawler
+Search in Spotlight, Siri and Safari; may also train Apple’s models [3]
+
+Table 2: Published measurements of AI crawlers, against this study. “Refetch” asks whether a study measures if a crawler
+fetches a page it has already fetched; “Paired” whether it compares crawlers on the same site.
+Study
+
+Population
+
+Cloudflare [4]
+Cloudflare’s network
+Cloudflare [12]
+Cloudflare’s network
+Vercel and MERJ [38] Vercel’s network
+Botify [27]
+7B+ enterprise log lines
+Kinsta [23]
+5,000+ WordPress sites
+Peer [35]
+924 WordPress sites
+This study (ours)
+
+Window
+
+Measures
+
+2025
+2 months to Jan. 2026
+2024
+2025 to 2026
+Not stated
+Sep. to Oct. 2026
+
+Share of requests
+Unique URLs
+Volume, JavaScript
+OpenAI against Google
+Spread over sites
+Concentration over sites
+
+2,633 accounts, 3.8B pages Nov. 2024 to Oct. 2026 Refetch time
+
+Account and domain. An account is one Prerender customer account,
+and it can hold several domains. An account is active in a month
+when it made at least 30,000 crawler requests in that month, about
+1,000 a day. A domain-month is one domain in one month, the unit
+on which we measure.
+Fetch days. For each month, crawler and page, our data hold the
+set of days of the month on which the crawler fetched the page.
+Since the days are kept per page, the times in this paper are exact to
+the day; days are calendar days in UTC. A fetch is any request the
+crawler sent for the page, whatever the response, since a redirect
+or an error also tells the crawler what the page holds now.
+Refetch time. For a page a crawler fetched in a month, its initial
+fetch is the first day the crawler fetched it in that month, and its
+refetch time is the number of days from the initial fetch to the next
+day on which the crawler fetched the page, in the same month or
+any later one. The literature calls this the revisit interval [8]. A page
+that the crawler has not fetched again by 31 October 2026, the last
+day of our data, has no known refetch time: we only know that it is
+longer than the number of days we followed the page (i.e., the days
+from its initial fetch to 31 October 2026). Such a page is censored,
+the term survival analysis uses for an observation that ends before
+the event it waits for [22, 24].
+Kaplan-Meier estimator. Survival analysis studies how long subjects
+wait for an event, such as a patient’s relapse or a machine’s failure,
+when some subjects leave the observation before the event happens.
+The Kaplan-Meier estimator [22] estimates, for every waiting time
+𝑘, the share of subjects still waiting after 𝑘, without dropping or
+guessing for the subjects that left. Intuitively, it multiplies, over the
+
+Refetch
+
+Paired
+
+no
+no
+no
+no
+no
+no
+
+no
+no
+no
+no
+no
+no
+
+yes
+
+yes
+
+times up to 𝑘, the share of the subjects still observed at each time
+that did not have the event then; a subject that leaves counts for
+as long as it was observed. Klein and Moeschberger [24] describe
+the estimator and its assumptions in detail.
+
+2.2
+
+Problem definition
+
+Problem 1 (Refetch curve and median refetch time). Given a
+crawler 𝑐, a domain 𝑑 and a month 𝑡, let 𝑃𝑐,𝑑,𝑡 be the set of pages 𝑐
+fetched on 𝑑 in 𝑡, each with its refetch time or its censoring time.
+Estimate the refetch curve, the share of pages refetched within 𝑘
+days of their initial fetch,
+Ö
+𝑒𝑗 
+𝑅𝑐,𝑑,𝑡 (𝑘) = 1 −
+1−
+,
+𝑛𝑗
+𝑗 ≤𝑘
+
+where 𝑒 𝑗 is the number of pages of 𝑃𝑐,𝑑,𝑡 refetched after exactly
+𝑗 days and 𝑛 𝑗 the number still waiting and still followed on day
+𝑗 (the Kaplan-Meier estimator, with pages as subjects). Combine
+the curves of all domain-months into one curve 𝑅𝑐 (𝑘) for a typical
+customer (Section 3.3), and find the median refetch time
+𝑇𝑐 = min{𝑘 : 𝑅𝑐 (𝑘) ≥ 1/2}.
+Compare both with Googlebot’s on the same domain-months. Intuitively, 𝑅𝑐 (𝑘) is the share of its pages the crawler had fetched again
+within 𝑘 days on a typical customer’s site, and 𝑇𝑐 the day by which
+it had fetched half of them again.
+A simpler definition would average the days until a refetch over
+all pages. We do not use it, for two reasons. First, many pages
+have no refetch time yet, so we estimate the curve, which uses
+every page for as long as we followed it (Section 3.3), and read the
+median off it rather than a mean, because the median exists as soon
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+as half of the pages have been refetched, while a mean needs the
+refetch time of every page. Second, we work per domain and month,
+because a crawler’s refetch time depends on the site as much as
+on the crawler: a site whose pages rarely change gives no crawler
+a reason to refetch. Comparing a crawler with Googlebot only on
+the same domain in the same month removes the effect of which
+sites a crawler visits.
+The inputs are only the days on which each crawler fetched each
+page. No page content, no client IP address and no information
+about whether a page changed enter the measurement. As such,
+a refetch time says how soon a crawler fetched a page again, not
+whether the system behind it took up a change, nor why the crawler
+came back.
+
+2.3
+
+Related work
+
+Revisit policy and change. How often a crawler should come back
+to a page is an old question for search engines. Brewington and
+Cybenko [5] and Fetterly et al. [16] measured how often web pages
+change. Cho and Garcia-Molina estimated a page’s change rate
+from repeated visits [9] and derived refresh policies that keep a
+crawler’s copies fresh [8], Cho and Ntoulas detected change by
+sampling a site’s pages [10], and later work scheduled revisits by
+the crawler’s resources [13, 14] or by how long a page’s content
+stays relevant [32]. These works design a crawler’s revisits from
+the crawler’s side, with the change rate known or estimated from
+its own visits. We measure from the publisher’s side when deployed
+crawlers actually come back, without knowing when the pages
+change.
+Volume and share of traffic. Cloudflare reports each crawler’s share
+of requests across its network [4], Vercel and MERJ measured the
+volume of each AI crawler and whether it runs JavaScript [38], and
+Botify measured the growth of OpenAI’s crawling against Google’s
+in enterprise logs [27]. These studies count requests over a whole
+network. A crawler that fetches the same 1,000 pages every day
+and a crawler that fetches 1,000 new pages every day send the same
+number of requests, so a request count cannot tell whether a crawler
+keeps its copies current or only discovers new pages. Pooled over
+a network, a count also grows with the number of sites a crawler
+visits, so it cannot say how often any one site is visited again.
+Breadth. Cloudflare reports that Googlebot reaches about 1.70 times
+as many unique URLs as ClaudeBot and 1.76 times as many as
+GPTBot [12]. A unique URL counts once however often it is fetched,
+so this shows how much of the web a crawler has seen, not how
+current its copy of each page is.
+Spread over sites. Two studies of WordPress sites report how unevenly AI crawler traffic is spread over sites [23, 35]. They measure
+volume per site rather than refetches, and they do not pair crawlers
+on the same site.
+Table 2 sets the crawler studies side by side. To the best of our
+knowledge, none of them measures whether or when a crawler
+refetches a page it has already fetched. Yet this is the question a
+publisher faces after changing a page: not how much a crawler
+fetches, nor how many pages it has seen, but how soon it sees the
+change. Answering it needs a measurement that follows each page
+over time, and that compares crawlers on the same sites; this paper
+
+provides both. Since there is no published figure to compare against,
+our baseline is Googlebot itself, measured on the same domains.
+
+3
+
+Methodology: measuring refetch times across
+domains and crawlers
+
+Section 2 named the two challenges behind Problem 1: a crawler’s
+refetch time depends on where it crawls, and many pages are not
+refetched before the data ends. Our measurement addresses them
+in three steps: (a) it pairs each crawler with Googlebot on the same
+domain in the same month, (b) it follows each page from its initial
+fetch across all later months, and, (c) it estimates the refetch curve
+with the Kaplan-Meier estimator per domain-month, combines the
+curves into a typical curve per crawler over accounts and months,
+and reads the median refetch time off it, with intervals from a
+bootstrap over accounts. On these steps rests the headline: half of
+OAI-SearchBot’s pages had been fetched again within 28 days and
+half of GPTBot’s within 66, against 13 and 14 for Googlebot. We
+now present the pairing (Section 3.1), followed by the following of
+pages (Section 3.2), and finally the aggregation, the daily hazard
+and the splits by site (Section 3.3). Table 3 lists every setting with
+its reason; unless mentioned otherwise, all results use it.
+
+3.1
+
+Pairing each crawler with Googlebot
+
+Without pairing, a crawler that visits mostly large, rarely changing
+sites would look like a crawler that rarely refetches. We remove
+this by comparing two crawlers only on domains where both crawl,
+in the same month. Formally, a domain-month (𝑑, 𝑡) is paired for
+crawler 𝑐 when (a) the account is active in 𝑡, (b) both 𝑐 and Googlebot
+made at least 1,000 requests to 𝑑 in 𝑡, and (c) 𝑐 fetched at least 100
+distinct pages on 𝑑 in 𝑡. The third rule keeps the estimate from
+resting on a handful of pages: with 10 pages, one refetch more
+or less would move the refetch curve by ten points, and with 100
+pages by at most one. The rules leave out only small accounts and
+quiet domains: in the months we aggregate (Section 3.3), the paired
+domain-months still hold 95% of OAI-SearchBot’s requests, 95% of
+GPTBot’s and 96% of ClaudeBot’s.
+
+3.2
+
+Following each page across months
+
+For each crawler, domain-month and page, we merge the page’s
+fetch days over all its rows (one per user agent string and set of
+query parameter names), so that a page is counted once. We look
+for the next fetch day in the rest of the month and then in every
+later month up to October 2026. Each page is then a subject of the
+Kaplan-Meier estimator (Section 2): the refetch is its event, and a
+page not refetched by 31 October 2026 leaves the observation on
+that day. To illustrate, a page fetched on 3 and 20 March 2026 has a
+refetch time of 17 days, and a page fetched on 6 March and never
+again up to 31 October 2026 is censored after 239 days: it counts as
+still waiting on each of those 239 days, and then leaves the estimate,
+neither dropped nor counted as refetched. Since only days are kept,
+several fetches on the same day count as one, so retries and redirects
+within a day do not make a crawler look as if it refetched.
+A page fetched in several months enters each of those months
+once, each time with the first fetch of that month as its initial fetch.
+As such, a page a crawler fetches rarely enters fewer months than
+one it fetches daily, and the median refetch time describes the pages
+
+Refetch times of AI crawlers: a paired comparison with Googlebot
+
+Table 3: Default configuration. Unless mentioned otherwise, every result in Section 4 uses these settings.
+Setting
+
+Value
+
+Reason
+
+Period
+Follow-up
+Typical curve
+
+November 2024 to October 2026, 24 whole months
+To 31 October 2026
+Pages first fetched November 2024 to July 2026 (21 months), days 1
+to 90 after the initial fetch
+30,000+ crawler requests in the month
+
+Every month for which our data hold fetch days per page
+The end of the data; November 2026 is held out for a confirmation
+Every page of these months was followed 90 days, so the same
+domain-months enter every day of the curve
+Leaves out small and dormant accounts, whose numbers swing from
+month to month
+Both crawlers active throughout the month
+
+Active account
+Pairing, volume
+Pairing, pages
+Smallest cell
+Interval
+Tests
+
+Crawler and Googlebot each 1,000+ requests on the domain in the
+month
+Crawler 100+ distinct pages in the month
+20 accounts with a paired domain
+95%, bootstrap over accounts, 1,000 resamples, fixed seed
+Paired bootstrap of the ratio to Googlebot, and a sign test over
+accounts, both Holm-corrected
+
+One page more or less moves the refetch curve by at most one point
+No number rests on a few customers
+Accounts are the independent unit
+Accounts are the independent unit; the log-rank test would treat
+pages as independent
+
+a crawler was fetching in a month, the set a publisher’s change
+would meet, not every page it has ever seen.
+
+a day of a curve is reported only when at least 20 accounts have
+a paired domain-month in it.
+
+3.3
+
+Refetch schedule. To see on which days after a fetch a crawler comes
+back to its pages, its refetch schedule, we read the daily hazard off
+the typical curve: for each day 𝑘, the share of the pages not yet
+refetched that the crawler refetched on day 𝑘. A crawler that revisits
+each site on a fixed cycle shows a peak in its hazard at the length of
+that cycle. Since the typical curve rests on the same domain-months
+on every day, such a peak is the crawler’s doing, not a change in
+which sites are counted. A hazard that is highest on the first day
+and falls from there shows no cycle, and says little about how soon
+most pages are refetched: the pages a crawler refetches often leave
+the waiting pages first, so the pages still waiting are more and more
+those it rarely comes back to, and the hazard falls even when the
+crawler keeps the same pace.
+
+Aggregation over accounts and months, and
+splits by site
+
+For each crawler and each day 𝑘 from 1 to 90, we take the median
+of 𝑅𝑐,𝑑,𝑡 (𝑘) over each account’s paired domain-months, and then
+the median over accounts, so that a customer with many domains
+or many months counts once. This gives the typical curve 𝑅𝑐 (𝑘),
+the refetch curve of a typical customer, from which 𝑇𝑐 is read as
+in Problem 1; Googlebot’s typical curve is built the same way on
+the same domain-months.
+The typical curve must rest on the same domain-months on
+every day 𝑘, or it moves for reasons that have nothing to do with
+the crawler. A page first fetched in October 2026 was followed for
+at most 30 days, so if October’s domain-months entered the curve,
+they would leave it on day 31, and the curve would jump on that
+day because a set of sites stopped counting, not because the crawler
+came back. The same would happen on day 61 for September, and
+so on. We therefore pool only the domain-months from November
+2024 to July 2026 (21 of the 24 months), every page of which was
+followed for at least 90 days, and read the curve on days 1 to 90.
+Pages first fetched in the later months are left out, but their fetch
+days still count as refetches of earlier pages.
+Why not a median per domain-month. A simpler aggregation would
+take the median refetch time of each domain-month and then the
+median of those. For the slow crawlers, this would rest on a guess,
+because a domain-month in which fewer than half of the pages were
+refetched within 90 days has no median, only a lower bound. For
+GPTBot, this holds for 26% of the domain-months. Ranking them as
+slower than every measured median gives 73.5 days, and counting
+them at their lower bound gives 65.5. Combining the curves instead
+needs no guess, since a domain-month whose curve stays below
+one half still counts, with its own value, on every day.
+The 95% confidence intervals come from a bootstrap over accounts (1,000 resamples with a fixed seed), recomputing the typical
+curve and its crossing of one half on each resample, since accounts,
+not requests or domains, are the independent unit; throughout the
+paper, a bracket or an “interval” means this interval. A crawler or
+
+Splits by site. To see whether a gap holds on different kinds of
+site, we split the paired domain-months by two properties of the
+site, and repeat the aggregation on each part: (a) its size, measured
+as the number of pages Googlebot fetched on the domain in the
+month, in three bands cut near the terciles (1,242 and 7,264 pages)
+at round numbers: under 2,000, 2,000 to 10,000, and over 10,000
+pages, and, (b) its type (e-commerce, media, SaaS and others), which
+an automated classifier read from each domain’s homepage. We
+keep the labels the classifier gave with a confidence of at least 7 out
+of 10, which cover 64% of the paired domain-months. The classifier
+is a language model: one call over the rendered homepage’s text,
+title and meta description returns one of fourteen site types with a
+confidence from 0 to 10. Against hand labels, it predicts the right
+site type for about 85 to 90% of domains, as its developers report. A
+cell of either split is reported only when at least 20 accounts have
+a paired domain-month in it.
+
+4
+
+Results
+
+The purpose of our experiments was fourfold: (a) to measure how
+long AI crawlers take to refetch a page against Googlebot, (b) to
+test whether the differences hold across customers, site sizes and
+site types, (c) to read each crawler’s refetch schedule, and, (d) to
+bound how far spoofed traffic and our own choices could move
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+over 90 days
+
+PerplexityBot (AI search)
+
+66 days
+
+GPTBot (AI training)
+
+46 days
+
+ClaudeBot (AI training)
+Applebot (Search)
+
+35 days
+
+Bingbot (Search)
+
+34 days
+
+Bytespider (AI training)
+
+33 days
+28 days
+
+OAI-SearchBot (AI search)
+15 days
+
+Amazonbot (AI training)
+10 days
+
+ChatGPT-User (AI user)
+6 days
+
+Meta-ExternalAgent (AI training)
+2
+
+5
+
+10
+
+20
+
+50
+
+100
+
+Median refetch time, days (log scale)
+Googlebot (smartphone), same domains
+
+The crawler
+
+Figure 2: The AI search crawlers take at least twice as long as Googlebot to refetch a page; among the training crawlers, GPTBot
+and ClaudeBot take far longer than the others. Median refetch time for each crawler (blue) and for smartphone Googlebot on
+the same domain-months (green), with the crawler’s type; a triangle marks a median beyond 90 days; log scale. The first day on
+which the typical curve of a customer reaches one half, November 2024 to July 2026, followed to 31 October 2026. Crawlers as
+named by their user agent.
+Table 4: Median refetch time and the share refetched within 30 days, per crawler, against Googlebot on the same domain-months,
+November 2024 to July 2026, with the two significance tests of Section 4. Times in days; brackets are 95% bootstrap intervals
+over accounts; >90: the curve does not reach one half within 90 days. Ratio: the crawler’s median over Googlebot’s. Slower on:
+the accounts on which the crawler’s own median is longer than Googlebot’s, of those where the two differ. p, sign: the sign test
+over those accounts; p, boot: the paired bootstrap of the ratio, whose smallest possible value is 0.02 (1,000 resamples, then the
+correction); both Holm-corrected over the ten crawlers. G: Googlebot. Upper block: search crawlers and user fetchers; lower
+block: training crawlers. Crawlers as named by their user agent.
+Median refetch time (days)
+Crawler
+
+p
+
+Within 30 days (%)
+
+Accounts
+
+Crawler
+
+G
+
+Ratio
+
+Slower on
+
+sign
+
+boot
+
+Crawler
+
+G
+
+OAI-SearchBot
+PerplexityBot
+ChatGPT-User
+Bingbot
+Applebot
+
+475
+443
+620
+1,836
+1,175
+
+28 [26, 31]
+>90 [55, >90]
+10 [9, 11]
+34 [33, 35]
+35 [29, 43]
+
+13 [11, 14]
+12 [11, 14]
+13 [12, 14]
+13 [12, 13]
+14 [13, 15]
+
+2.2 [1.9, 2.5]
+∞ [4.9, ∞]
+0.8 [0.7, 0.9]
+2.6 [2.5, 2.8]
+2.5 [2.1, 3.1]
+
+355 of 422 (84%)
+275 of 376 (73%)
+224 of 552 (41%)
+1,276 of 1,618 (79%)
+883 of 1,037 (85%)
+
+<0.001
+<0.001
+<0.001
+<0.001
+<0.001
+
+0.02
+0.02
+0.02
+0.02
+0.02
+
+52.6
+43.5
+68.0
+47.2
+48.6
+
+73.7
+72.8
+73.8
+69.9
+69.0
+
+GPTBot
+ClaudeBot
+Bytespider
+Amazonbot
+Meta-ExternalAgent
+
+547
+473
+291
+472
+356
+
+66 [61, 81]
+46 [45, 46]
+33 [27, 35]
+15 [12, 25]
+6 [5, 8]
+
+14 [13, 16]
+14 [12, 15]
+12 [10, 14]
+13 [12, 15]
+13 [12, 15]
+
+4.7 [4.1, 5.6]
+3.3 [3.1, 3.8]
+2.8 [2.2, 3.2]
+1.2 [0.9, 1.9]
+0.5 [0.4, 0.6]
+
+440 of 483 (91%)
+380 of 432 (88%)
+190 of 267 (71%)
+237 of 416 (57%)
+132 of 323 (41%)
+
+<0.001
+<0.001
+<0.001
+0.0051
+0.0024
+
+0.02
+0.02
+0.02
+0.22
+0.02
+
+9.0
+20.8
+48.4
+61.1
+68.0
+
+70.1
+71.4
+74.2
+71.9
+71.0
+
+the measured times. We do not assess whether a system took up
+a change or why a crawler refetches (Section 2).
+Data. We use two sources:
+• Customer request logs. Our data hold, for every customer
+site, month, crawler user agent and page, the days on which
+the page was fetched, from November 2024 on. Over the paired
+
+domain-months, we followed 3.8 billion pages of the ten crawlers
+and 1.7 billion of Googlebot, counting a page once for each
+crawler and month in which it was fetched. These are Prerender’s
+customers, mostly sites built on JavaScript frameworks, and a
+crawler appears only when the customer’s integration forwards
+
+Refetch times of AI crawlers: a paired comparison with Googlebot
+
+The crawler
+
+Googlebot (smartphone), same domains
+
+Meta-ExternalAgent
+
+ChatGPT-User
+
+Amazonbot
+
+OAI-SearchBot
+
+Bytespider
+
+Bingbot
+
+Applebot
+
+ClaudeBot
+
+GPTBot
+
+PerplexityBot
+
+% refetched
+
+100
+
+50
+
+0
+
+% refetched
+
+100
+
+50
+
+0
+07
+
+30
+
+60
+
+Days after the fetch
+
+90
+
+07
+
+30
+
+60
+
+Days after the fetch
+
+90
+
+07
+
+30
+
+60
+
+90
+
+Days after the fetch
+
+07
+
+30
+
+60
+
+Days after the fetch
+
+90
+
+07
+
+30
+
+60
+
+90
+
+Days after the fetch
+
+Figure 3: Googlebot refetches most of its pages within weeks; the AI search crawlers follow more slowly, and GPTBot and
+ClaudeBot come back to most of their pages only after one to three months. Each panel is one crawler: the share of its pages it
+had fetched again within 𝑘 days of the initial fetch, for 𝑘 from 1 to 90 (blue), and Googlebot’s on the same domain-months
+(green); the dashed line marks half, where the curve crosses the median refetch time. Typical curves (Section 3.3). Panels
+ordered as in Figure 2; crawlers as named by their user agent.
+its requests to Prerender. The result therefore describes how
+crawlers behave on these sites, not on the web as a whole.
+• prerender.io edge logs. The edge logs of Prerender’s own website hold the client IP address of every request, which we check
+against the address lists and reverse DNS names each crawler
+operator publishes. We use the logs from 8 October to 22 November 2026 only to measure how often a crawler is spoofed
+(i.e., its user agent is adopted, but the IP address is not in the operator’s published ranges), and whether spoofers refetch pages
+(Section 4.7).
+Baselines. Smartphone Googlebot on the same domains is the baseline (Section 2). Bingbot, the other search engine’s crawler, is reported alongside, as a second index crawler.
+Metrics. The headline metric is the median refetch time (Problem 1),
+in days: the day by which a crawler had fetched half of its pages
+again, which needs no window. Next to it, the refetch curve gives
+the share of pages refetched within a given number of days, for
+example within 30 days, and the ratio of a crawler’s median to
+Googlebot’s gives the size of a gap.
+Significance tests. We test whether a crawler’s median refetch time
+differs from Googlebot’s in two ways, both with accounts as the
+independent unit. First, we compute the ratio of the two medians
+on each bootstrap resample, drawing the crawler’s and Googlebot’s
+curves from the same resampled accounts so that the pairing holds;
+its 95% interval excludes 1 when the gap is significant, and the share
+of resamples on the other side of 1 gives a two-sided p-value. Second,
+a sign test reads each account’s own median refetch time off the
+median curve of its paired domain-months, for the crawler and for
+
+Googlebot, and counts the accounts on which the crawler is slower;
+an exact binomial test asks whether that count differs from one half.
+An account whose two medians are equal, or on which neither curve
+reaches one half, is left out of the count. Both tests are corrected for
+testing ten crawlers with Holm’s method [19]. We do not use the
+log-rank test, the textbook test for comparing two Kaplan-Meier
+curves [24], because it treats every page as independent: pages of
+one site share its crawl schedule, so with billions of pages the test
+would call any gap significant.
+Implementation. The analysis is written in Python (NumPy, Polars)
+on the per-page fetch days, the same code for every crawler. The
+data are Prerender customer data and cannot be shared, so the
+study cannot be reproduced outside Prerender; inside Prerender,
+every number in this paper is recomputed from saved queries and
+a frozen copy of their results.
+
+4.1
+
+Refetch times of the AI search crawlers
+
+Figure 2 plots each crawler’s median refetch time, and Table 4 gives
+the numbers. We see that requests identifying as OAI-SearchBot had
+refetched half of their pages after 28 days (95% interval 26 to 31, 475
+accounts), against 13 for Googlebot on the same domains. Requests
+identifying as PerplexityBot had not refetched half of their pages
+within 90 days, against 12 days for Googlebot: their curve rises fast
+in the first week and then flattens just below one half (Section 4.3),
+so its median lies somewhere beyond the days we read. Both gaps
+are significant. OAI-SearchBot’s median is 2.2 times Googlebot’s
+(95% interval 1.9 to 2.5), and on 355 of the 422 accounts where
+the two differ (84%), OAI-SearchBot was the slower one (sign test,
+𝑝 < 0.001). PerplexityBot’s median is at least 4.9 times Googlebot’s
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+Accounts slower
+than Googlebot
+
+Meta-ExternalAgent (AI training)
+
+41% of 323
+
+ChatGPT-User (AI user)
+
+41% of 552
+
+Amazonbot (AI training)
+
+57% of 416
+
+OAI-SearchBot (AI search)
+
+84% of 422
+
+Bytespider (AI training)
+
+71% of 267
+
+Bingbot (Search)
+
+79% of 1,618
+
+Applebot (Search)
+
+85% of 1,037
+
+ClaudeBot (AI training)
+
+88% of 432
+
+GPTBot (AI training)
+
+91% of 483
+
+PerplexityBot (AI search)
+
+73% of 376
+
+0.1x
+
+0.25x 0.5x
+
+1x
+
+2x
+
+4x
+
+10x
+
+25x
+
+An account's median refetch time, crawler over Googlebot on the same domains (log scale)
+
+Figure 4: Most customers see the same gap as the pooled medians: OAI-SearchBot, Applebot, ClaudeBot and GPTBot are slower
+than Googlebot on four out of five accounts or more. For each account, its own median refetch time for the crawler divided by
+Googlebot’s on the same domain-months; the box spans the middle half of the accounts (25th to 75th percentile), the whiskers
+the 10th to 90th percentile, and the bar is the median account; an arrow marks a percentile at which the crawler had not
+refetched half of the account’s pages. The green line marks parity. Right: the share of accounts on which the crawler is the
+slower one (the sign test of Table 4). Log scale; crawlers ordered as in Figure 2, as named by their user agent.
+(the lower end of the 95% interval, since in most resamples its curve
+does not reach one half within 90 days), and it was the slower
+one on 73% of 376 accounts (𝑝 < 0.001). This is not what their
+purpose leads one to expect (Section 2). OAI-SearchBot’s time is
+instead close to those of the other two search crawlers, Bingbot (34
+days) and Applebot (35), so it is Googlebot that refetches unusually
+fast, and OAI-SearchBot refetches like the smaller search engines;
+PerplexityBot is slower still. Therefore, a change to a page can take
+weeks longer to reach the AI search indexes than to reach Google’s.
+Our logs cannot tell whether the AI search crawlers refetch more
+slowly because they crawl on a smaller budget or because they pick
+the pages they expect to change.
+Summary. The AI search crawlers are slower than Googlebot
+by weeks. OAI-SearchBot needed 28 days to refetch half of its
+pages, where Googlebot needed 13, and PerplexityBot took
+longer still. A change to a page can therefore take weeks longer
+to reach ChatGPT search and Perplexity than to reach Google.
+
+4.2
+
+Refetch times of the training crawlers and
+the user fetcher
+
+The training crawlers and the user fetcher ChatGPT-User reach
+an AI answer by other routes than Googlebot’s index (Section 2),
+so for them Googlebot’s time is a yardstick, not a standard they
+should meet.
+Training crawlers. For a training crawler, a long refetch time is
+expected (Section 2), and three of them show it. Requests identifying
+as GPTBot had refetched half of their pages after 66 days (61 to
+81, 547 accounts) and those identifying as ClaudeBot after 46 days
+
+(45 to 46, 473 accounts), against 14 and 14 days for Googlebot.
+Besides PerplexityBot’s, these are the largest gaps in the study:
+4.7 and 3.3 times Googlebot’s median, with GPTBot the slower
+one on 91% of accounts and ClaudeBot on 88% (both 𝑝 < 0.001).
+ByteDance’s Bytespider is slower too, though less so: it took 33
+days, 2.8 times Googlebot’s median (interval 2.2 to 3.2), and was the
+slower one on 71% of accounts (𝑝 < 0.001). The other two training
+crawlers do not behave this way: Amazonbot took 15 days and MetaExternalAgent 6, against 13 for Googlebot on Meta-ExternalAgent’s
+domains. Meta-ExternalAgent is significantly faster than Googlebot
+(ratio 0.5, interval 0.4 to 0.6), while Amazonbot’s median does not
+differ significantly from Googlebot’s (interval 0.9 to 1.9), although
+Amazonbot was the slower one on a small majority of accounts
+(57%, 𝑝 = 0.0051). Meta and Amazon also document uses besides
+training for these crawlers (Table 1), which may explain part of
+the difference; our logs cannot tell which use a request served.
+Therefore, “training crawlers refetch slowly” holds for OpenAI’s,
+Anthropic’s and ByteDance’s, not for the type as a whole. This
+extends Cloudflare’s finding on breadth (Section 2): on the same
+domains, Googlebot also comes back to the pages it has seen far
+sooner.
+User fetcher. Requests identifying as ChatGPT-User had refetched
+half of their pages after 10 days (9 to 11, 620 accounts), against
+13 for Googlebot on the same domains, so it is slightly faster, and
+significantly so (ratio 0.8, interval 0.7 to 0.9; slower on only 41% of
+accounts, 𝑝 < 0.001). This number does not mean what the same
+number means for Googlebot. Googlebot follows a crawl schedule:
+Google decides when to come back to a page, and the time it takes
+is a choice about how fresh to keep its index. ChatGPT-User has
+no schedule: every fetch starts from a user’s prompt (Section 2), so
+
+Refetch times of AI crawlers: a paired comparison with Googlebot
+
+The crawler
+
+Googlebot (smartphone), same domains
+
+Meta-ExternalAgent
+
+ChatGPT-User
+
+Amazonbot
+
+OAI-SearchBot
+
+Bytespider
+
+Bingbot
+
+Applebot
+
+ClaudeBot
+
+GPTBot
+
+PerplexityBot
+
+Days
+
+100
+30
+10
+3
+
+Days
+
+100
+30
+10
+3
+S
+
+M
+Site size
+
+L
+
+S
+
+M
+
+L
+
+S
+
+Site size
+
+M
+
+L
+
+Site size
+
+S
+
+M
+Site size
+
+L
+
+S
+
+M
+
+L
+
+Site size
+
+Figure 5: On larger sites, almost every crawler takes longer, and the AI search crawlers and GPTBot fall further behind Googlebot,
+while ClaudeBot takes about as long on every size. Each panel is one crawler: its median refetch time on the domain-months
+of each size band (blue), and Googlebot’s on the same domain-months (green). S: Googlebot fetched under 2,000 pages of the
+domain in the month; M: 2,000 to 10,000; L: over 10,000. A triangle at the top marks a band whose curve does not reach one half
+within 90 days. Log scale; bands with 20 or more accounts; crawlers as named by their user agent.
+it fetches a page again only when another prompt leads ChatGPT
+to the same page. Its refetch time therefore measures how often
+users’ prompts need a page, which follows the page’s popularity
+among ChatGPT’s users, not a decision by OpenAI about freshness.
+That its time beats Googlebot’s may have a simple reason: the
+pages it fetched in a month are, by construction, pages users were
+asking about, and a page that drew one prompt is likely to draw
+another; our logs cannot test this, since they hold no prompts. This
+should not be interpreted as OpenAI keeping its copy of a page as
+fresh as Google does: a page no user asks about is never fetched
+by ChatGPT-User, and our logs hold no pages that a crawler did
+not fetch.
+Summary. Whether a training crawler refetches slowly depends on its operator, not on its type: OpenAI’s and Anthropic’s crawlers need one and a half to two months to
+come back to half of their pages, and ByteDance’s about a
+month, while Meta’s and Amazon’s keep pace with Googlebot.
+ChatGPT-User comes back slightly faster than Googlebot, but
+because users ask about the same pages again, not because
+OpenAI keeps its copies fresh.
+
+4.3
+
+Refetch curves and refetch schedules
+
+The median is one point on the refetch curve, so Figure 3 plots
+the whole curve, from one day to 90 days. We see that Googlebot
+refetches early: on OAI-SearchBot’s domains, it had fetched 38.0%
+of its pages again within a week and 73.7% within 30 days, against
+10.9% and 52.6% for OAI-SearchBot. PerplexityBot refetched 31.2%
+of its pages within a week, but its curve hardly rises after that (49.5%
+within 90 days), so it comes back to part of its pages within days
+
+and to the rest hardly at all. GPTBot and ClaudeBot had fetched
+only 9.0% and 20.8% of their pages again within 30 days, but 58.3%
+and 82.0% within 90: they come back to most of their pages, but
+late. The quartiles show the same spread: Googlebot had fetched a
+quarter of its pages again within 4 days and three quarters within
+33 on OAI-SearchBot’s domains, while OAI-SearchBot needed 15
+days for a quarter and over 90 for three quarters.
+Figure 7 shows the refetch schedules, the days on which the
+crawlers come back, through the daily hazard (Section 3.3). ClaudeBot follows the clearest cycle in our data: of its pages still waiting
+on day 45, it fetched 25.8% again on that day alone, and 36.0% of
+all its pages were refetched in the five days around it, more than
+in its whole first month. This explains both its median and its narrow interval (45 to 46 days): on a typical site, half of its pages are
+reached on the same days of its cycle. Amazonbot shows peaks
+after one week (23.5% on day 7) and after one month (18.2% on day
+31), and Applebot after about two weeks (6.9% on day 13). GPTBot
+has no clear cycle: its highest hazard, 5.2% on day 34, is a fifth of
+ClaudeBot’s peak. The other crawlers, Googlebot included, have
+their highest hazard on the day after a fetch, and lower ones after
+it. This does not mean that they refetch most of their pages within
+days: within a week, Googlebot had refetched 38.0% of its pages,
+PerplexityBot 31.2% and Bingbot 26.5%. It shows only that they
+come back to some pages daily and to the others far less often
+(Section 3.3).
+Summary. ClaudeBot returns to a site’s pages about once
+every 45 days, which sets its median whatever the site’s size.
+The other crawlers show no cycle this clear: most refetch some
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+e
+e
+erc
+lac
+s
+ce
+etp
+mm
+k
+o
+r
+r vi
+c
+EMa
+Se
+0.9x
+
+Meta-ExternalAgent (AI training)
+
+[0.6, 1.4]
+
+ChatGPT-User (AI user)
+
+[1.1, 1.9]
+
+Amazonbot (AI training)
+
+[1.2, 3.1]
+
+OAI-SearchBot (AI search)
+
+[3.2, 4.3]
+
+Bytespider (AI training)
+
+[3.1, 5.8]
+
+Bingbot (Search)
+
+[3.5, 4.3]
+
+Applebot (Search)
+
+[2.2, 3.6]
+
+ClaudeBot (AI training)
+
+[5.0, 6.6]
+
+GPTBot (AI training)
+
+[6.8, 9.4]
+
+PerplexityBot (AI search)
+
+[7.3, ∞]
+
+1.6x
+2.1x
+
+3.9x
+4.7x
+
+4.0x
+2.6x
+
+6.4x
+8.1x
+n.r.
+
+0.9x
+
+[0.4, 3.9]
+
+0.9x
+
+[0.7, 1.6]
+
+1.8x
+
+[0.6, 2.3]
+
+2.8x
+
+[1.7, 4.4]
+
+2.5x
+
+[1.8, 3.5]
+
+1.7x
+
+[1.5, 2.2]
+
+3.1x
+
+[2.1, ∞]
+
+2.9x
+
+[2.3, 3.8]
+
+4.7x
+
+[3.2, ∞]
+
+n.r.
+
+[∞, ∞]
+
+0.4x
+
+[0.2, 0.7]
+
+0.5x
+
+[0.3, 0.7]
+
+0.6x
+
+[0.4, 1.4]
+
+1.9x
+
+[1.4, 3.3]
+
+2.8x
+
+[1.2, 3.8]
+
+2.6x
+
+[2.1, 3.2]
+
+1.3x
+
+[1.2, 2.2]
+
+2.0x
+
+[1.3, 3.5]
+
+4.1x
+
+[3.1, 5.7]
+
+1.1x
+
+[0.8, 3.2]
+
+g
+ttin
+Be
+3.4x
+
+[0.5, ∞]
+
+0.8x
+
+[0.7, 1.4]
+
+1.3x
+
+[0.9, 2.4]
+
+n.r.
+
+Me
+
+dia
+
+b
+We
+
+0.4x
+1.0x
+1.0x
+
+p
+Sa
+
+aS
+
+0.5x
+
+-
+
+[0.2, ∞]
+
+0.5x
+
+[0.2, 1.0]
+
+[0.2, 1.6]
+
+ap
+
+[0.3, 2.1]
+
+1.2x
+
+[0.4, 2.8]
+
+1.4x
+
+0.5x
+
+gs
+tin
+Lis
+
+l
+ve
+Tra
+
+-
+
+-
+
+1.2x
+
+[0.3, 0.7]
+
+[0.6, 1.8]
+
+1.2x
+
+1.3x
+
+-
+
+[0.3, 2.6]
+
+2.0x
+
+0.4x
+
+[0.3, 0.6]
+
+[0.7, 3.4]
+
+2.7x
+
+1.6x
+
+[1.3, ∞]
+
+[0.7, 2.5]
+
+[0.9, 8.4]
+
+[1.1, 2.5]
+
+[1.5, ∞]
+
+[1.2, 2.6]
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+2.6x
+
+[2.2, ∞]
+
+n.r.
+
+[2.9, ∞]
+
+1.8x
+
+[0.9, 2.2]
+
+2.3x
+
+[1.3, ∞]
+
+n.r.
+
+[∞, ∞]
+
+1.4x
+
+1.9x
+
+[1.1, 1.9]
+
+[1.2, 3.1]
+
+1.8x
+
+3.1x
+
+[1.1, ∞]
+
+[1.2, ∞]
+
+1.6x
+
+2.7x
+
+[0.6, 2.2]
+
+[0.0, ∞]
+
+1.5x
+
+4.3x
+
+[1.1, 3.2]
+
+[1.2, ∞]
+
+n.r.
+
+0.9x
+
+[1.3, ∞]
+
+1/8
+
+[0.4, ∞]
+
+1/4
+
+1/2
+
+1.8x
+
+1.9x
+
+[1.2, 2.4]
+
+[1.3, 3.3]
+
+1.6x
+
+n.r.
+
+[1.0, ∞]
+
+[1.4, ∞]
+
+3.3x
+
+2.9x
+
+[6.1, ∞]
+
+1.5x
+
+2
+
+6.2x
+
+[4.5, 9.7]
+
+3.1x
+
+-
+
+[0.7, ∞]
+
+1
+
+[2.1, 7.5]
+
+n.r.
+
+[2.2, ∞]
+
+1.6x
+
+[1.4, 2.3]
+
+4.1x
+
+-
+
+[1.9, 4.9]
+
+1.8x
+
+[0.9, 2.8]
+
+[1.0, 7.8]
+
+4
+
+8
+
+Ratio of the crawler's median to Googlebot's
+
+Figure 6: The gaps are largest on e-commerce sites, where Googlebot refetches fastest, and smallest on media sites. Each cell
+is the ratio of a crawler’s median refetch time to Googlebot’s on the same domain-months of one site type: blue where the
+crawler is slower, green where it is faster, light at parity, on the log scale of the legend at the bottom right; below each ratio, its
+95% bootstrap interval over accounts, with ∞ where it reaches beyond 90 days; hatched n.r. (no ratio): the crawler’s curve does
+not reach one half within 90 days; a dash: fewer than 20 accounts. Site types as labelled by an automated classifier from each
+domain’s homepage (Section 3.3), on the 64% of paired domain-months it labelled, 1,185 accounts. Crawlers as named by their
+user agent.
+
+pages on the day after a fetch and the rest far later, and GPTBot
+spreads its refetches over its second and third months.
+
+4.4
+
+Refetch times per account and site size
+
+A pooled median could hide that a gap rests on a few customers, or
+on one kind of site. Figure 4 therefore shows the gap account by
+account: for each account, the ratio of its own median refetch time
+for the crawler to Googlebot’s on the same domains. We see that
+the median account has a gap at least as large as the pooled one:
+2.7 for OAI-SearchBot, 3.8 for ClaudeBot and 7.7 for GPTBot. The
+spread is wide, since each account’s median rests on its own few
+domains: for OAI-SearchBot, the middle half of the accounts lies
+between 1.3 and 6.7 times Googlebot’s median. Still, the direction
+holds: OAI-SearchBot was slower on 84% of accounts, ClaudeBot
+on 88% and GPTBot on 91%, while Meta-ExternalAgent was slower
+on only 41%. Therefore, the gaps of Sections 4.1 and 4.2 describe
+most customers, not a few.
+Figure 5 splits the domain-months by size. We see that almost
+every crawler takes longer on a larger site, Googlebot included
+(from 11 days on small sites to 17 on large ones, on OAI-SearchBot’s
+domains). This is expected, since a crawler that fetches a set number
+of pages from a site a day takes longer to get round a larger site. The
+AI search crawlers and GPTBot slow down more: OAI-SearchBot
+took 20 days on small sites and 36 on large ones, PerplexityBot
+
+refetched as fast as Googlebot on small sites (7 days against 9) but
+did not reach one half within 90 days on large ones, and GPTBot
+took 53 days on small sites and more than 90 on large ones. This can
+be attributed, at least in part, to a smaller crawl budget per site: the
+larger the site, the more a smaller budget shows. Our logs cannot
+test this directly, since they do not show how a crawler chooses its
+pages. ClaudeBot is the exception: it took 45 days on small sites and
+46 on large ones, so its gap shrinks as Googlebot slows down (3.5 to
+2.3 times Googlebot’s median). This is what a fixed cycle predicts,
+which ClaudeBot follows (Section 4.3): a crawler that comes back
+to a whole site every 45 days or so takes that long whatever the
+site’s size.
+Summary. The gaps are not the work of a few customers: OAISearchBot, ClaudeBot and GPTBot were slower than Googlebot
+on most accounts (GPTBot on 91%), and on small and large
+sites alike. On large sites, the AI search crawlers and GPTBot
+fall further behind, while ClaudeBot keeps its cycle whatever
+the size.
+
+Refetch times of AI crawlers: a paired comparison with Googlebot
+
+% refetched that day
+
+% refetched that day
+
+The crawler
+
+Googlebot (smartphone), same domains
+
+Meta-ExternalAgent
+
+ChatGPT-User
+
+Amazonbot
+
+OAI-SearchBot
+
+Bytespider
+
+Bingbot
+
+Applebot
+
+ClaudeBot
+
+GPTBot
+
+PerplexityBot
+
+30
+20
+10
+0
+
+30
+20
+10
+0
+07
+
+30
+
+60
+
+90
+
+07
+
+Days after the fetch
+
+30
+
+60
+
+90
+
+Days after the fetch
+
+07
+
+30
+
+60
+
+Days after the fetch
+
+90
+
+07
+
+30
+
+60
+
+Days after the fetch
+
+90
+
+07
+
+30
+
+60
+
+90
+
+Days after the fetch
+
+Figure 7: ClaudeBot comes back on a cycle of about 45 days; most other crawlers show no cycle. Each panel is one crawler: of
+the pages it had not yet fetched again, the share it fetched again on day 𝑘 after the initial fetch, for 𝑘 from 1 to 90 (blue), and
+Googlebot’s on the same domain-months (green), read off the typical curves of Figure 3. Panels ordered as in Figure 2; crawlers
+as named by their user agent.
+Table 5: Under every variant, the AI search crawlers and OpenAI’s and Anthropic’s training crawlers stay slower than Googlebot;
+Meta-ExternalAgent and ChatGPT-User stay faster except on pages new to the crawler. The ratio of each crawler’s median
+refetch time to Googlebot’s on the same domain-months, under the default configuration (Table 3) and under ten variants that
+each change one setting, November 2024 to July 2026; ∞: the crawler’s curve does not reach one half within 90 days. Crawlers
+as named by their user agent.
+Variant
+
+OAI-SearchBot
+
+ChatGPT-User
+
+Meta-ExternalAgent
+
+ClaudeBot
+
+GPTBot
+
+Default (Table 3)
+
+2.2
+
+0.8
+
+0.5
+
+3.3
+
+4.7
+
+Crawler and Googlebot 500+ requests
+Crawler and Googlebot 2,000+ requests
+Crawler and Googlebot 5,000+ requests
+Crawler 300+ pages
+Crawler 1,000+ pages
+Accounts 100,000+ requests
+First paired month per account
+Pages with only 2xx requests
+Page includes parameter names
+Pages new to the crawler
+
+2.2
+2.2
+2.2
+2.2
+2.3
+2.3
+2.4
+2.3
+2.2
+3.0
+
+0.8
+0.8
+0.7
+0.8
+0.8
+0.9
+0.7
+0.8
+0.8
+2.0
+
+0.6
+0.5
+0.4
+0.5
+0.6
+0.5
+0.8
+0.5
+0.5
+3.8
+
+3.5
+3.5
+3.5
+3.3
+3.3
+3.5
+3.5
+3.3
+3.3
+2.2
+
+4.7
+4.9
+4.3
+4.8
+4.9
+4.7
+4.0
+4.7
+5.0
+∞
+
+4.5
+
+Robustness to settings, new pages and time
+
+A result could rest on the settings of Table 3 rather than on the
+crawlers. Table 5 therefore repeats the comparison under ten variants, each of which changes one setting: (a) stricter and looser request and page thresholds for the pairing (Section 3.1), (b) a stricter
+rule for an active account, (c) only each account’s first paired month,
+so that no account and no page counts more than once, (d) only
+the pages whose every request in the month succeeded, since 9.7%
+of OAI-SearchBot’s requests and 4.6% of GPTBot’s got a response
+other than a success (2xx), against 16.8% of Bingbot’s, (e) a page that
+is its path plus its query parameter names, and, (f) only the pages
+
+new to the crawler, where each page enters in the first month in
+which the crawler fetched it, from May 2025 on, so that six months
+of data show it had not been fetched before.
+We see that under the nine settings other than new pages the
+gaps keep their direction and roughly their size: OAI-SearchBot
+took 2.2 to 2.4 times as long as Googlebot, ClaudeBot 3.3 to 3.5
+times and GPTBot 4.0 to 5.0 times, and Meta-ExternalAgent and
+ChatGPT-User stayed faster than Googlebot. On pages new to the
+crawler, every crawler was slower, Googlebot included: it took 21
+to 28 days instead of 13, as a crawler may come back to a page it
+has just found on a different rhythm than to one it knows. The gaps
+still held for OAI-SearchBot (3.0 times as long as Googlebot) and
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+ClaudeBot (2.2 times), and GPTBot did not refetch half of its new
+pages within 90 days, while Meta-ExternalAgent and ChatGPT-User,
+faster than Googlebot on known pages, were slower on new ones
+(3.8 and 2.0 times as long). The gaps also hold over time: split into sixmonth cohorts by the month of the initial fetch, OAI-SearchBot was
+significantly slower than Googlebot in 4 of the 4 cohorts, ClaudeBot
+in 4 of 4 and GPTBot in 4 of 4, with OAI-SearchBot’s ratio between
+1.7 and 2.3.
+Summary. The gaps do not depend on how we chose the
+sites, on counting a page in more than one month, or on the
+period: under every variant and in every six-month cohort,
+OAI-SearchBot, ClaudeBot and GPTBot stayed slower than
+Googlebot.
+
+4.6
+
+Refetch times by site type
+
+Figure 6 splits the domain-months by site type. We see that Googlebot refetches fastest on e-commerce sites (7 days on OAI-SearchBot’s
+domains), and that this is where the gaps are largest: OAI-SearchBot
+took 27 days, 3.9 times Googlebot’s median, ClaudeBot 6.4 times
+and GPTBot 8.1 times. On media sites (news and other content publishers), Googlebot is slower (25 days), and OAI-SearchBot keeps up
+with it (26 days). The gap is significant on 7 of the 9 site types with
+20 or more accounts for OAI-SearchBot, 5 of 8 for ClaudeBot and
+9 of 9 for GPTBot. The e-commerce gaps do not rest on uncertain
+labels: with only the labels the classifier gave with a confidence of
+9 or more (48% of the paired domain-months), OAI-SearchBot took
+3.7 times as long as Googlebot on e-commerce sites and GPTBot
+8.3 times. This should not be interpreted as AI crawlers favoring
+media sites: the split shows where Googlebot is fast, and a media
+site differs from a shop in more than its type (its size, how often
+its pages change, how many new pages it adds).
+Summary. The gaps are largest on e-commerce sites, where
+Googlebot comes back fastest and a shop’s prices and stock
+can wait longest, relative to Google, for the AI crawlers to
+fetch the page again. On media sites, OAI-SearchBot keeps up
+with Googlebot.
+
+4.7
+
+The effect of spoofed traffic
+
+Spoofed requests are mixed into every crawler’s numbers, and prerender.io is the one site where we can check them. There, requests
+naming the crawlers of this study were spoofed far more often
+than those naming smartphone Googlebot (44.5%), from 54.1% for
+ClaudeBot to 83.2% for GPTBot. prerender.io is a site people probe
+on purpose, so we read these rates as an upper bound for customer
+sites.
+We compared, for each crawler, how often spoofed and real
+requests asked for a page on two or more days. The two OpenAI
+crawlers stand out: spoofers came back to their pages far more often
+than the real crawlers, for 70% of the pages that spoofed requests
+naming GPTBot asked for, against 26% for real GPTBot, and 70%
+against 19% for OAI-SearchBot. For the others the two behaved
+alike or the real crawler came back more often: Googlebot (68%
+and 72%), ChatGPT-User (62% and 64%) and ClaudeBot (64% and
+
+Table 6: Guidelines for publishers. M: follows from our measurements; D: derived from the engines’ documentation, not
+tested here.
+Primary concern
+
+What to do
+
+Basis
+
+AI answers stay
+current
+
+Keep the AI search and AI user crawlers
+allowed
+
+M, D
+
+A change is urgent
+
+Announce it, do not wait for a refetch
+
+M, D
+
+What a model learns
+
+Get the page right before its first fetch
+
+D
+
+Was a change seen?
+
+Look for a verified refetch in the logs
+
+D
+
+78%); PerplexityBot’s spoofers came back somewhat more often
+(69% against 58%). Spoofers that behave like OpenAI’s add refetches,
+so if they do the same on customer sites, the real OpenAI crawlers
+are slower than we measured: our times for them are lower bounds,
+and the gaps to Googlebot are at least as large as we report. For
+Googlebot, ChatGPT-User and ClaudeBot this check shows no sign
+of extra refetches, and for PerplexityBot the difference is smaller;
+the bound below covers the opposite case.
+The opposite kind of spoofer, which requests a page once and
+never again, would make a crawler look slower than it is. We bound
+its effect by assuming that spoofers made up as large a share 𝑠 of a
+crawler’s pages on customer sites as of its requests on prerender.io’s
+main site (without the app, API and documentation subdomains,
+which people probe more), and never refetched. Every refetch then
+belongs to the real crawler, and its median is the day by which the
+measured share not yet refetched falls to (1 + 𝑠)/2 rather than to
+one half; we apply the same bound to Googlebot. Even then, real
+OAI-SearchBot took 17 days, GPTBot 35 and ClaudeBot 45, against
+9 or fewer for real Googlebot, so their gaps remain. PerplexityBot’s
+gap would shrink to 10 days against 8, so it depends on how much
+of its traffic on customer sites is spoofed. Turned around, the same
+bound gives the share of one-time spoofers at which a crawler’s gap
+would close, keeping Googlebot unadjusted, which favors closing
+it: 59% of OAI-SearchBot’s pages, 81% of ClaudeBot’s and 90% of
+GPTBot’s, against spoofed shares of 38.3%, 25.2% and 60.3% of their
+requests on prerender.io’s main site, a site people probe on purpose.
+For PerplexityBot the share is 27%, below its 31.3% there.
+Summary. Spoofers came back to their pages far more often
+than the real OpenAI crawlers, so our times for OAI-SearchBot
+and GPTBot are lower bounds: the real crawlers are at least this
+slow. Even if spoofers never came back, the gaps of OpenAI’s
+and Anthropic’s crawlers would remain.
+
+5
+
+Guidelines for publishers
+
+Based on our results, we provide the following guidelines for a
+publisher who wants AI answers to reflect its pages, summarized in
+Table 6. Each is marked measured when it follows from our results,
+or derived when it rests on the engines’ documentation and was
+not tested here.
+• In the case of keeping AI answers current, keep OAI-SearchBot,
+PerplexityBot and ChatGPT-User allowed. Measured: they come
+
+Refetch times of AI crawlers: a paired comparison with Googlebot
+
+back within weeks or days, far sooner than GPTBot and ClaudeBot. Derived: a site that blocks OAI-SearchBot is not shown in
+ChatGPT search answers, while GPTBot can be blocked on its
+own [33].
+• In the case of an urgent change (a price, a correction, a recall), announce it rather than wait for a refetch. Measured: OAISearchBot took 28 days to refetch half of its pages, against 13 for
+Googlebot. Derived: an accurate sitemap lastmod and IndexNow
+reach Google and Bing [7, 18, 20], though neither OpenAI nor
+Perplexity documents that it reads them; for ChatGPT, a business can also keep its details and products current in ChatGPT’s
+Business Hub [34].
+• In the case of what a model learns from a page, get the page
+right before it is first fetched. Derived: GPTBot took 66 days and
+ClaudeBot 46 to fetch half of their pages again, and 41.7% of
+GPTBot’s pages had not been fetched again after three months,
+so a page may be held in its first version for months; our data
+cannot show which version a model learns from.
+• In the case of knowing whether a change was seen, look in
+the site’s own logs for a refetch since the change, from an IP
+address in the operator’s published ranges. Derived: a crawler
+that has not fetched the page since cannot have the new version,
+and many requests that name a crawler are spoofed (Section 4.7).
+These guidelines were obtained on Prerender customer domains
+where both the crawler and Googlebot are busy, from November
+2024 to October 2026.
+
+6
+
+Conclusions
+
+We considered the problem of how long a crawler takes to fetch a
+page again, and measured it for ten crawlers against smartphone
+Googlebot on the same Prerender customer domains over 24 months,
+with a measurement that (a) holds the site and the month fixed,
+and (b) follows each page across months, counting pages not yet
+refetched. Our evaluation revealed that OAI-SearchBot took 28 days
+to refetch half of its pages, against 13 for Googlebot, and PerplexityBot more than 90. Among the training crawlers, ClaudeBot took 46
+days and GPTBot 66, while Meta’s and Amazon’s crawlers kept pace
+with Googlebot. These gaps are significant, hold on most accounts
+and on sites of every size, and are largest on e-commerce sites.
+We conclude that a change to a page can take weeks longer to
+reach AI search indexes than to reach Google’s, and one and a
+half to two months to reach OpenAI’s and Anthropic’s training
+crawlers, which matters to every publisher whose prices, stock or
+facts change.
+Limitations and next steps. Crawler identity rests on the user agent:
+crawlers can also be told apart by how they behave [21], but our
+data hold only the claim, and spoofing makes our times for OpenAI’s crawlers lower bounds (Section 4.7); only client IP addresses
+on customer sites could settle how much. A refetch shows that a
+crawler fetched a page again, not that the system behind it took up
+the change, and a change made between two visits waits less than
+a whole refetch time. Only crawlers that customers forward to Prerender appear, only domains where both the crawler and Googlebot
+are busy enter, and a page is a path; counting its parameter names
+
+or only successful fetches changes no order. A request that a customer’s CDN answers from its own cache never reaches Prerender,
+so a refetch can go unseen and refetch times look longer; Googlebot meets the same caches on the same domains, which should
+limit the effect on the gaps, but we cannot measure it. Requests
+for robots.txt do not reach Prerender either (our data hold 0 for
+October 2026), so we do not see the crawling rules a site sets, which
+earlier studies of robots.txt examined [25, 37]. The four newer
+crawlers can be measured with the same queries once they have a
+longer history (Section 2). The study was chosen after exploring
+October 2026; next, the same queries run unchanged on November
+2026, which no part of this study has used, and a further study can
+test whether announcing a change makes the AI search crawlers
+refetch sooner.
+Conflict of interest. The authors work for Prerender, a company that
+sells server-side rendering, and so have a commercial interest in
+understanding how crawlers behave.
+
+References
+[1] Amazon. Amazon web search crawlers: Amazonbot. Amazon Developer, 2026.
+Accessed 20 November 2026. URL: https://developer.amazon.com/amazonbot.
+[2] Anthropic. Does Anthropic crawl data from the web, and how can site owners
+block the crawler? Claude Help Center, 2026. Describes ClaudeBot, Claude-User
+and Claude-SearchBot; accessed 20 November 2026. URL: https://support.claude
+.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-howcan-site-owners-block-the-crawler.
+[3] Apple. About Applebot. Apple Support, 2026. Describes Applebot and ApplebotExtended; accessed 20 November 2026. URL: https://support.apple.com/enus/119829.
+[4] David Belson. The 2025 Cloudflare Radar year in review. The Cloudflare Blog,
+December 2025. Published 15 December 2025; data 1 January to 2 December
+2025. URL: https://blog.cloudflare.com/radar-2025-year-in-review/.
+[5] Brian E. Brewington and George Cybenko. How dynamic is the Web? Computer
+Networks, 33(1–6):257–276, 2000.
+[6] Sergey Brin and Lawrence Page. The anatomy of a large-scale hypertextual web
+search engine. Computer Networks and ISDN Systems, 30(1–7):107–117, 1998.
+http://infolab.stanford.edu/~backrub/google.html.
+[7] Fabrice Canel and Krishna Madhavan. Keeping content discoverable with
+sitemaps in AI powered search. Bing Webmaster Blog, July 2025. Published 31 July
+2025; accessed 20 November 2026. URL: https://blogs.bing.com/webmaster/July2025/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search.
+[8] Junghoo Cho and Hector Garcia-Molina. Effective page refresh policies for web
+crawlers. ACM Transactions on Database Systems, 28(4), 2003. doi:10.1145/95
+8942.958945.
+[9] Junghoo Cho and Hector Garcia-Molina. Estimating frequency of change. ACM
+Transactions on Internet Technology, 3(3), 2003.
+[10] Junghoo Cho and Alexandros Ntoulas. Effective change detection using sampling.
+In Proceedings of the 28th International Conference on Very Large Data Bases
+(VLDB), pages 514–525, 2002.
+[11] Cloudflare. A deeper look at AI crawlers: Breaking down traffic by purpose and
+industry. The Cloudflare Blog, August 2025. https://blog.cloudflare.com/aicrawler-traffic-by-purpose-and-industry/.
+[12] Cloudflare. Google’s AI advantage: why crawler separation is the only path to
+a fair internet. The Cloudflare Blog, January 2026. Published 30 January 2026.
+URL: https://blog.cloudflare.com/uk-google-ai-crawler-policy/.
+[13] E. G. Coffman, Jr., Zhen Liu, and Richard R. Weber. Optimal robot scheduling
+for web search engines. Journal of Scheduling, 1(1):15–29, 1998.
+[14] Jenny Edwards, Kevin S. McCurley, and John A. Tomlin. An adaptive model for
+optimizing performance of an incremental web crawler. In Proceedings of the
+10th International Conference on World Wide Web (WWW), pages 106–113, 2001.
+[15] Hanpei Fang, Sijie Tao, Nuo Chen, Kai-Xin Chang, and Tetsuya Sakai. Do large
+language models favor recent content? a study on recency bias in LLM-based
+reranking. arXiv preprint arXiv:2509.11353, 2025. https://arxiv.org/abs/2509.11353.
+[16] Dennis Fetterly, Mark Manasse, Marc Najork, and Janet L. Wiener. A large-scale
+study of the evolution of web pages. In Proceedings of the 12th International
+Conference on World Wide Web (WWW), pages 669–678, 2003. doi:10.1145/77
+5152.775246.
+[17] Google Search Central. Mobile indexing vLast final final (1).doc. Google Search
+Central Blog, June 2024. Published 3 June 2024. URL: https://developers.google.
+com/search/blog/2024/06/mobile-indexing-vlast-final-final.doc.
+
+Jens E. d’Hondt, PhD and Joe Walsh
+
+[18] Google Search Central. Build and submit a sitemap. Google Search Central
+documentation, 2026. Google uses lastmod if it is consistently and verifiably
+accurate; accessed 20 November 2026. URL: https://developers.google.com/sear
+ch/docs/crawling-indexing/sitemaps/build-sitemap.
+[19] Sture Holm. A simple sequentially rejective multiple test procedure. Scandinavian
+Journal of Statistics, 6(2):65–70, 1979.
+[20] IndexNow. IndexNow FAQ. indexnow.org, 2026. Participating engines (Amazon,
+Bing, Naver, Seznam.cz, Yandex, Yep) share submissions; accessed 20 November
+2026. URL: https://www.indexnow.org/faq.
+[21] Gregoire Jacob, Engin Kirda, Christopher Kruegel, and Giovanni Vigna. PUBCRAWL: Protecting users and businesses from CRAWLers. In Proceedings of the
+21st USENIX Security Symposium, 2012.
+[22] Edward L. Kaplan and Paul Meier. Nonparametric estimation from incomplete
+observations. Journal of the American Statistical Association, 53(282):457–481,
+1958. doi:10.1080/01621459.1958.10501452.
+[23] Kinsta. For AI traffic, the average website doesn’t exist. Kinsta, 2026. Page
+metadata dates it 17 September 2026; vendor-authored. URL: https://kinsta.com
+/ai-crawler-traffic/.
+[24] John P. Klein and Melvin L. Moeschberger. Survival Analysis: Techniques for
+Censored and Truncated Data. Springer, New York, 2nd edition, 2003. doi:
+10.1007/b97377.
+[25] Santanu Kolay, Paolo D’Alberto, Ali Dasdan, and Arnab Bhattacharjee. A larger
+scale study of robots.txt. In Proceedings of the 17th International Conference on
+World Wide Web (WWW), poster, 2008.
+[26] Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir
+Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela. Retrieval-augmented generation for
+knowledge-intensive NLP tasks. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020), 2020. arXiv:2005.11401, https://arxiv.org/abs/2005.11401.
+[27] Chris Long. OpenAI has tripled their crawl of the web: An analysis of 7B+ log files.
+Botify blog (guest post), April 2026. Published 23 April 2026; vendor-authored.
+URL: https://www.botify.com/blog/openai-tripled-web-crawl.
+[28] Shayne Longpre, Robert Mahari, Ariel Lee, Campbell Lund, Hamidah Oderinwale,
+William Brannon, Nayan Saxena, Naana Obeng-Marnu, Tobin South, Cole Hunter,
+et al. Consent in crisis: The rapid decline of the AI data commons. Advances in
+Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks
+
+Track, 2024. arXiv:2407.14933, https://arxiv.org/abs/2407.14933.
+[29] Christopher D. Manning, Prabhakar Raghavan, and Hinrich Schütze. Introduction
+to Information Retrieval. Cambridge University Press, Cambridge, UK, 2008.
+Chapter 20, “Web crawling and indexes”. https://nlp.stanford.edu/IR-book/.
+[30] Meta. Meta web crawlers. Meta for Developers, 2026. Describes MetaExternalAgent and Meta-WebIndexer; accessed 24 November 2026. URL: https:
+//developers.facebook.com/docs/sharing/webmasters/web-crawlers.
+[31] Christopher Olston and Marc Najork. Web crawling. Foundations and Trends in
+Information Retrieval, 4(3):175–246, 2010. http://infolab.stanford.edu/~olston/pu
+blications/crawling_survey.pdf.
+[32] Christopher Olston and Sandeep Pandey. Recrawl scheduling based on information longevity. In Proceedings of the 17th International Conference on World Wide
+Web (WWW), 2008. doi:10.1145/1367497.1367557.
+[33] OpenAI. Bots. OpenAI developer documentation, 2026. Describes GPTBot,
+OAI-SearchBot and ChatGPT-User; read via the 2026-11 field scan. URL: https:
+//developers.openai.com/api/docs/bots.
+[34] OpenAI. Your business, in ChatGPT. OpenAI, 2026. Business Hub, Business
+Agents and product feeds; no publication date on the page; accessed 24 November
+2026. URL: https://openai.com/business/businesses-in-chatgpt/.
+[35] Peer. AI crawler activity on small business websites: Evidence from server logs
+of 924 WordPress sites, September to October 2026. Zenodo preprint, October
+2026. The author co-founded LovedByAI, whose plugin produced the logs;
+author’s first name not recorded. URL: https://zenodo.org/records/23673360,
+doi:10.5281/zenodo.23673360.
+[36] Perplexity. Perplexity crawlers. Perplexity documentation, 2026. Describes
+PerplexityBot and Perplexity-User; accessed 20 November 2026. URL: https:
+//docs.perplexity.ai/guides/bots.
+[37] Yang Sun, Ziming Zhuang, and C. Lee Giles. A large-scale study of robots.txt.
+In Proceedings of the 16th International Conference on World Wide Web (WWW),
+poster, 2007. doi:10.1145/1242572.1242726.
+[38] Vercel and MERJ. The rise of the AI crawler. Vercel Engineering Blog, December
+2024. URL: https://vercel.com/blog/the-rise-of-the-ai-crawler.
+[39] Peixian Zhang, Qiming Ye, Zifan Peng, Kiran Garimella, and Gareth Tyson.
+Source coverage and citation bias in LLM-based vs. traditional search engines.
+arXiv preprint arXiv:2512.09483, 2025. https://arxiv.org/abs/2512.09483.
+
+

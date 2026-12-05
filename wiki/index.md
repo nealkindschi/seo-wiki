@@ -37,6 +37,7 @@ short summary.
 - [[grounding-snippets]] — The sentence-level extracts AI search actually feeds the model: extractive stitching, lead bias, a ~2,000-word per-query budget split by rank, falling coverage on long pages, one-turn transience, and platform differences.
 - [[ai-mode-response-markup]] — Unverified, single-source catalogue of Google AI Mode's internal rendering tags (lists, carousels, product/offer cards), 30 entity types with "required attributes," and fallback rules. Low confidence.
 - [[ai-crawlers-and-user-agents]] — Reference for AI bots, fetchers and robots.txt control tokens: categories, SEJ log volumes, IP verification links, robots.txt behavior, and blocking decisions.
+- [[ai-crawl-reach-and-refetch]] — How much of a site AI crawlers fetch (new pages in 30 days: OAI-SearchBot 39%, PerplexityBot 28% vs Googlebot 80–97%) and how long they take to refetch (OAI-SearchBot 28 days, GPTBot 66, ClaudeBot 46 vs Googlebot 13); budget-not-discovery, importance ordering, e-commerce lag.
 - [[structured-data-and-schema-markup]] — Schema.org/JSON-LD's three roles (rich results, entity clarity, AI visibility): weak ranking correlation, FAQ rich-result restriction, entity markup, the "visible structured data" naming trap, and an unresolved conflict over whether schema raises AI citations.
 - [[reddit-and-community-sources-in-ai-search]] — How Reddit and other UGC feed AI answers: UGC share by engine, ChatGPT retrieving Reddit without citing it, Grok's site-targeting, the 2025/2026 Reddit drops in ChatGPT, and buyers verifying on Reddit.
 - [[canonicalization]] — How Google picks a canonical URL from several signals, keeping sitemaps, internal links, pagination and robots.txt consistent, and the robots.txt and sitemap corrections from the 2026-12-05 lint.
@@ -80,6 +81,8 @@ short summary.
 - [[glossary-page-build-checklist]] — Six-phase glossary build checklist: term sourcing (incl. customer language), topic-grouped architecture, consistent entry template, internal linking, DefinedTerm markup/accessibility, measurement and quarterly maintenance.
 - [[google-search-traffic-attribution]] — Identifying Google organic traffic in analytics/server logs: exact `Referer` values (web, Android/iOS Google app), origin-only referrer (no query), blank-referrer causes, redirect pitfalls, and a checklist for reconciling with Search Console.
 - [[google-ai-search-visibility-measurement]] — Search Console reporting for Google's AI features (clicks, CTR, query groups, impression share, platform properties, property groups), a gap-finding checklist, and Favorites/Search profile features.
+- [[ai-visibility-measurement-checklist]] — Designing and auditing AI citation/visibility tracking: ≥2 runs per check, noise floor, occasion-aware intervals, the 11 fields every citation number must declare, and red flags in vendor numbers.
+- [[getting-pages-into-ai-indexes]] — Steps to get new and changed pages fetched by AI search crawlers: prominent internal links, get it right before first fetch, sitemap/IndexNow/Business Hub, log verification, keep search bots allowed.
 
 ## Sources
 
@@ -210,3 +213,6 @@ short summary.
 - [[sej-ai-user-agents-crawler-list-2026]] — SEJ's Nov 2026 list of 40 AI agents and tokens with server-log volumes, visitor-to-request ratios by platform, and bot verification advice.
 - [[google-ai-search-conversation-2026]] — Google (Danny Sullivan) on being heard in AI answers: non-commodity and multimodal content, platforms, authentic participation, Favorites, Search profiles.
 - [[google-search-generative-ai-insights-2026]] — Google's Search Console launch: AI query groups and impression share, AI clicks/CTR, platform-property AI reporting, property groups.
+- [[prerender-ai-crawlers-new-page-reach-2026]] — Prerender (arXiv, Dec 2026): share of a site's new pages 10 crawlers fetch vs Googlebot on the same pages, 2,677 sites; AI crawlers fetch less of every site, not later.
+- [[prerender-ai-crawler-refetch-times-2026]] — Prerender (arXiv, Dec 2026): median refetch times of 10 crawlers vs Googlebot over 24 months; AI search crawlers ≥2× slower, GPTBot/ClaudeBot 3–5×, worst on e-commerce; spoofing bounds.
+- [[elementera-measuring-ai-search-visibility-2026]] — Elementera (arXiv, Nov 2026): what AI citation metrics measure — five averaging layers incl. query fan-out, draw noise vs churn, rendered list as collider, ChatGPT search_results ≠ citation pool, 11-item reporting checklist.

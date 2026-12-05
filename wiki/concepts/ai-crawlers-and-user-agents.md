@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # AI Crawlers and User Agents
@@ -160,6 +160,26 @@ are in `raw/articles/sej-ai-user-agents-crawler-list-nov-2026.md`.
 - After a change, confirm search crawlers still reach the pages meant
   to stay open.
 
+## Reach and refetch
+
+Request volume says how much a bot crawls, not how much of *your*
+site it holds or how current that copy is. Paired against Googlebot on
+the same Prerender customer sites
+([[prerender-ai-crawlers-new-page-reach-2026]],
+[[prerender-ai-crawler-refetch-times-2026]]):
+
+- OAI-SearchBot fetched 39% of a site's new pages within 30 days
+  (Googlebot 94%) and took a median 28 days to refetch a page
+  (Googlebot 13).
+- PerplexityBot reached 28% and took more than 90 days to refetch.
+- GPTBot and ClaudeBot took 66 and 46 days to refetch.
+
+Details are on [[ai-crawl-reach-and-refetch]], and the action steps on
+[[getting-pages-into-ai-indexes]]. The same work found 54–83% of
+requests naming these AI crawlers were spoofed on prerender.io (44.5%
+for smartphone Googlebot), which reinforces the verification steps
+above.
+
 ## What to expect in logs
 
 A missing bot is not automatically a fault. At SEJ, `Claude-SearchBot`
@@ -174,3 +194,4 @@ returns per crawl also differ widely by platform; see
 - [[robots-txt-audit-checklist]] — operational checks.
 - [[how-google-search-works]] — the crawl pipeline.
 - [[agentic-web-optimization]] — designing for agents that act on a site.
+- [[ai-crawl-reach-and-refetch]] — how much of a site AI crawlers fetch, and how fast they return.

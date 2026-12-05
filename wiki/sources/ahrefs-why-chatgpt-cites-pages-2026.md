@@ -68,3 +68,11 @@ segmented by source type the way this study is, and this study's news
 vertical specifically *does* show a freshness preference, partially
 consistent with AirOps), but not resolved since neither source
 directly tests the other's segmentation.
+
+## Later challenge (2026-12-05)
+
+[[elementera-measuring-ai-search-visibility-2026]] found ChatGPT's
+exposed search-results field nearly disjoint from its cited sources on
+a different capture path, which calls into question whether
+"cited ÷ retrieved" rates are true conditional citation rates. Logged as
+unresolved Conflicting Evidence on [[ai-citation-landscape]].

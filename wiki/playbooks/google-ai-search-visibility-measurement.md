@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Measuring Visibility in Google's AI Search Features (Search Console)
@@ -80,3 +80,6 @@ more than 100 impressions. Individual queries are not shown.
   gap.
 - [[controlling-ai-feature-inclusion]] — the opposite goal.
 - [[seo-reporting]] — where these metrics get reported.
+- [[ai-visibility-measurement-checklist]] — for third-party citation
+  tracking outside Search Console (runs per check, noise floor,
+  reporting fields).

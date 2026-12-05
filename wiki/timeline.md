@@ -689,9 +689,14 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 
 [[growth-memo-how-software-buyers-use-ai-2026]] · created [[ai-assisted-b2b-buying-journey]]
 
+
 ## 2026-11-10 — November 2026 core update begins
 
 [[google-search-status-dashboard-history]] · updated [[google-algorithm-update-history]]. Third core update of 2026; still rolling out as of the 2026-11-10 snapshot (no duration yet). Past core updates ran ~6–45 days, most 12–19.
+
+## 2026-11-26 — Elementera publishes a measurement framework for AI citation/visibility metrics (draw noise, fan-out marginalization, collider bias)
+
+[[elementera-measuring-ai-search-visibility-2026]] · created [[ai-visibility-measurement-checklist]]; updated [[ai-answer-volatility]]
 
 ## 2026-12-01 — Search Engine Journal publishes AI user-agent crawler list with server-log volumes
 
@@ -704,3 +709,7 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 ## 2026-12-01 — Search Console adds AI query groups, impression share, AI clicks/CTR, platform-property AI reporting and property groups
 
 [[google-search-generative-ai-insights-2026]] · created [[google-ai-search-visibility-measurement]]
+
+## 2026-12-03 — Prerender publishes paired studies: AI crawlers fetch 28–65% of new pages in 30 days and refetch 2–5× slower than Googlebot
+
+[[prerender-ai-crawlers-new-page-reach-2026]] · [[prerender-ai-crawler-refetch-times-2026]] · created [[ai-crawl-reach-and-refetch]]
