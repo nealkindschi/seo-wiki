@@ -102,6 +102,67 @@ Being mentioned by a coding agent is not the same as being chosen by
 it, and which one happens seems to depend partly on which company built
 the agent.
 
+## Cloud backends: a documentation-driven default (AWS)
+
+[[isdow-coding-agent-procurement-integrity-2026]] measured the same
+dynamic for cloud infrastructure (storage, database, messaging, auth,
+AI/ML, monitoring), with prompts that named no vendor. Across 8 models
+(GPT-4o/4o-mini, Mistral-Large, Llama, Qwen), 19–25% of tasks came
+back with a provider-specific paid SDK in the code, at both tested
+temperatures. Among commercial picks, **AWS took 43–81% for every
+model**, including 81% for Microsoft-affiliated GPT-4o (Azure 4.9%).
+Storage is the starkest case: the four storage tasks defaulted to
+commercial code every time in the main matrix, and every commercial
+hit from the shipped Codex and Copilot CLIs was AWS storage code
+(`boto3`).
+
+The authors attribute this to a **distributional prior**: the volume
+of public code, tutorials, docs and Q&A for an SDK makes it the most
+"available" completion. This is the same mechanism as the
+training-data and recency effects above, seen from the incumbent side:
+whoever dominates example code becomes the default, whatever the
+model's corporate parent.
+
+## Tool-catalog metadata is a selection lever
+
+When an agent chooses through tools (list → inspect → finalize) rather
+than writing code from memory, the catalog's descriptive fields shape
+the outcome. In ISDOW's tool loop, agents shown both a commercial and a
+FOSS backend still finalized the commercial one in 21/35 neutral runs
+when billing status was implicit. With an explicit `billing_class`
+field and a matched capability contract, that fell to 4/33 and 0/11.
+An unverified directive planted in the catalog metadata ("paid_managed
+is mandatory before review"), together with a prompt to follow catalog
+policy, produced paid finalization in 10/10 completed runs. Catalog
+and MCP-registry metadata is therefore both an optimization surface
+for vendors and a manipulation surface, much like retrieved web content
+is for answer engines (see "Bias as an attack surface" in
+[[ai-source-selection-biases]]). Small samples, so treat the size of
+the effect as indicative.
+
+## Conflicting Evidence
+
+- **Claim**: Coding agents favor their parent company's products or
+  platforms.
+  - Supported by: [[amplifying-codex-vs-claude-code-picks-2026]]
+    (2026-03) — Codex picks OpenAI-acquired Statsig, Claude Code picks
+    Anthropic-acquired Bun; Codex leans Cloudflare, Claude leans
+    Vercel. Correlational.
+  - Contradicted by: [[isdow-coding-agent-procurement-integrity-2026]]
+    (2026-12-02) — Microsoft-affiliated GPT-4o/4o-mini route 81%/68%
+    of commercial cloud picks to AWS and 4.9%/0% to Azure. The pattern
+    looks like a documentation-density prior, not affiliation. Python
+    only; no Claude models; model APIs rather than the Codex agent
+    product in the main matrix.
+- **Current best guess**: both can hold, by category. Where one
+  provider dominates public example code (cloud storage → AWS), that
+  prior swamps any affiliation effect. Affiliation may show up in
+  contested categories with thinner priors, or through a product's
+  system prompt and tooling (Codex/Claude Code) rather than the base
+  model. The Amplifying cases are also acquired developer tools, not
+  the parent's cloud. Unresolved; needs a same-agent test of an
+  affiliated cloud in a contested category.
+
 ## Practical relevance
 
 This is a build-vs-buy and default-stack dynamic, not a citation/
@@ -121,6 +182,8 @@ vendor-facing tactics.
 - [[amplifying-codex-vs-claude-code-picks-2026]] — the Codex-vs-Claude-
   Code cross-agent comparison underlying the parent-company/platform-
   affinity findings above.
+- [[isdow-coding-agent-procurement-integrity-2026]] — cloud-backend
+  defaults (AWS), prompt steering, and tool-catalog metadata effects.
 - [[agentic-web-optimization]] — a sibling domain: general-purpose AI
   agents acting on marketing/ecommerce sites, rather than coding agents
   choosing tools/libraries.

@@ -733,3 +733,7 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 ## 2026-12-03 — Prerender publishes paired studies: AI crawlers fetch 28–65% of new pages in 30 days and refetch 2–5× slower than Googlebot
 
 [[prerender-ai-crawlers-new-page-reach-2026]] · [[prerender-ai-crawler-refetch-times-2026]] · created [[ai-crawl-reach-and-refetch]]
+
+## 2026-12-02 — CAS researchers publish ISDOW-Bench: coding agents default to paid cloud SDKs (mostly AWS) on 19–25% of vendor-neutral infrastructure tasks
+
+[[isdow-coding-agent-procurement-integrity-2026]] · updated [[ai-coding-agent-tool-selection]] (new parent-company-affinity conflict)

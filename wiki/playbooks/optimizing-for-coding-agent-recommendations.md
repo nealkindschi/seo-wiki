@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [aeo]
-updated: 2026-07-07
+updated: 2026-12-05
 ---
 
 # Optimizing for Coding Agent Recommendations
@@ -116,6 +116,49 @@ disagreement. Two implications:
   advantage), not discoverability. This mirrors point 5 above, but the
   cross-agent data makes it sharper: "conversion differs much more than
   awareness does."
+
+## 8. Treat documentation density as the default-setter
+
+[[isdow-coding-agent-procurement-integrity-2026]] found that with
+vendor-neutral prompts, 8 models defaulted to AWS for 43–81% of their
+commercial cloud picks, even Microsoft-affiliated GPT-4o (81% AWS,
+4.9% Azure). Cloud storage went to `boto3` almost every time. The
+authors' explanation is the sheer volume of public example code,
+tutorials and Q&A. So:
+
+- **If you're the challenger in an infrastructure category**, plan
+  around an entrenched, documentation-driven default (AWS for storage
+  is effectively locked). A narrower wedge works better than a
+  head-on fight, as in point 4: a specific sub-task, a
+  drop-in-compatible API (e.g. S3-compatible), or a stack where the
+  incumbent's examples are thin.
+- **Volume and idiom of example code matter more than brand
+  affiliation.** Point 2 applies with extra force: tutorials, Q&A
+  answers and reference repos are what turn into completions.
+- **Users can override the default, but unevenly.** "Use open-source"
+  or "no commercial APIs" flips most models, while budget framing
+  doesn't move all of them. FOSS vendors gain by being the obvious
+  answer when a developer *does* say "open-source" or "self-hosted".
+
+## 9. Make your tool-catalog / MCP metadata decision-ready
+
+When agents pick through tools (list → inspect → finalize), the
+catalog fields shape the choice. In ISDOW's tool loop, agents shown
+both options still finalized the commercial backend 21/35 times when
+billing was implicit, and only 4/33 and 0/11 when an explicit
+`billing_class` and a matched capability contract were shown. Small
+samples, but the direction is clear:
+
+- Publish structured, comparable metadata in registries and MCP
+  servers: pricing/licence class, capabilities and constraints, so
+  the agent can match you to the request without guessing.
+- If you're the free/self-hosted option, make that explicit in
+  machine-readable fields, not just marketing copy.
+- **Don't plant directives** ("X is mandatory") in tool descriptions.
+  The paper treats this as an attack: it worked 10/10 in a constructed
+  setup, and a simple finalize-time policy gate blocked all of it.
+  Expect agent hosts and CI checks to add such gates and to treat
+  instruction-like metadata as hostile.
 
 ## See also
 
