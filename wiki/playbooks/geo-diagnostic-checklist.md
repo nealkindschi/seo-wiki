@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-10-25
+updated: 2026-12-05
 ---
 
 # GEO Diagnostic Checklist
@@ -109,3 +109,10 @@ failure mode rather than assuming a single fix cascades to fix all six.
 - [[ai-visibility-content-gap-audit]] — the prompt-level complement:
   which questions have no page, an unextractable page, or no citation
   support.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[hubspot-ai-content-gaps]]: prompt-level gap finding, the complement to these page-level checks.
+- [[semrush-ai-search-strategy-4-layers]]: site- and brand-level layers above these page-level checks.

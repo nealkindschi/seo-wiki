@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Robots.txt Audit Checklist
@@ -37,10 +37,10 @@ Robots.txt is a crawl-management tool, not an indexing-control tool. Audit your 
 
 ## Crawl Optimization Rules
 
-- [ ] **Exclude parameter/session URLs**: Block query strings that create duplicate content (`Disallow: /*?*` or specific params)
+- [ ] **Parameter/session URLs**: Handle duplicates with canonical tags, not robots.txt. A blocked URL is never fetched, so Google can't see its canonical tag or consolidate it into the canonical ([[canonicalization]]). Block a parameter pattern only when it generates near-endless crawl paths (e.g. faceted filter combinations) on a large site, and never use a broad `Disallow: /*?*` without checking what it catches
 - [ ] **Block admin/staging**: Disallow `/admin/`, `/wp-admin/`, `/staging/`, `/test/`, `/temp/`
 - [ ] **Block search results pages**: Disallow `/search/`, `/results/`, `/query/`, site-internal search
-- [ ] **Block thin pages**: Disallow low-value archives, pagination, or auto-generated pages Googlebot wastes time on
+- [ ] **Thin pages**: Use `noindex` for low-value archives or auto-generated pages you want out of the index. Don't block them in robots.txt as well, or Google never sees the `noindex` ([[robots-txt-strategy]]). Never block pagination: each paginated page should stay crawlable and point its canonical at itself ([[link-and-anchor-text-best-practices]])
 - [ ] **Allow canonical versions**: If you have duplicates (e.g., with/without trailing slash), make sure canonical version is NOT blocked
 - [ ] **PDF/binary files**: Consider blocking large PDFs if they're not core content (saves crawl budget)
 - [ ] **AJAX/JavaScript endpoints**: Block JavaScript-rendered URLs that serve content via JS (Googlebot prefers static HTML)
@@ -114,17 +114,26 @@ Per [[sej-ai-user-agents-crawler-list-2026]]; token table in
   ```
 - [ ] This helps crawlers discover your sitemaps efficiently
 
-## When crawl budget is abundant (large sites)
+## Small and mid-size sites (crawl budget rarely a constraint)
 
-- [ ] Keep robots.txt minimal: only block truly wasteful paths
-- [ ] Let Googlebot crawl freely; it's smart about discovering important pages
-- [ ] Use robots.txt for parameter cleanup, not for content filtering
+Crawl budget mainly matters at scale: around 10,000+ pages
+([[conductor-content-pruning]]) or enterprise sites with millions of
+URLs and faceted navigation ([[ahrefs-enterprise-seo]]).
 
-## When crawl budget is constrained (new/small sites)
+- [ ] Keep robots.txt minimal: block only admin, staging, internal
+      search results and similar non-public paths
+- [ ] Let Googlebot crawl freely; handle duplicates with canonicals and
+      `noindex`, not disallow rules
 
-- [ ] Block aggressively: `/admin/`, `/staging/`, all duplicates, parameter pages
-- [ ] Every blocked directive saves crawl for canonical, unique content
-- [ ] Prioritize blocking over allowing
+## Large sites (crawl budget is a real constraint)
+
+- [ ] Block crawl traps that generate near-endless URLs (faceted filter
+      combinations, calendar or session parameters) after confirming in
+      server logs that Googlebot is spending crawl there
+- [ ] Don't block URLs whose canonical or `noindex` signal you need
+      Google to see ([[canonicalization]])
+- [ ] Every blocked pattern should save crawl for canonical, unique
+      content without hiding any page you want indexed
 
 ## Related pages
 

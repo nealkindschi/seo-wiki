@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-07-07
+updated: 2026-12-05
 ---
 
 # AI Coding Agent Tool Selection
@@ -124,3 +124,9 @@ vendor-facing tactics.
 - [[agentic-web-optimization]] — a sibling domain: general-purpose AI
   agents acting on marketing/ecommerce sites, rather than coding agents
   choosing tools/libraries.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[semrush-optimize-for-agentic-web]]: the agentic-web sibling domain: agents acting on sites, not recommending tools.

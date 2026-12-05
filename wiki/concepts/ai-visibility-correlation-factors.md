@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-10-08
+updated: 2026-12-05
 ---
 
 # AI Visibility Correlation Factors
@@ -123,6 +123,11 @@ Lowest-quality penalty target, not just a non-factor.
   - Supported by: this page's Ahrefs correlation data
     ([[ahrefs-ai-brand-visibility-correlations]]), where off-site
     factors top the ranking.
+  - Also supported (directionally) by: [[google-ai-search-conversation-2026]] (2026-12-01).
+    Google's own tips include being active on social and video
+    platforms and joining web discussions authentically. This is official
+    endorsement of off-site presence as *a* lever, with no data on how it
+    compares to own-site readability, so it doesn't settle the conflict.
   - Contradicted by: [[ora-ax-is-the-new-aeo-2026]] (2026-10-08,
     37,927 agent runs, 1,056 sites). With brand fame, prior model
     knowledge, *and off-site citation breadth* matched, own-site
@@ -203,6 +208,7 @@ ChatGPT-targeting guidance for smaller/challenger brands).
 
 ## See also
 
+- [[reddit-and-community-sources-in-ai-search]]: how community presence feeds AI answers.
 - [[traditional-seo-ranking-factors]] — the classic-SERP equivalent
   correlation study, with a direct side-by-side comparison table. Most
   strikingly, backlinks/Domain Rating are meaningful for classic SERP
@@ -221,3 +227,10 @@ ChatGPT-targeting guidance for smaller/challenger brands).
   correlation finding that generated the unresolved Conflicting Evidence
   section above, plus the retrieval-rank-as-gatekeeper mechanism in
   [[ai-citation-landscape]].
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[google-search-quality-evaluator-guidelines-2025-09]]: official quality framing behind the content-volume finding.
+- [[semrush-ranking-factors-study-2024]]: independent correlation data from a classic-search ranking study.

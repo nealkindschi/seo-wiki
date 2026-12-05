@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-10-25
+updated: 2026-12-05
 ---
 
 # Agentic Web Optimization
@@ -97,6 +97,11 @@ unmeasured as of the source.
   feeds what agents synthesize.
   - Supported by: [[semrush-optimize-for-agentic-web]] (2026-06-16);
     off-site correlation data in [[ai-visibility-correlation-factors]].
+  - Also supported (directionally) by: [[google-ai-search-conversation-2026]] (2026-12-01).
+    Google's own tips include being active on social and video
+    platforms and joining web discussions authentically. This is official
+    endorsement of off-site presence as *a* lever, with no data on how it
+    compares to own-site readability, so it doesn't settle the conflict.
   - Contradicted by: [[ora-ax-is-the-new-aeo-2026]] (2026-10-08). With
     off-site citation breadth matched, own-site readability drove a
     1.9× recommendation gap. The authors argue tactics shaping what's
@@ -164,3 +169,9 @@ elsewhere on this page. Vendor source; see
   measurement framework drawn from this concept.
 - [[semrush-ai-search-strategy-4-layers]] — the answer-ready vs.
   agent-ready distinction above.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[princeton-commercial-persuasion-ai-conversations-2026]]: sponsored-product steering in AI chat, relevant once agents transact for users.

@@ -1,6 +1,7 @@
 ---
 type: source
 tags: [seo]
+date_published: unknown
 date_ingested: 2026-07-11
 origin: raw/articles/google-images-seo.md
 ---

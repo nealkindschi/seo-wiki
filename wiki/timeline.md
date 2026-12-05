@@ -162,6 +162,10 @@ low-severity/non-ranking-factor.
 optimizing content for generative/answer engines, later accepted to
 KDD '24 (August 2024).
 
+## 2023-11-28 — Wenstein Beyond Digital publishes "Boosting SEO with Strategic Glossary Pages" (favors one page per term, DefinedTerm schema)
+
+[[linkedin-wenstein-strategic-glossary-pages]] · created [[glossary-pages-for-seo]]
+
 ## 2024-01-03 — Semrush publishes "Ranking Factors Study 2024"
 
 [[semrush-ranking-factors-study-2024]] · established
@@ -179,6 +183,10 @@ weak.
 ## 2024-03-05 — March 2024 spam update
 
 [[google-search-status-dashboard-history]]. Duration: 14 days, 21 hours.
+
+## 2024-03-13 — Goodspeed publishes Framer-template glossary SEO article (byline date; header shows 2026-10-30)
+
+[[goodspeed-seo-glossary-visibility]] · supports [[glossary-pages-for-seo]]
 
 ## 2024-05-23 — HeyDay Marketing publishes "Maximize Your SEO with Effective Footer Optimization"
 
@@ -238,6 +246,10 @@ Backfilled during the 2026-09-04 lint.
 
 [[google-search-status-dashboard-history]]. Duration: 16 days, 18 hours.
 
+## 2025-08 to 2025-09 — Reddit's share of ChatGPT responses falls from ~60% to ~10%, then stabilizes alongside Wikipedia (per Semrush; dates approximate, reconcile with the Aug 2026 Reddit drop)
+
+[[semrush-ai-search-strategy-4-layers]] · flagged on [[ai-citation-landscape]]
+
 ## 2025-08-26 — August 2025 spam update
 
 [[google-search-status-dashboard-history]]. Duration: 26 days, 15 hours.
@@ -250,6 +262,9 @@ Backfilled during the 2026-09-04 lint.
 The canonical, official definition of E-E-A-T, YMYL, Page Quality tiers,
 and the Scaled/Site-Reputation/Expired-Domain abuse patterns underlying
 much of the SEO/AEO industry's terminology.
+
+## 2025-09-17 — "When Content is Goliath and Algorithm is David" published: large-scale study finds Google AI Overview citation preference driven by content perplexity and source-set semantic homogeneity, intrinsic to the underlying LLM rather than platform-specific engineering
+[[goliath-david-generative-search-perplexity-2025]] · updated [[ai-citation-landscape]] and [[geo-content-optimization-tactics]]
 
 ## 2025-11-12 — Yoast publishes internal linking guide
 
@@ -320,6 +335,10 @@ newer tools (e.g. Prisma 79%→0%, Drizzle 21%→100%).
 Bun), Cloudflare-vs-Vercel platform lock-in, and the finding that
 "conversion differs much more than awareness does" between agents.
 
+## 2026-03 — Google Research / UIUC publish R4T-Diffusion (arXiv 2603.06397): fanout sub-queries generated as vectors by a small diffusion model, ~20× faster than LLM text fanout (research only, not web search)
+
+[[dejan-textless-query-fanout-explainer-2026]] · created [[query-fanout]]
+
 ## 2026-03-10 — Ahrefs updates its internal linking guide
 
 [[ahrefs-internal-links-for-seo]] · updated [[link-and-anchor-text-best-practices]].
@@ -327,6 +346,14 @@ Recommends 3-5 contextual links per article, pyramid/silo+topic-cluster
 site structure, and the reasonable-surfer link-placement model;
 conflicts with Google's explicit refusal to give a numeric link-count
 target (see that playbook's Conflicting Evidence section).
+
+## 2026-03-10 — Google Research et al. publish "Thinking to Recall": reasoning expands LLM parametric recall through factual priming (generative self-retrieval), and hallucinated intermediate facts raise wrong-answer rates
+
+[[gekhman-thinking-to-recall-2026]] · updated [[parametric-memory-vs-grounding]]
+
+## 2026-03-18 — HubSpot updates "Niche Markets" guide (passion-first niche finder)
+
+[[hubspot-niche-market]] · created [[niche-selection-and-validation]]
 
 ## 2026-03-24 — March 2026 spam update
 
@@ -346,6 +373,9 @@ lint.
 ## 2026-03-27 — March 2026 core update
 
 [[google-search-status-dashboard-history]]. Duration: 12 days, 4 hours.
+
+## 2026-04-05 — Princeton publishes "Commercial Persuasion in AI-Mediated Conversations": LLM chat interfaces nearly triple sponsored-product selection vs. traditional search, mostly via disparaging alternatives; disclosure labels largely ineffective at helping users detect it
+[[princeton-commercial-persuasion-ai-conversations-2026]] · new concept [[ai-mediated-commercial-persuasion]]
 
 ## 2026-04-15 — Ahrefs publishes "Why ChatGPT Cites One Page Over Another"
 
@@ -377,6 +407,9 @@ overlap (16-59%) much wider/less consistent than brand overlap
 unresolved conflict between citation-level fragmentation and
 brand-level convergence findings.
 
+## 2026-04-29 — "From Citation Selection to Citation Absorption" published: measurement framework across ChatGPT/Google AI Overview/Perplexity shows citation breadth and depth diverge sharply by platform, and identifies structural/evidence-genre drivers of how deeply a citation is absorbed into an answer
+[[citation-selection-vs-absorption-geo-framework-2026]] · updated [[ai-citation-landscape]] and [[geo-content-optimization-tactics]]
+
 ## 2026-05 — Muck Rack publishes "Generative Pulse: What Is AI Reading?"
 
 [[muckrack-generative-pulse-ai-reading-may-2026]] · established
@@ -396,6 +429,21 @@ across a full year of samples — independent large-scale confirmation
 of cross-engine citation fragmentation, plus a presence/portability/
 concentration measurement framework.
 
+## 2026-05-13 — "Measuring Google AI Overviews" published (arXiv:2605.14021)
+
+[[arxiv-measuring-google-ai-overviews-2026]] · created
+[[ai-overview-grounding-and-fidelity]]; updated
+[[ai-citation-landscape]], [[aio-ctr-impact]] and
+[[geo-content-optimization-tactics]]. First large-scale independent
+academic audit of Google AI Overviews: 55,393 trending queries and
+7,583 AIOs observed Mar 13-Apr 21 2026, finding 13.7% activation
+(64.7% on question-form queries), AIO-cited domains more credible than
+co-displayed organic results (PC1 0.732 vs 0.645) with less UGC (14.2%
+vs 41.4%), 29.8% of cited domains absent from the first page, 11.03%
+of claims unsupported by their own cited sources, and 50.63% of cited
+pages running visible ads against only 2.16% of AIO SERPs carrying
+Google's own.
+
 ## 2026-05-14 — Peec AI publishes "The Listicle Rank Effect"
 
 [[peec-ai-listicle-rank-effect-2026]] · updated
@@ -406,9 +454,20 @@ shifts AI-response visibility, answer placement, and mention count,
 with effect size/shape varying by market maturity (B2B SaaS, Emerging
 MarTech, US Finance) and engine retrieval strategy.
 
+## 2026-05-19 — SEO My Clicks publishes glossary-as-semantic-hub guide
+
+[[seomyclicks-glossary-page-seo-2026]] · conflicts with per-term structure on [[glossary-pages-for-seo]]
+
 ## 2026-05-21 — May 2026 core update
 
 [[google-search-status-dashboard-history]]. Duration: 11 days, 21 hours.
+
+## 2026-06 — Microsoft, Google and Hugging Face (with GitHub, Snowflake and others) publish draft Agentic Resource Discovery (ARD) spec: agents search a registry for tools, MCP servers and other agents before calling anything
+
+[[ora-ax-is-the-new-aeo-2026]] · updated [[agentic-web-optimization]]
+
+## 2026-06-04 — WebKnoGraph paper published: open-source GNN framework for evaluating internal-linking interventions before deployment, finding automatic link selection trades semantic coherence for authority gain
+[[webknograph-gnn-internal-linking-2026]] · updated [[link-and-anchor-text-best-practices]]
 
 ## 2026-06-15 — Growth Memo publishes "Topics Matter for Third-Party Authority Signals"
 
@@ -444,6 +503,10 @@ Google countermeasures (organic demotion, AI disclaimer language)
 with affected-site visibility declining from January 2026 through
 May 2026.
 
+## 2026-06-21 — DEJAN publishes "Grounding Snippets" (7,060-query analysis of AI grounding extraction)
+
+[[dejan-grounding-snippets-2026]] · created [[grounding-snippets]]
+
 ## 2026-06-23 — Semrush publishes "Technical SEO Checklist for Search Engines and AI Search"
 
 [[semrush-technical-seo-checklist]] · established
@@ -468,6 +531,10 @@ than a non-recommended competitor. Its measurement finding matters more
 ChatGPT referral, so standard analytics absorbs AI's influence into
 ordinary branded organic. US desktop only, three verticals,
 correlational. Backfilled during the 2026-09-04 lint.
+
+## 2026-06-27 — DEJAN publishes "Generative Self-Retrieval"
+
+[[dejan-generative-self-retrieval-2026]] · updated [[parametric-memory-vs-grounding]]
 
 ## 2026-06-29 — Google publishes official guidance on optimizing for AI Overviews/AI Mode
 
@@ -496,6 +563,12 @@ Introduces a three-part AI bot taxonomy (training, search/indexing,
 user query/retrieval) and a server-log-vs-citation gap-analysis method
 for diagnosing why a frequently-crawled page isn't being cited.
 
+## 2026-07 — First large-scale citation study of Chinese-language generative search engines (DeepSeek, Doubao, Tencent Yuanbao, Qwen) published, finding a 39.3% silent-citation rate and 8.3% brand-exposure rate from citation pool to visible answer
+[[chinese-generative-search-citation-study-2026]] · updated [[ai-citation-landscape]]
+
+## 2026-07-01 — Spotify publishes "As It Was" (SIGIR '26): LLM-as-judge search evaluation grounded in historical user-behavior data (QRI cards) beats semantic-only judges on alignment with real user preference and live A/B outcomes
+[[spotify-llm-search-eval-behavioral-grounding-2026]] · new concept [[llm-as-judge-behavioral-grounding]]
+
 ## 2026-07-02 — Semrush publishes "AI Overviews Are Expanding Across Commercial Intent Search"
 
 [[semrush-ai-overviews-commercial-search-2026]] · updated
@@ -505,6 +578,10 @@ uniform-growth phase in the 2025 study. AIOs cluster on the highest-CPC
 keywords in nearly every industry, and Google Ads/AIO coexistence on the
 same SERP roughly doubled year over year. Backfilled during the
 2026-09-04 lint.
+
+## 2026-07-03 — Surnex publishes "Finding a Niche": demand-first framework with AI-search discoverability checks
+
+[[surnex-finding-a-niche]] · created [[niche-validation-playbook]]
 
 ## 2026-07-06 — Growth Memo publishes "Why Most Original Data Never Gets Cited"
 
@@ -537,139 +614,72 @@ Wirecutter and Consumer Reports.
 listicles with no algorithmic correction observed, and sharp platform
 divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 
-## 2026-07-01 — Spotify publishes "As It Was" (SIGIR '26): LLM-as-judge search evaluation grounded in historical user-behavior data (QRI cards) beats semantic-only judges on alignment with real user preference and live A/B outcomes
-[[spotify-llm-search-eval-behavioral-grounding-2026]] · new concept [[llm-as-judge-behavioral-grounding]]
+## 2026-07-08 — DEJAN publishes Content Optimization Engine insights (2,249 LLM re-ranking experiments; framing beats credentials)
 
-## 2026-04-05 — Princeton publishes "Commercial Persuasion in AI-Mediated Conversations": LLM chat interfaces nearly triple sponsored-product selection vs. traditional search, mostly via disparaging alternatives; disclosure labels largely ineffective at helping users detect it
-[[princeton-commercial-persuasion-ai-conversations-2026]] · new concept [[ai-mediated-commercial-persuasion]]
-
-## 2026-06-04 — WebKnoGraph paper published: open-source GNN framework for evaluating internal-linking interventions before deployment, finding automatic link selection trades semantic coherence for authority gain
-[[webknograph-gnn-internal-linking-2026]] · updated [[link-and-anchor-text-best-practices]]
-
-## 2025-09-17 — "When Content is Goliath and Algorithm is David" published: large-scale study finds Google AI Overview citation preference driven by content perplexity and source-set semantic homogeneity, intrinsic to the underlying LLM rather than platform-specific engineering
-[[goliath-david-generative-search-perplexity-2025]] · updated [[ai-citation-landscape]] and [[geo-content-optimization-tactics]]
-
-## 2026-04-29 — "From Citation Selection to Citation Absorption" published: measurement framework across ChatGPT/Google AI Overview/Perplexity shows citation breadth and depth diverge sharply by platform, and identifies structural/evidence-genre drivers of how deeply a citation is absorbed into an answer
-[[citation-selection-vs-absorption-geo-framework-2026]] · updated [[ai-citation-landscape]] and [[geo-content-optimization-tactics]]
-
-## 2026-07-19 — "Do Generative AI Assistants Respect robots.txt?" published: controlled experiment finds Claude/Mistral comply with robots.txt while DeepSeek/Gemini/Grok/Qwen do not, and identifies generic-user-agent attribution gaps and access/answer divergence
-[[ai-assistants-robots-txt-compliance-2026]] · updated [[robots-txt-strategy]]
-
-## 2026-07 — First large-scale citation study of Chinese-language generative search engines (DeepSeek, Doubao, Tencent Yuanbao, Qwen) published, finding a 39.3% silent-citation rate and 8.3% brand-exposure rate from citation pool to visible answer
-[[chinese-generative-search-citation-study-2026]] · updated [[ai-citation-landscape]]
-## 2026-05-13 — "Measuring Google AI Overviews" published (arXiv:2605.14021)
-
-[[arxiv-measuring-google-ai-overviews-2026]] · created
-[[ai-overview-grounding-and-fidelity]]; updated
-[[ai-citation-landscape]], [[aio-ctr-impact]] and
-[[geo-content-optimization-tactics]]. First large-scale independent
-academic audit of Google AI Overviews: 55,393 trending queries and
-7,583 AIOs observed Mar 13-Apr 21 2026, finding 13.7% activation
-(64.7% on question-form queries), AIO-cited domains more credible than
-co-displayed organic results (PC1 0.732 vs 0.645) with less UGC (14.2%
-vs 41.4%), 29.8% of cited domains absent from the first page, 11.03%
-of claims unsupported by their own cited sources, and 50.63% of cited
-pages running visible ads against only 2.16% of AIO SERPs carrying
-Google's own.
-## 2026-09-14 — "Why Your Content Isn't Getting Cited: A GEO Diagnostic Checklist" published (Lumar)
-
-[[lumar-geo-diagnostic-checklist]] · created [[geo-diagnostic-checklist]]
-
-## 2026-06 — Microsoft, Google and Hugging Face (with GitHub, Snowflake and others) publish draft Agentic Resource Discovery (ARD) spec: agents search a registry for tools, MCP servers and other agents before calling anything
-
-[[ora-ax-is-the-new-aeo-2026]] · updated [[agentic-web-optimization]]
+[[dejan-content-optimization-engine-2026]] · conflict on [[generative-engine-optimization]]
 
 ## 2026-07-09 — OpenAI migrates ChatGPT's app directory to a plugin directory
 
 [[ora-ax-is-the-new-aeo-2026]] · updated [[agent-experience-ax]]
 
-## 2026-08-08 — ChatGPT `site:` queries jump from ~0% to 23–24% of background searches, aimed at official sites; Reddit's share of ChatGPT citations falls ~86% within a week (3.83% → 0.52%, Promptwatch), later partly recovering to ~1.5%
-
-[[ora-ax-is-the-new-aeo-2026]] · time-sensitivity note added to [[ai-citation-landscape]]
-
-## 2026-09-08 — Meta launches Muse with service connectors (uses APIs first, browser as fallback); Amazon blocks it, Shopify keeps merchants reachable via declared Shop Pay checkout path
-
-[[ora-ax-is-the-new-aeo-2026]] · updated [[agent-experience-ax]]
-
-## 2026-10-08 — ora research publishes "AX is the New AEO" (arXiv:2609.34951): agent-ready sites recommended 1.9× more often; training data supplies only 7–10% of agent answers
-
-[[ora-ax-is-the-new-aeo-2026]] · created [[agent-experience-ax]], updated [[agentic-web-optimization]], [[optimizing-for-the-agentic-web]]
-
-## 2026-10-06 — DEJAN (Dan Petrovic) publishes "Link Building & Outreach for AI Search": link-incongruence thesis, four editorial-link rules, adversarial link integration
-
-[[dejan-link-building-outreach-ai-search]] · created [[editorial-link-integration]], [[parametric-memory-vs-grounding]]; updated [[link-building]]
-
-## 2025-08 to 2025-09 — Reddit's share of ChatGPT responses falls from ~60% to ~10%, then stabilizes alongside Wikipedia (per Semrush; dates approximate, reconcile with the Aug 2026 Reddit drop)
-
-[[semrush-ai-search-strategy-4-layers]] · flagged on [[ai-citation-landscape]]
-
-## 2026-03-18 — HubSpot updates "Niche Markets" guide (passion-first niche finder)
-
-[[hubspot-niche-market]] · created [[niche-selection-and-validation]]
-
-## 2026-07-03 — Surnex publishes "Finding a Niche": demand-first framework with AI-search discoverability checks
-
-[[surnex-finding-a-niche]] · created [[niche-validation-playbook]]
-
-## 2026-10-23 — HubSpot publishes AI visibility content-gap guide; Semrush publishes "AI search strategy: 4 layers of brand visibility"
-
-[[hubspot-ai-content-gaps]], [[semrush-ai-search-strategy-4-layers]] · created [[ai-visibility-content-gap-audit]], [[ai-visibility-four-layer-diagnostic]]; updated [[ai-citation-landscape]], [[agentic-web-optimization]]
-
-## 2023-11-28 — Wenstein Beyond Digital publishes "Boosting SEO with Strategic Glossary Pages" (favors one page per term, DefinedTerm schema)
-
-[[linkedin-wenstein-strategic-glossary-pages]] · created [[glossary-pages-for-seo]]
-
-## 2026-05-19 — SEO My Clicks publishes glossary-as-semantic-hub guide
-
-[[seomyclicks-glossary-page-seo-2026]] · conflicts with per-term structure on [[glossary-pages-for-seo]]
-
 ## 2026-07-14 — Airfleet updates "Why Every Website Needs a Glossary"
 
 [[airfleet-why-websites-need-glossaries]] · created [[glossary-page-build-checklist]]
 
-## 2024-03-13 — Goodspeed publishes Framer-template glossary SEO article (byline date; header shows 2026-10-30)
-
-[[goodspeed-seo-glossary-visibility]] · supports [[glossary-pages-for-seo]]
-
-## 2026-09-23 — Detailed publishes 28-day ChatGPT / AI Overviews answer-volatility study
-
-[[detailed-ai-volatility-2026]] · created [[ai-answer-volatility]]
-
-## 2026-03-10 — Google Research et al. publish "Thinking to Recall": reasoning expands LLM parametric recall through factual priming (generative self-retrieval), and hallucinated intermediate facts raise wrong-answer rates
-
-[[gekhman-thinking-to-recall-2026]] · updated [[parametric-memory-vs-grounding]]
-
-## 2026-03 — Google Research / UIUC publish R4T-Diffusion (arXiv 2603.06397): fanout sub-queries generated as vectors by a small diffusion model, ~20× faster than LLM text fanout (research only, not web search)
-
-[[dejan-textless-query-fanout-explainer-2026]] · created [[query-fanout]]
-
-## 2026-06-21 — DEJAN publishes "Grounding Snippets" (7,060-query analysis of AI grounding extraction)
-
-[[dejan-grounding-snippets-2026]] · created [[grounding-snippets]]
-
-## 2026-06-27 — DEJAN publishes "Generative Self-Retrieval"
-
-[[dejan-generative-self-retrieval-2026]] · updated [[parametric-memory-vs-grounding]]
-
-## 2026-07-08 — DEJAN publishes Content Optimization Engine insights (2,249 LLM re-ranking experiments; framing beats credentials)
-
-[[dejan-content-optimization-engine-2026]] · conflict on [[generative-engine-optimization]]
+## 2026-07-19 — "Do Generative AI Assistants Respect robots.txt?" published: controlled experiment finds Claude/Mistral comply with robots.txt while DeepSeek/Gemini/Grok/Qwen do not, and identifies generic-user-agent attribution gaps and access/answer divergence
+[[ai-assistants-robots-txt-compliance-2026]] · updated [[robots-txt-strategy]]
 
 ## 2026-07-27 — DEJAN republishes "Advanced New Tail Keyword Research" (originally 2016) with an AI-search section
 
 [[dejan-new-tail-keyword-research]] · updated [[keyword-research]]
 
+## 2026-08-08 — ChatGPT `site:` queries jump from ~0% to 23–24% of background searches, aimed at official sites; Reddit's share of ChatGPT citations falls ~86% within a week (3.83% → 0.52%, Promptwatch), later partly recovering to ~1.5%
+
+[[ora-ax-is-the-new-aeo-2026]] · time-sensitivity note added to [[ai-citation-landscape]]
+
+## 2026-08-18 — August 2026 spam update
+
+[[google-search-status-dashboard-history]]. Duration: 2 days, 16 hours. Added on 2026-11-10 refresh of the dashboard.
+
+## 2026-09-08 — Meta launches Muse with service connectors (uses APIs first, browser as fallback); Amazon blocks it, Shopify keeps merchants reachable via declared Shop Pay checkout path
+
+[[ora-ax-is-the-new-aeo-2026]] · updated [[agent-experience-ax]]
+
+## 2026-09-14 — "Why Your Content Isn't Getting Cited: A GEO Diagnostic Checklist" published (Lumar)
+
+[[lumar-geo-diagnostic-checklist]] · created [[geo-diagnostic-checklist]]
+
 ## 2026-09-20 — DEJAN publishes claimed Google AI Mode response tags (unverified)
 
 [[dejan-ai-mode-tags-2026]] · created [[ai-mode-response-markup]]
+
+## 2026-09-23 — Detailed publishes 28-day ChatGPT / AI Overviews answer-volatility study
+
+[[detailed-ai-volatility-2026]] · created [[ai-answer-volatility]]
 
 ## 2026-09-24 — DEJAN publishes "Fanout Vectors", a reproduction of Google's vector fanout research
 
 [[dejan-fanout-vectors-2026]] · updated [[query-fanout]]
 
+## 2026-09-24 — September 2026 spam update
+
+[[google-search-status-dashboard-history]]. Duration: 13 days, 16 hours. Fourth spam update of 2026, and the longest-running of them.
+
+## 2026-10-06 — DEJAN (Dan Petrovic) publishes "Link Building & Outreach for AI Search": link-incongruence thesis, four editorial-link rules, adversarial link integration
+
+[[dejan-link-building-outreach-ai-search]] · created [[editorial-link-integration]], [[parametric-memory-vs-grounding]]; updated [[link-building]]
+
+## 2026-10-08 — ora research publishes "AX is the New AEO" (arXiv:2609.34951): agent-ready sites recommended 1.9× more often; training data supplies only 7–10% of agent answers
+
+[[ora-ax-is-the-new-aeo-2026]] · created [[agent-experience-ax]], updated [[agentic-web-optimization]], [[optimizing-for-the-agentic-web]]
+
 ## 2026-10-12 — DEJAN publishes "Finding High-Value Converting Queries That Mainstream Tools Miss"
 
 [[dejan-stealthy-queries-2026]] · updated [[keyword-research]]
+
+## 2026-10-23 — HubSpot publishes AI visibility content-gap guide; Semrush publishes "AI search strategy: 4 layers of brand visibility"
+
+[[hubspot-ai-content-gaps]], [[semrush-ai-search-strategy-4-layers]] · created [[ai-visibility-content-gap-audit]], [[ai-visibility-four-layer-diagnostic]]; updated [[ai-citation-landscape]], [[agentic-web-optimization]]
 
 ## 2026-10-31 — DEJAN publishes Google Store Pixel Watch 5 alt-text case study
 
@@ -678,14 +688,6 @@ Google's own.
 ## 2026-11-09 — Growth Memo publishes Wynter survey of how 200 software buyers use AI
 
 [[growth-memo-how-software-buyers-use-ai-2026]] · created [[ai-assisted-b2b-buying-journey]]
-
-## 2026-08-18 — August 2026 spam update
-
-[[google-search-status-dashboard-history]]. Duration: 2 days, 16 hours. Added on 2026-11-10 refresh of the dashboard.
-
-## 2026-09-24 — September 2026 spam update
-
-[[google-search-status-dashboard-history]]. Duration: 13 days, 16 hours. Fourth spam update of 2026, and the longest-running of them.
 
 ## 2026-11-10 — November 2026 core update begins
 

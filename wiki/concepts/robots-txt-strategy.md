@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Robots.txt Strategy: What It Is, What It Isn't
@@ -224,6 +224,7 @@ protection rules aren't 403ing agent fetches unintentionally. See
 
 ## Related pages
 
+- [[canonicalization]]: why blocked URLs can't pass canonical signals.
 - [[ai-assistants-robots-txt-compliance-2026]] — the per-assistant
   compliance data and attribution/access findings above.
 - [[ai-crawlers-and-user-agents]] — reference table of AI bots, IP

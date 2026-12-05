@@ -1,7 +1,7 @@
 ---
 type: source
 tags: [seo]
-date_published:
+date_published: unknown
 date_ingested: 2026-09-04
 origin: raw/articles/ahrefs-link-building.md
 ---

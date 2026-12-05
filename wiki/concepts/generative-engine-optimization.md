@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # Generative Engine Optimization (GEO / AEO)
@@ -187,6 +187,12 @@ CTR ([[google-ai-search-visibility-measurement]]).
     foundation" for AI Overviews/AI Mode and explicitly advises against
     building special AI-only infrastructure (`llms.txt`, chunking,
     AI-specific rewriting).
+  - Also contradicted by: [[google-ai-search-conversation-2026]] (2026-12-01), which
+    restates that SEO guidance still applies because AI Overviews and AI
+    Mode run on core Search ranking and quality systems. Google also
+    declines to treat AEO/GEO as a separate discipline and suggests "AI
+    SEO" as the name. This is official guidance, not new data, so it adds
+    weight without changing the stage-based reading below.
 - **Current best guess**: these findings describe **different stages of
   the same funnel**, not a true contradiction:
   - **Retrieval eligibility** (will your content even be considered as a
@@ -297,3 +303,18 @@ CTR ([[google-ai-search-visibility-measurement]]).
   tension with citation-style optimization tactics, or whether those
   tactics are simply a subset of "helpful, people-first" writing, is
   unresolved — see Conflicting Evidence above.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[entity-oriented-search-balog-2018]]: entity-oriented retrieval as the foundation AI search builds on.
+- [[google-how-search-works]]: the crawl/index/serve pipeline behind "technical crawlability".
+- [[google-search-generative-ai-insights-2026]]: Search Console generative AI reports (2026-12-01) for measuring AI visibility.
+- [[google-search-quality-evaluator-guidelines-2025-09]]: the official "helpful, people-first" quality framework.
+- [[inlinks-entity-based-seo-guide]]: entity optimization serves classic and AI search at once.
+- [[lumar-geo-diagnostic-checklist]]: the "diagnose first" companion to the tactics.
+- [[muckrack-generative-pulse-ai-reading-may-2026]]: what ChatGPT, Claude and Gemini actually cite (May 2026).
+- [[seerinteractive-aio-ctr-impact-2026-update]]: the click economics that make citation worth pursuing.
+- [[semrush-optimize-for-agentic-web]]: the agentic-web sibling domain.
+- [[sparktoro-influence-happens-everywhere-2026]]: the scale check on AI traffic versus other channels.

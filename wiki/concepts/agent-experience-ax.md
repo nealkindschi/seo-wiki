@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo, seo]
-updated: 2026-10-08
+updated: 2026-12-05
 ---
 
 # Agent Experience (AX)
@@ -131,6 +131,11 @@ the crawlability floor.
     (correlation study; YouTube ~0.737 and branded web mentions
     0.656–0.709 as the top factors), plus the co-occurrence tactic in
     [[malte-landwehr-llmo-geo-aio-guide]] (Jan 2024).
+  - Also supported (directionally) by: [[google-ai-search-conversation-2026]] (2026-12-01).
+    Google's own tips include being active on social and video
+    platforms and joining web discussions authentically. This is official
+    endorsement of off-site presence as *a* lever, with no data on how it
+    compares to own-site readability, so it doesn't settle the conflict.
   - Contradicted by: [[ora-ax-is-the-new-aeo-2026]] (2026-10-08). With
     off-site citation breadth and brand fame held equal, own-site
     readability alone produced a 1.9× recommendation gap. The authors
@@ -150,6 +155,7 @@ the crawlability floor.
 
 ## See also
 
+- [[reddit-and-community-sources-in-ai-search]]: the Reddit drops in ChatGPT in context.
 - [[agentic-web-optimization]] — parent domain (the five-layer stack
   and protocol standards).
 - [[optimizing-for-the-agentic-web]] — actionable checklist.

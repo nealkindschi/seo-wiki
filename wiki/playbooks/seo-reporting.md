@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 Why / when to use this: use when setting up or refreshing recurring
@@ -109,3 +109,11 @@ period.
   source for the keyword-performance section.
 
 See [[semrush-seo-report]] for the full source writeup.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[detailed-ai-volatility-2026]]: why AI visibility needs window-based measurement.
+- [[google-identify-search-traffic]]: why analytics and Search Console numbers differ.
+- [[google-search-generative-ai-insights-2026]]: the Search Console generative AI reports (2026-12-01).

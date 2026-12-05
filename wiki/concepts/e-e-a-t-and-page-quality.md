@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-09-04
+updated: 2026-12-05
 ---
 
 # E-E-A-T and Page Quality
@@ -144,3 +144,10 @@ All three trigger an automatic **Lowest** rating:
 - [[geo-content-optimization-tactics]] — how the same
   experience/expertise/sourcing signals are applied for generative
   engines.
+
+## Supporting sources
+
+Sources that fed this page but aren't cited inline above:
+
+- [[google-how-search-works]]: defines the crawl/index/serve basics that page quality sits on.
+- [[semrush-ranking-factors-study-2024]]: independent correlation data supporting quality signals.
