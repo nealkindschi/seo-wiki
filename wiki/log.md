@@ -1648,3 +1648,19 @@ Saved HTML + text (math kept as LaTeX) to `raw/studies/elementera-measuring-ai-s
 ## [2026-12-05] conflict | AI Overview citations vs Google top 10 (update)
 
 New support for the contradicting side: [[elementera-measuring-ai-search-visibility-2026]] reports >50% of AIO-cited domains outside the organic top 10 on a non-branded US commercial panel, weakening the query-mix explanation for the gap with [[ahrefs-b2b-seo-statistics-2025]]'s 76%. Still unresolved; updated on [[ai-citation-landscape]].
+
+## [2026-12-05] ingest | Aiso "From Prompt to Recommendation: A Fitted Stage Model of Brand Visibility in AI Search" (arXiv 2609.23162)
+
+Saved HTML + text to `raw/studies/aiso-stage-model-brand-visibility-2026.*`. Created [[aiso-stage-model-brand-visibility-2026]] and the concept [[ai-visibility-stage-model]]. Updated [[query-fanout]] (search-trigger rate by intent), [[parametric-memory-vs-grounding]] (citation-free competitor mentions, history as prior), [[ai-citation-landscape]] (citation/mention gap; qualifier on ChatGPT semantic relevance; anecdotal support in the AIO-vs-top-10 conflict), [[listicles-in-ai-search]] (reconciled with the SEJ decoupling finding), [[ai-visibility-four-layer-diagnostic]], [[ai-visibility-measurement-checklist]]. Vendor CEO author; observational; some cohorts small.
+
+## [2026-12-05] ingest | Baidu "From Ranked Documents to Reliable Contexts: An Answer-Oriented Context Construct Framework for AI Search" (arXiv 2609.23354v3)
+
+Saved HTML + text to `raw/studies/baidu-answer-oriented-context-construction-2026.*`. Created [[baidu-answer-oriented-context-construction-2026]], the concept [[ai-search-context-construction]] and the playbook [[ai-context-readiness-checklist]]. Updated [[e-e-a-t-and-page-quality]] (Baidu's source-trust gate), [[geo-content-optimization-tactics]] (content time vs publish date; make original data corroborable), [[ai-citation-landscape]] (content-time context on the freshness conflict), [[parametric-memory-vs-grounding]] (repetition fools claim verification). One Chinese engine; gains vs internal baselines.
+
+## [2026-12-05] ingest | Microsoft "Measuring User Success in Randomized Search Experiments: Interpreting Good Abandonment in Generative AI Search" (arXiv 2611.01582)
+
+Saved PDF + text to `raw/studies/microsoft-good-abandonment-session-success-rate-2026.*`. Created [[microsoft-good-abandonment-session-success-rate-2026]] and the concept [[good-abandonment-and-search-success-metrics]]. Updated [[aio-ctr-impact]], [[seo-reporting]], [[search-intent-and-needs-met]], [[llm-as-judge-behavioral-grounding]]. No conflicts. Short paper; production counts confidential.
+
+## [2026-12-05] conflict | Uncorroborated unique data and AI citation
+
+[[similarweb-how-to-be-the-brand-ai-recommends-2026]] and [[growth-memo-why-most-original-data-never-gets-cited]] treat unique/original data as a citation driver; [[baidu-answer-oriented-context-construction-2026]]'s production pipeline filters documents with any unresolved (uncorroborated) answer-relevant claim. Leaning: engine-specific, and the two can coexist once data is independently repeated; hedge by pairing original data with third-party coverage. Unresolved; logged on [[ai-citation-landscape]].

@@ -73,6 +73,20 @@ background is on [[ai-answer-volatility]].
 - Claims that a metric shows the *effect* of an optimization. These
   observation-process numbers can't identify action effects.
 
+## Stage-level tracking (from the stage model)
+
+Per [[ai-visibility-stage-model]]:
+
+- [ ] Track **own-domain citations and brand mentions separately**,
+      per engine. The gap between them is diagnostic.
+- [ ] Record **fan-out queries** where exposed, and whether any name
+      the brand.
+- [ ] Keep **run history** per prompt. Past mention rate is a strong
+      predictor of the next run, so a one-off snapshot hides it.
+- [ ] Log **model version**, since baselines shift across versions.
+- [ ] Track **third-party pages that mention the brand**, not only
+      owned URLs.
+
 ## Related
 
 [[ai-answer-volatility]] · [[google-ai-search-visibility-measurement]]

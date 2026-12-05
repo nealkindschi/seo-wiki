@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-12-03
+updated: 2026-12-05
 ---
 
 # AIO Impact on Google CTR
@@ -294,6 +294,17 @@ show clicks and average CTR for AI Overviews, AI Mode and Discover
 page are third-party; check a site's own figures first
 ([[google-ai-search-visibility-measurement]]). Google published no
 aggregate CTR numbers with the launch.
+
+## The engine counts zero-click as success when the need is met
+
+Per [[microsoft-good-abandonment-session-success-rate-2026]]: in a
+human-labelled Microsoft search sample, **53% of no-click queries were
+successful** ("good abandonment"). Microsoft's experiment metric (SSR)
+credits that on-page success, and it informs ship decisions across
+~4,000 experiments. A ranking change that answers more on the page,
+and so sends fewer clicks, can register as a win. This is the engine-side
+reason not to expect the CTR compression above to reverse. Full write-up:
+[[good-abandonment-and-search-success-metrics]].
 
 ## Caveats
 

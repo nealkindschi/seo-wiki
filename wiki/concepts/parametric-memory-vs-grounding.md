@@ -106,6 +106,21 @@ DEJAN's SEO reading ([[dejan-generative-self-retrieval-2026]]):
   inputs. Placed mentions aimed at AI answers face the same
   incongruence detection as placed links; see
   [[editorial-link-integration]].
+- **Measured in the wild:** across 160 repeated ChatGPT runs,
+  established competitors were mentioned 74 and 65 times while their
+  own URLs were cited 7 and 5 times. In 40 runs with no citations at
+  all they appeared 30 and 28 times; the newer client brand appeared
+  0 times ([[aiso-stage-model-brand-visibility-2026]]). The same panel
+  found a brand's *past* mention history was the strongest single
+  predictor of the next run (AUC ~0.92–0.94), a measurable "prior".
+  The authors don't claim it is all training data; third-party
+  retrieval may contribute.
+- **Repetition also fools retrieval-side fact checks.** Baidu reports
+  that its claim verifier treats many pages repeating the same false
+  attribution as corroboration
+  ([[baidu-answer-oriented-context-construction-2026]]). Repetition
+  across sources helps a claim both in memory and in live grounding,
+  whether or not it is true.
 - Agent research appears to lean much more heavily on retrieval than
   memory: [[ora-ax-is-the-new-aeo-2026]] found training data supplied
   only 7–10% of agent answers.

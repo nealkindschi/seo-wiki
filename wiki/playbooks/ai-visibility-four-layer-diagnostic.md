@@ -85,6 +85,21 @@ how the brand is understood if the platform changed tomorrow is strategic;
 one that depends on a single crawler, file format, or citation pattern is
 an experiment.
 
+## Mapping to the stage model
+
+[[ai-visibility-stage-model]] ([[aiso-stage-model-brand-visibility-2026]])
+offers a measured complement to these layers:
+
+- **Discoverability ≈ Exposure.** It was the largest measured effect:
+  own-domain citation lifted mention rates from ~3% to ~50%.
+- **Authority and Trust ≈ Selection and Prior.** Being chosen once
+  evidence is in front of the model, and being named with no evidence
+  at all.
+- The stage model adds **Match** (does a page answer the real
+  prompt?) and a rule: strong match with weak exposure is a
+  *distribution* problem, not a content one. That supports this
+  page's "don't just publish more content" warning.
+
 ## See also
 
 - [[ai-visibility-content-gap-audit]], [[geo-content-optimization-tactics]],

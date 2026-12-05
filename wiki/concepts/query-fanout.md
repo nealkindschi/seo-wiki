@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo, seo]
-updated: 2026-11-06
+updated: 2026-12-05
 ---
 
 # Query Fanout
@@ -38,6 +38,28 @@ were first filed; this page summarises and links to them.
   covering 26–50% of a query's fanout subtopics were cited more than
   pages covering all of them ([[airops-fan-out-effect-2026]]); see
   [[geo-content-optimization-tactics]].
+
+## When fanout fires at all
+
+Fanout only happens when the engine decides to search. Per
+[[aiso-stage-model-brand-visibility-2026]] (80 real user prompts, four
+verticals, small and not representative):
+
+- 25% of prompts triggered an observable ChatGPT search: **78% of
+  commercial prompts vs 4% of informational ones** (risk ratio ~21).
+- Triggered prompts averaged **2.10 sub-queries**, consistent with
+  the ~2.1 figure above. 39 of 42 were commercial. Even informational
+  prompts that triggered search were rewritten into commercial
+  queries.
+- The sub-queries build an **evaluation space**: a criteria query
+  ("what to look for in mascara", "key features") alongside a
+  shortlist query ("best mascaras"). A brand with only product pages
+  matches the second but not the first.
+
+So for informational prompts, visibility depends more on model memory
+than on retrieval ([[parametric-memory-vs-grounding]]). For commercial
+prompts, it depends on the fan-out angles. See
+[[ai-visibility-stage-model]].
 
 ## Fanout is invisible in your analytics
 

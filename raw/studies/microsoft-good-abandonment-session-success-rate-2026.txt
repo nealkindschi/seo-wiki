@@ -1,0 +1,193 @@
+                                                       Measuring User Success in Randomized Search Experiments:
+                                                        Interpreting Good Abandonment in Generative AI Search
+
+                                                                         Minha Hwang1    Shavak Agrawal1      David Chen1         Carto Wong1
+                                                                           Xin Du1   Tiannan Wang1      Georg Buscher1         Zheng Chen2
+                                                                                          1 Microsoft     2 Simplex AI
+
+
+
+
+                                        Abstract                                                                              Table 1: Human-labeled outcome sample.
+
+                                        Randomized search experiments increasingly evaluate expe-                      Unit                     Successful Unsuccessful Total
+                                        riences in which large language models answer information                      Clicked queries   4,684 (93.5%)    325 (6.5%) 5,009
+                                                                                                                       Abandoned queries 1,008 (53.2%) 887 (46.8%) 1,895
+                                        needs directly on the results page. Click status alone cannot                  All queries       5,692 (82.4%) 1,212 (17.6%) 6,904
+                                        identify success: a click may lead to an unsatisfactory                        Sessions          2,742 (85.3%) 474 (14.7%) 3,216
+                                        result, while no click may indicate successful answer con-          Note: The sample oversamples difficult sessions and is not a population prevalence
+                                                                                                            estimate.
+                                        sumption, or “good abandonment.” Prior research has
+
+
+
+
+arXiv:2611.01582v1 [cs.IR] 1 Nov 2026
+                                        shown that good abandonment is difficult to detect because          grounded behavioral outcome improve the interpretation
+                                        dwell, scrolling, and reformulation are meaningful only             of randomized search experiments when both clicks and
+                                        in context. We present Session Success Rate (SSR), a                abandonments contain successful and unsuccessful experi-
+                                        human-grounded, interpretable outcome metric designed               ences? SSR is designed around three principles established
+                                        for online controlled experiments. Trained judges label             during development: grounding in human judgments, in-
+                                        complete session experiences using privacy-protected inter-         terpretability for experiment diagnosis, and robustness
+                                        action evidence and video recordings; these offline labels          against feature-specific signals and treatment-dependent
+                                        train models scored online from query events, viewport              telemetry. The contribution is an operational framework for
+                                        behavior, result-page interactions, and semantic reformula-         validating, deploying, and diagnosing a human-grounded
+                                        tions. Out-of-sample evaluation on 6,904 labeled queries            experimental outcome when clicks and abandonments each
+                                        yields 0.75 balanced accuracy overall and 0.68 within aban-         contain both successful and unsuccessful experiences.
+                                        doned queries; session-level balanced accuracy is 0.68.             2. Human Ground Truth and Evaluation Design
+                                        The sample shows why interaction status is not an adequate          Development follows five stages: stratified session sam-
+                                        outcome: 53.2% of abandonments were successful and                  pling, human labeling, behavioral-signal curation, query-
+                                        6.5% of clicked queries were unsuccessful. In a validation          and session-level modeling, and offline plus experiment-
+                                        portfolio of seven ranking and five non-ranking experiments,        level evaluation. A session is delimited by 30 minutes of
+                                        SSR agreed with Sessions per User in seven cases, was               inactivity, following a standard industry convention. Ses-
+                                        inconclusive in four, and disagreed in one under a common           sions are sampled across device type, session length, and
+                                        𝑝 < 0.05 rule. Separately, across approximately 4,000               broad query-frequency segments. Multi-query and mobile
+                                        production experiments, SSR produced about 2.5 times the            sessions are oversampled because they are harder to inter-
+                                        binary sensitivity of Sessions per User; in the studied work-       pret and underrepresented in unadjusted traffic; sessions
+                                        flow, this supported lower traffic allocations and greater          are selected randomly within strata. Population prevalence
+                                        experiment throughput under a fixed traffic budget.                 requires inverse sampling weights.
+                                    1. Experimentation Problem                                                 Trained judges review privacy-protected query sequences,
+                                    Digital experiments commonly use clicks, dwell time, lexi-              result interactions, page observations, dwell patterns, and
+                                    cal reformulation, or longer-run activity as proxies for search         video recordings of the complete search experience. Video
+                                    success [4, 2]. Generative answers make their limitations               is used only to construct offline ground truth, not as an
+                                    more consequential. Click behavior does not map uniformly               online scoring input. At least two query- and session-level
+                                    to retrieval quality [6]; a click can precede dissatisfaction,          judgments are collected per item.
+                                    while an on-page answer can satisfy a user without a click.                Table 1 demonstrates the construct problem. A click-
+                                    Research on good abandonment has therefore emphasized                   status rule necessarily labels every click alike and every
+                                    that abandonment cannot be interpreted without contextual               abandonment alike; it cannot distinguish the 325 unsuc-
+                                    behavioral evidence [5, 7]. Long dwell, for example, may                cessful clicked queries from satisfactory clicks or the 1,008
+                                    indicate answer consumption or difficulty depending on                  successful abandonments from failed abandonments. It
+                                    scrolling and subsequent reformulation [3].                             is therefore not an appropriate baseline for the intended
+                                      This creates an experimental-measurement problem                      outcome, which requires discrimination within both interac-
+                                    rather than merely a classification problem: can a human-               tion classes. We instead report class-balanced performance
+                                                                                                            against human success labels and compare the abandonment
+
+                                                                                                        1
+Table 2: Out-of-sample performance against human success judgments.             Table 3: Directional comparison across randomized experiments.
+      Model / baseline                           𝑁 Acc. Bal. acc.                     Intervention family      Agree   Inconclusive   Disagree
+      Majority-class query baseline         6,904 0.824     0.500                     Ranking / presentation      6              1          0
+      Query success model                   6,904 0.810     0.750                     Other interventions         1              3          1
+      Prior abandonment rule                1,895 0.450     0.450
+                                                                                      All experiments             7              4          1
+      SSR abandonment branch                1,895 0.680     0.680
+      Majority-class session baseline       3,216 0.853     0.500
+      Session success model                 3,216 0.890     0.680             and a three-state Net Score of Agreement (NSA) classifica-
+                                                                              tion: agree when significant SSR movement has the same
+branch with the prior abandonment rule.                                       direction, inconclusive when SSR does not move signifi-
+  All reported model performance is out of sample. All                        cantly, and disagree when significant SSR movement has
+queries from a session remain in the same partition, and                      the opposite direction. Seven experiments agree, four are
+model fitting and threshold selection exclude the evaluated                   inconclusive, and one disagrees (Table 3). Concordance is
+partition. Because success is substantially more common                       strongest for ranking interventions and weaker for broader
+than failure, balanced accuracy is primary; raw accuracy is                   interface or monetization changes. These comparisons as-
+included to show the effect of class imbalance (Table 2).                     sess directional consistency with the engagement reference;
+3. Interpretable Measurement Model                                            they do not by themselves prove that either metric identifies
+SSR begins at the query level so experiment movements                         latent satisfaction.
+can be decomposed. Inputs combine: (1) event signals,                            Sanitized experiment examples. In one ranking-model
+including query order, clicks, downstream engagement, and                     experiment, click indicators improved, but SSR-predicted
+timing; (2) page-interaction signals, including result-page                   good abandonment declined. A click-centric metric
+dwell, relative visibility, and scrolling; and (3) semantic                   suggested a clear gain, whereas SSR’s clicked-versus-
+journey signals, especially struggle-indicating reformula-                    abandoned decomposition produced no significant aggre-
+tions.                                                                        gate improvement and reframed the result as a tradeoff. In
+   The decision structure separates clicked and abandoned                     a second ranking-weight experiment, a legacy click-centric
+queries. For clicks, longer downstream engagement, lim-                       indicator regressed even though SSR-predicted good aban-
+ited result-page scanning, and no struggling reformulation                    donment improved and longer-run engagement did not
+support success; brief downstream engagement followed                         conflict. SSR captured the abandonment gain and reframed
+by continued struggle supports failure. For abandonment,                      the apparent failure as a mixed result. In both cases, the
+meaningful result-page engagement, limited deep scanning,                     resulting decision was to investigate and iterate rather than
+no immediate downward scroll, and no struggling reformu-                      immediately ship or reject the treatment. The examples
+lation support success. No signal is sufficient alone. Joint                  show how SSR guards against overconfidence from click
+behavioral conditions prevent, for example, long dwell from                   gains and premature rejection when success shifts toward
+being interpreted identically when it is accompanied by                       on-page consumption.
+extensive scanning and reformulation.                                            Individual experiment deep dives are conducted jointly
+   We compare whether any query succeeds, whether the                         with subject-matter experts from the owning product area,
+final query succeeds, and average query success. Average                      such as ranking teams. Reviewers examine the treatment
+success performs best among these transparent rules. For                      mechanism, expected user impact, clicked and abandoned
+session 𝑠, with 𝑛𝑠 query predictions 𝑦ˆ 𝑠𝑖 ,                                  success components, reformulation behavior, platform dif-
+                                                                              ferences, and established engagement outcomes. These
+                                     𝑠  𝑛
+                                1 ∑︁                                          structured reviews assess whether SSR adds decision-
+                         SSR𝑠 =        𝑦ˆ 𝑠𝑖 .                      (1)
+                                𝑛𝑠 𝑖=1                                        relevant information beyond legacy metrics and identify
+                                                                              cases requiring additional validation rather than mechani-
+Additional controls yield only marginal predictive gains                      cally privileging the new metric.
+while reducing auditability and robustness, so the simpler                       Operational validity is checked before interpreting an
+aggregation is retained.                                                      effect. SSR is not used when treatment changes the avail-
+4. Randomized-Experiment Evidence                                             ability of required page-observation or semantic inputs.
+                                                                              Metric-level treatment-control coverage and sample-ratio
+SSR is evaluated against Sessions per User across 12
+                                                                              checks detect such cases; fallback reformulation measures
+online controlled experiments: seven ranking or result-
+                                                                              or established outcomes are used instead. This safeguard
+presentation interventions and five non-ranking interven-
+                                                                              is important because interface treatments can mechani-
+tions. The NSA validation set is restricted to experiments
+                                                                              cally change viewport, scrolling, dwell, or representation
+in which Sessions per User moves significantly and is there-
+                                                                              availability.
+fore treated as the engagement ground truth for directional
+                                                                                 In a separate production portfolio of approximately 4,000
+comparison. We use a common two-sided 𝑝 < 0.05 rule
+
+
+                                                                          2
+experiments, SSR provides about 2.5 times the binary sen-            while retaining interpretable online signals and explicit
+sitivity of Sessions per User, where binary sensitivity is the       validity gates. Out-of-sample results show discrimination
+number of experiments with statistically significant metric          within abandonment as well as overall query and session
+movement divided by the total number of experiments under            performance, while 12 randomized experiments provide
+the same 𝑝 < 0.05 rule. Both metrics are compared on                 initial evidence of directional alignment. In a separate
+the same eligible experiments, observation windows, and              production workflow, about 2.5 times greater binary sen-
+inference procedures; experiments with treatment-control             sitivity supported lower per-experiment traffic allocation
+imbalance in required SSR telemetry are excluded. The                and greater throughput under a fixed traffic budget. The
+ratio is rounded and reported relatively because raw pro-            framework offers experimenters a practical bridge between
+duction counts are confidential. In the studied workflow,            offline human judgment, online causal comparisons, and
+the higher detection frequency supported lower traffic allo-         diagnosis of AI-powered search changes.
+cations per experiment, greater throughput under the same            References
+traffic budget, shorter time-to-decision, and faster shipping        [1] S. Athey and G. W. Imbens. 2017. The econometrics of randomized
+decisions. The significant-result-rate ratio is not an equal-            experiments. In Handbook of Economic Field Experiments.
+power sample-size conversion, and these workflow benefits            [2] S. Gupta, R. Kohavi, D. Tang, Y. Xu, R. Andersen, E. Bakshy,
+do not isolate the causal effect of adopting SSR. SSR is de-             N. Cardin, N. Chandran, N. Chen, D. Coey, et al. 2019. Top
+                                                                         challenges from the first practical online controlled experiments
+ployed alongside established user-success outcomes rather                summit. SIGKDD Explorations.
+than as a stand-alone source of truth.                               [3] A. Hassan, R. W. White, S. T. Dumais, and Y.-M. Wang. 2014.
+                                                                         Struggling or exploring? Disambiguating long search sessions. In
+5. Diagnostic Value and Limitations
+                                                                         WSDM, 53–62.
+Query Success Rate (QSR), the query-level companion to               [4] R. Kohavi, D. Tang, and Y. Xu. 2020. Trustworthy Online Con-
+SSR, enables experimenters to identify which normalized                  trolled Experiments: A Practical Guide to A/B Testing. Cambridge
+query segments show statistically significant treatment-                 University Press.
+                                                                     [5] J. Li, S. B. Huffman, and A. Tokuda. 2009. Good abandonment in
+control movement and which segments contribute most to                   mobile and PC internet search. In SIGIR, 43–50.
+the aggregate effect. Segment-level testing applies multiple-        [6] F. Radlinski, M. Kurup, and T. Joachims. 2008. How does click-
+comparison correction. This supports targeted debugging,                 through data reflect retrieval quality? In CIKM.
+representative-query review, and analysis of heterogeneous           [7] K. Williams, J. Kiseleva, A. C. Crook, I. Zitouni, A. Hassan
+                                                                         Awadallah, and M. Khabsa. 2016. Detecting good abandonment in
+user impact while preserving the randomized comparison                   mobile search. In WWW.
+[1]. The segment decomposition is diagnostic rather than a
+separate causal effect estimate for every category.
+  QSR success and failure are partitioned into mutually
+exclusive clicked-query and abandonment modes. Its de-
+cision tree traces the flow of queries through nodes and
+branches defined by engagement, page visibility, refor-
+mulation, scrolling, and dwell, connecting an aggregate
+movement to its behavioral mechanism. Per-user contri-
+bution views further distinguish outcome changes from
+query-volume or denominator changes and connect online
+movers with query-level offline evaluation.
+  Limitations remain. Human judges infer success from
+observable session evidence rather than directly surveying
+users. Validity depends on stable relationships between
+behavior and success, so new interfaces require cover-
+age checks, monitoring, and periodic human-label review.
+Evidence is strongest for ranking and result-presentation
+experiments; broader intervention classes need further vali-
+dation. Finally, the data represent evolving answer-oriented
+search rather than an isolated generative-only population.
+6. Conclusion
+Good abandonment has remained difficult to measure be-
+cause neither a click nor an abandonment has a uniform
+success meaning. SSR addresses this experimental blind
+spot by learning from complete, human-reviewed sessions
+
+
+                                                                 3
+
