@@ -1,7 +1,7 @@
 ---
 type: playbook
-tags: [seo]
-updated: 2026-09-04
+tags: [seo, aeo]
+updated: 2026-12-05
 ---
 
 Why / when to use this: use when the goal is brand visibility and
@@ -84,6 +84,30 @@ alone).
 - [ ] Pitch has a specific subject line, 3-sentence newsworthiness
       summary, concrete stats, and a clear CTA.
 - [ ] Mention/sentiment monitoring set up post-launch.
+
+## Why earned coverage matters more for AI search
+
+[[chen-koudas-geo-dominate-ai-search-2025]] found ChatGPT and Claude
+draw 82–95% of citations from Earned sources (independent reviews,
+publishers, comparison sites) on "best/top" prompts, against roughly
+half for Google. Brand-owned pages rarely make the list except on
+transactional queries. So for AI visibility, a placement in the outlets
+your category's AI answers already cite is often worth more than a new
+owned page. See [[ai-source-selection-biases]].
+
+- [ ] Map which outlets AI engines cite for your core "best X" queries,
+      per engine. Pools barely overlap, so do it per engine (see
+      [[ai-citation-landscape]]).
+- [ ] For each target market, pitch **local-language** outlets. GPT
+      cited almost entirely local-language sites for translated prompts.
+      Claude reused English-language authority sites. Translated owned
+      content doesn't substitute for either.
+- [ ] Niche brands: target specialty publications and YouTube
+      reviewers in a narrow niche. Unbranded queries default to market
+      leaders (big-brand bias).
+
+These are the authors' recommendations from observed source mixes. No
+study here has tested the lift from a placement.
 
 ## See also
 

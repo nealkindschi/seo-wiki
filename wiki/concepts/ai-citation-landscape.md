@@ -223,6 +223,49 @@ How To). Journalism citation rate also varies by sector: highest in
 Media/Entertainment (36%) and Finance/Insurance (32%), lowest in
 Education and Industrial/Manufacturing (~19% each).
 
+## Brand / Earned / Social mix by engine, intent and language
+
+[[chen-koudas-geo-dominate-ai-search-2025]] (University of Toronto,
+Sept 2025; 2025 API versions; mostly ranking-style "best/top" prompts)
+labels every cited domain Brand, Earned or Social and compares engines
+with Google's top 10:
+
+- **AI engines are far more Earned-heavy than Google.** US consumer
+  electronics: GPT 92% Earned vs Google ~52%. US automotive: GPT 82%
+  Earned / 18% Brand / 0% Social vs Google 45/40/15. Google keeps a
+  meaningful Social slice (Reddit, Quora, Facebook) and, in software,
+  a Brand majority.
+- **Engine order (well-known brands):** ChatGPT 94% Earned / 0% Social;
+  Claude 87% / 6% Social; Perplexity 67% Earned / 24% Social (mostly
+  YouTube); Gemini 63% Earned / 25% Brand. Banking prompts showed the
+  same ordering: Gemini most brand-leaning, Claude/ChatGPT most
+  Earned.
+- **Intent shifts it:** consideration queries are Earned-dominated
+  everywhere; Brand share rises on transactional queries, most on GPT.
+- **Engine pools barely overlap:** 50–68% of each engine's domains are
+  exclusive to it. Only a small core of large review outlets is cited
+  by all. This is consistent with [[sej-the-consensus-gap]].
+- **Language beats paraphrase.** Translating a prompt changes cited
+  domains far more than rewording it. Claude reuses English authority
+  domains across languages. GPT switches to local-language ecosystems
+  almost completely. Brand lists are more stable than domain lists in
+  both tests.
+- **Local services are the most fragmented:** AI-vs-Google domain
+  overlap ranged from ~21% (home cleaning) to ~0% (IT support).
+
+See [[ai-source-selection-biases]] for the earned-media and big-brand
+bias in one place. The Social shares above conflict with BrightEdge's
+UGC shares for Perplexity and Gemini (see Conflicting Evidence).
+
+**AI citations vs Google's top results (SourceBench).**
+[[sourcebench-ai-answer-source-quality-2026]] found only 16% of GPT-5's
+cited sources in Google's top results, and that was the system with the
+*highest*-quality sources. The worst-scoring system (Tavily) had the
+highest overlap (55%). Most LLMs sat at 21–37%, Perplexity at 40%. This
+is ChatGPT-style chat search, not AI Overviews. It fits the
+low-overlap side of the AIO-vs-top-10 conflict below but doesn't
+measure it directly.
+
 ## Citations vs. brand mentions
 
 Per [[similarweb-how-to-be-the-brand-ai-recommends-2026]] — a
@@ -714,6 +757,15 @@ publishers whose pages users would encounter by scrolling past it."
     measured age curves would vary by how fast each topic's facts
     expire. That fits the vertical-dependence lean above. See
     [[ai-search-context-construction]].
+  - Context added 2026-12-05 (not a new side):
+    [[chen-koudas-geo-dominate-ai-search-2025]] measured cited-page age
+    by vertical. For Claude, consumer electronics averaged ~117 days
+    (median 62) and automotive ~331 days (median 148), with GPT
+    similar. [[sourcebench-ai-answer-source-quality-2026]] found
+    freshness uncorrelated with every other source-quality rubric, and
+    fact-checking queries pulled the most authoritative but oldest
+    sources. Both point the same way as the lean above: the age curve
+    depends on vertical and query type.
 
 - **Claim**: "cited ÷ retrieved" citation rates for ChatGPT measure
   how often ChatGPT cites what it retrieves.
@@ -792,6 +844,25 @@ publishers whose pages users would encounter by scrolling past it."
     third-party coverage so the claim becomes corroborable. Flagged as
     **unresolved**.
 
+- **Claim**: Perplexity and Gemini cite almost no UGC/social sources.
+  - Supported by: [[brightedge-ai-search-same-brands-different-sources]]
+    — UGC (video platforms, forums, community, social) was 1.5% of
+    Perplexity's citations and 0.2% of Gemini's.
+  - Contradicted by: [[chen-koudas-geo-dominate-ai-search-2025]]
+    (2025-09-10) — Social (Reddit, Quora, YouTube, forums) was 17–24%
+    of Perplexity's citations on brand queries, with YouTube its single
+    most-cited domain in automotive and cola prompts, and 11–13% of
+    Gemini's. ChatGPT and Claude were near zero in both studies.
+  - **Current best guess**: mostly a sample and version difference.
+    Chen et al. used the sonar-pro and gemini-2.5-flash APIs in
+    Aug–Sep 2025 on consumer-product ranking prompts, where YouTube
+    reviews are abundant. BrightEdge's panel, period and interfaces
+    differ (and aren't fully disclosed). Both agree that ChatGPT and
+    Claude are the most UGC-averse and that engines differ a lot.
+    Don't quote a single "Perplexity UGC share". Video review content
+    is the likeliest route to Perplexity citations in product
+    categories. Flagged as **unresolved**.
+
 ## Conflicting Evidence — resolved
 
 - **Claim**: The three major AI answer surfaces operate as largely
@@ -824,6 +895,7 @@ publishers whose pages users would encounter by scrolling past it."
 
 ## See also
 
+- [[ai-source-selection-biases]]: earned-media, big-brand, length and accountability biases in source selection.
 - [[reddit-and-community-sources-in-ai-search]]: Reddit and UGC across engines in one place.
 - [[parametric-memory-vs-grounding]] — the memory-vs-retrieval split
   that determines whether a brand appears uncited (from weights) or
@@ -898,3 +970,4 @@ Sources that fed this page but aren't cited inline above:
 
 - [[princeton-commercial-persuasion-ai-conversations-2026]]: disparaging alternatives as a visibility risk inside AI answers.
 - [[spotify-llm-search-eval-behavioral-grounding-2026]]: background on how search systems judge relevance from behavioral signals; not a citation tactic.
+- [[smirnov-llm-overview-bias-manipulation-2026]]: resellers cited over the brand's own page in a simulated overview; feeds [[ai-source-selection-biases]].

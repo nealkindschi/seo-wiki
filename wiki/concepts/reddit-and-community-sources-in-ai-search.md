@@ -30,6 +30,14 @@ on the engine and the month.
   ChatGPT and Claude. This sits awkwardly with BrightEdge's 0.2% UGC
   figure for Gemini. The two studies used different panels and periods,
   and the wiki hasn't reconciled them.
+- [[chen-koudas-geo-dominate-ai-search-2025]] (2025 APIs, ranking-style
+  product prompts) counted Social (Reddit, Quora, YouTube, forums) as
+  0% of ChatGPT's citations and ~3–6% of Claude's, against 11–13% for
+  Gemini and **17–24% for Perplexity**. Perplexity's share came mostly
+  from YouTube. Google's top 10 had 10–23% Social, led by Reddit. The
+  Perplexity and Gemini figures conflict with BrightEdge's. That
+  conflict is logged on [[ai-citation-landscape]]. Both studies agree
+  ChatGPT and Claude are the most UGC-averse.
 
 ## Retrieved, not cited (ChatGPT)
 
@@ -100,3 +108,4 @@ whether or not an engine cites it.
   visibility correlate, and the ora conflict over its weight.
 - [[listicles-in-ai-search]]: another third-party format AI engines
   draw on for "best of" queries.
+- [[ai-source-selection-biases]]: why most AI engines prefer earned sources over social ones.

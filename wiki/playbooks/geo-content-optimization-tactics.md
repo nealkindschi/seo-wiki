@@ -999,6 +999,58 @@ Tier 1 list blindly:
 | Quotation Addition | People & Society, Explanation, History |
 | Statistics Addition | Law & Government, Debate, Opinion |
 
+## Win the comparison, not an absolute score
+
+Source selection is relative to the other candidates
+([[ai-source-selection-biases]]). In
+[[smirnov-llm-overview-bias-manipulation-2026]], rewriting a snippet
+on its own didn't change whether it was picked. Rewriting it against
+the competing results did.
+
+1. **Pull the actual competing set.** For each target query, collect
+   the pages the engines cite now, plus the review/comparison pages
+   ranking for it.
+2. **Compare what the model sees first:** title, URL/domain, and the
+   opening sentence or snippet. Boilerplate (carousel text, nav,
+   "Shop now") loses to a specific, benefit-led summary. Make the first
+   lines say what the page offers *for this query*.
+3. **Give "justification attributes" explicitly.** Per
+   [[chen-koudas-geo-dominate-ai-search-2025]], answers to "best X"
+   prompts are short justified shortlists. Comparison tables, pros and
+   cons, and plain claims like "best for small kitchens" or "longest
+   warranty in class" are what the model can lift as reasons. The
+   authors recommend this but didn't test it. It fits the framing
+   results above.
+4. **Expect model differences.** The rewrite that worked for small
+   GPT-4.1/GPT-5-nano models failed on gpt-5-mini, which weighted the
+   URL more. Domain reputation can outweigh on-page edits for some
+   engines.
+5. **For brand-owned pages on "best X" queries, expect to lose to
+   earned sources.** Spend at least as much effort getting onto the
+   review/comparison pages that get cited ([[digital-pr-strategy]],
+   [[listicles-in-ai-search]]).
+
+## Multilingual: localize earned authority
+
+[[chen-koudas-geo-dominate-ai-search-2025]] ran the same prompts in
+English, Chinese, Japanese, German, French and Spanish:
+
+- **GPT** cited almost entirely different, local-language sites per
+  language. You need coverage in each market's own authoritative
+  outlets.
+- **Claude** reused the same mostly English authority domains across
+  languages. Strong English earned coverage carries over.
+- **Gemini and Perplexity** sat in between. Japanese and French prompts
+  localized most, German and Spanish least.
+- Translating your own pages doesn't substitute for local earned
+  coverage on GPT-like engines.
+
+On schema: the same paper calls Schema.org markup "non-negotiable",
+but it doesn't test that. The structural findings above report a
+modest +6.5pp citation advantage for JSON-LD. Treat schema as a modest
+citation lever. Its stronger case is agentic tasks (price,
+availability, specs), where an agent needs machine-readable facts.
+
 ## Checklist for a page you want cited by AI answer engines
 
 - [ ] Does every non-trivial claim have a citation to a credible source?
@@ -1018,6 +1070,11 @@ Tier 1 list blindly:
       ~1,000 words)?
 - [ ] Was each edit tested against the page's real competitors, not
       assumed to help?
+- [ ] Do the title and first sentence beat the competing results'
+      titles/snippets for this query, with no boilerplate?
+- [ ] Are ownership, contact and a named, credentialed author visible,
+      and is the layout free of ad or overlay clutter? (SourceBench
+      accountability and layout rubrics, see [[e-e-a-t-and-page-quality]].)
 
 ## Related: how an AI engine filters and assembles context
 
@@ -1056,3 +1113,4 @@ Sources that fed this page but aren't cited inline above:
 - [[seerinteractive-aio-ctr-impact-2026-update]]: the query-format AIO-risk table and the impressions-vs-clicks check.
 - [[sej-ai-user-agents-crawler-list-2026]]: current crawler names; marks older ones as deprecated.
 - [[spotify-llm-search-eval-behavioral-grounding-2026]]: background for the LLM-as-judge section above.
+- [[sourcebench-ai-answer-source-quality-2026]]: the accountability and layout-clarity items in the citation checklist.

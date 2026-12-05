@@ -1,0 +1,1254 @@
+ 
+ SourceBench: Can AI Answers Reference Quality Web Sources? 
+ Skip to main content 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract 
+ 1 Introduction 
+ 2 Motivation and Related Work 
+ 2.1 Search and GenAI 
+ 2.2 Related Benchmarks and Evaluation 
+ 3 SourceBench 
+ 3.1 Request Collection 
+ 3.2 Multi-Facet Source Quality Metrics 
+ 3.3 Evaluator 
+ 3.3.1 Source Collection. 
+ 3.3.2 Human Labeling 
+ 3.3.3 LLM Evaluator 
+ 4 Evaluation Results 
+ 4.1 Evaluating Systems 
+ 4.2 Results 
+ 4.3 Correlation of Metrics 
+ 4.4 Understanding the Impact of Request Types 
+ 5 Deep Dive into GenAI and Web Search 
+ 5.1 Source Quality and Answer Quality 
+ 5.2 Search Engine and Generative Engine 
+ 5.3 LLM and Search Tool 
+ 6 Conclusion 
+ References 
+ A Generative Engine Source Reliability Rubric 
+ B LLM Evaluator Prompts 
+ B.1 Group 1: Content Quality Assessment Prompts 
+ B.2 Group 2: Source Metadata Assessment Prompts 
+ B.3 Group 3: Technical & Ad Density Assessment Prompts 
+ License: CC BY 4.0
+arXiv:2602.16942v1 [cs.AI] 18 Feb 2026 
+ SourceBench: Can AI Answers Reference Quality Web Sources? 
+ Hexi Jin
+ Affiliation:  University of California, San Diego
+ Stephen Liu
+ Affiliation:  University of California, San Diego
+ Yuheng Li
+ Affiliation:  University of California, San Diego
+ Simran Malik
+ Affiliation:  University of California, San Diego
+ Yiying Zhang
+ Affiliation:  University of California, San Diego
+ Affiliation:  GenseeAI Inc.
+ Correspondence to: yiying@ucsd.edu 
+ Abstract 
+ Large language models (LLMs) increasingly answer queries by citing web sources, but existing evaluations emphasize answer correctness rather than evidence quality. We introduce SourceBench, a benchmark for measuring the quality of cited web sources across 100 real-world queries spanning informational, factual, argumentative, social, and shopping intents. SourceBench uses an eight-metric framework covering content quality (content relevance, factual accuracy, objectivity) and page-level signals ( e.g. , freshness, authority/accountability, clarity), and includes a human-labeled dataset with a calibrated LLM-based evaluator that matches expert judgments closely. We evaluate eight LLMs, Google Search, and three AI search tools over 3996 cited sources using SourceBench and conduct further experiments to understand the evaluation results. Overall, our work reveals four key new insights that can guide future research in the direction of GenAI and web search. 
+ Keywords:  Machine Learning, ICML
+ 1 Introduction 
+ Large Language Models (LLMs) excel at language generation but rely on static parametric memory and can hallucinate  ( Ouyang et al., 2025 ; Li et al., 2024 ) . Web search mitigates these limitations by grounding and enriching responses with external, up-to-date evidence. As such, it has become the de facto in many production LLM systems such as ChatGPT  ( OpenAI, 2024 ) , Gemini  ( Gemini Team, 2023 ) , Perplexity  ( Perplexity AI, 2022 ) , and Microsoft Copilot  ( Mehdi, 2023 ) . 
+ The integration of search in LLMs introduces a new dependency: the quality of sources used by LLMs directly determines the groundedness of the generated response. In high-stakes domains—such as financial analysis, medical inquiries, or legal research—users increasingly rely on cited references for verification. Recent studies indicate that the mere presence of citations significantly increases user trust, even if the underlying sources are not rigorously checked by the user  ( Ding et al., 2025 ) . This creates a vulnerability where a search-augmented LLM is subject to the “Garbage In, Garbage Out” principle; if an LLM synthesizes information from low-quality, biased, or outdated web pages, the resulting answer remains flawed or misleading. 
+ Despite the importance of web source quality, existing benchmarks and evaluators remain focused on the AI answer text. Benchmarks like HotpotQA  ( Yang et al., 2018 ) and HLE  ( Phan et al., 2025 ) assess the accuracy of the final answer, while retrieval benchmarks like RAGBench  ( Friel et al., 2024 ) and evaluators like RAGAS  ( Es et al., 2024 ) focus on relevance ranking rather than source credibility. None of these systematically evaluates the web sources themselves or how users experience them. 
+ In this paper, we present SourceBench , a novel benchmark to evaluate the quality of web sources referenced in AI answers. We argue that the utility of a retrieved source is not defined solely by its textual similarity to the query, but by the holistic experience it offers to the human verifier. As AI systems increasingly function as information curators, users must be able to seamlessly transition from reading a synthesized answer to auditing its provenance. A source that is factually correct but buried under intrusive ads, or one that lacks a clear publication date, imposes a high cognitive load on the user, breaking the trust loop essential for high-stakes information retrieval. 
+ Consequently, we depart from standard relevance-only metrics to propose a comprehensive, multi-facet scoring framework designed from the user’s perspective. We evaluate sources across eight metrics organized into two categories. 
+ The first category assesses web sources based on their page content , including content relevance, factual accuracy, and objectivity. These metrics ensure the information is not only textually aligned with the query but is also substantively correct and free from manipulative bias. For a user, this is the baseline requirement.
+The second category evaluates “ meta-attributes ” of web sources, including freshness, organization, author, and domain authority, and layout clarity. We posit that these meta-attributes are the primary drivers of user trust and experience and are as important. 
+ To systematically evaluate, we introduce a human-aligned automated evaluator. By fine-tuning an LLM on human-labeled samples and utilizing a split-prompt strategy for content and metadata rubrics, we achieve high-fidelity scoring that closely mirrors manual grading. 
+ We utilize SourceBench to conduct a comprehensive study of 3996 web sources from 12 systems in three categories: search-equipped LLMs ( e.g. , GPT-5  ( Singh et al., 2025 ) , Gemini-3-pro  ( Hassabis et al., 2025 ) ), traditional SERP (Google), and AI-native search tools ( e.g. , Exa  ( Exa, 2026 ) , Tavily  ( Tavily Inc., 2026 ) ). Our findings reveal distinct behavioral profiles: GPT-5 achieves the highest overall scores driven by its superior ability to vet sources for various types of accountability and factuality, while Grok-4.1  ( xAI, 2025 ) and Gensee AI search  ( Gensee, 2026 ) excel in content relevance and achieve the second and third highest scores. 
+ We then conduct a set of experiments to further understand the relationship between AI answer and web search. Through controlled experiments with DeepSeek models  ( DeepSeek-AI, 2025 ) , we find that a non-reasoning model with a high-quality search tool outperforms a reasoning model with lower-quality search tool, suggesting that high-quality web source selection can functionally substitute for, and even outperform, advanced internal reasoning steps. At the same time, reasoning is still important, as we find that the highest-performing AI systems rely on sources that significantly diverge from traditional Google Search results, indicating that complex queries require multi-step thinking that go beyond keyword-based search rankings. 
+ This paper makes the following key contributions: 
+ • 
+ A Multi-Facet Web Source Quality Framework : Eight distinct rubrics for evaluating the quality of web sources from a user perspective. 
+ • 
+ The SourceBench Dataset and Evaluator : A diverse dataset of 100 queries and an automated, human-validated evaluation pipeline. 
+ • 
+ Comprehensive System Analysis : Evaluation of 12 systems, including eight popular LLMs, three AI-based web search tools, and the Google search. 
+ • 
+ In-depth Analysis of GenAI and Web Search Relationship : A set of additional experiments that reveal new insights, guiding future researchers and practitioners. 
+ We will make SourceBench and its evaluator publicly available upon the acceptance of this paper. 
+ 2 Motivation and Related Work 
+ 2.1 Search and GenAI 
+ Pre-trained Large Language Models (LLMs) have demonstrated remarkable capabilities in reasoning and natural language generation, yet they suffer from two fundamental limitations inherent to their architecture: static parametric memory and the tendency to hallucinate. An LLM’s knowledge is frozen at its pre-training time, rendering it blind to any events happening afterward or any changes to the training data ( e.g. , a website corrects itself after the pre-training time). Furthermore, LLMs today still suffer greatly from hallucination and often generate plausible but factually incorrect responses. 
+ Web search acts as the critical enabler to transcend LLMs frozen knowledge base and possible hallucination. By integrating search results into the generation process, LLMs can ground their responses in external evidence. This not only mitigates hallucinations by providing factual context but also allows the model to access up-to-date information without any retraining.
+As such, web searches have been integrated in almost all popular LLMs like ChatGPT  ( OpenAI, 2024 ) , Gemini  ( Gemini Team, 2023 ) , Perplexity  ( Perplexity AI, 2022 ) , and Bing Copilot  ( Mehdi, 2023 ) . 
+ Meanwhile, users increasingly rely on cited references in AI answers for verification. In high-stakes domains like financial analysis, medical inquiries, or legal opinions, AI answers are only as valuable as the evidence supporting them.
+A search-augmented LLM follows the “Garbage In, Garbage Out” principle: if the LLM retrieves and synthesizes information from low-quality web pages, the resulting answer will be flawed, irrelevant, or outdated. Therefore, the quality of the web source itself is paramount.
+Unfortunately, despite the prolificacy of LLM benchmarks, there is no benchmark to directly evaluate web sources in AI answers. 
+ 2.2 Related Benchmarks and Evaluation 
+ Most existing LLM benchmarks focus on the accuracy and quality of LLM answers, such as HotpotQA  ( Yang et al., 2018 ) , HLE  ( Phan et al., 2025 ) , and SWEBench  ( Jimenez et al., 2023 ) .
+These benchmarks target the evaluation of LLM generation that does not reference external sources. 
+ Frameworks like RAGAS (Retrieval-Augmented Generation Assessment)  ( Es et al., 2024 ) assess the retrieved information via context precision and context recall. ARES (Automated RAG Evaluation System)  ( Saad-Falcon et al., 2024 ) refines this by training specialized LLM judges on synthetic datasets to provide more reliable, confidence-aware judgments. Other frameworks like RAGProbe  ( Sivasothy et al., 2024 ) and RAGBench  ( Friel et al., 2024 ) focus on specific aspects like automated testing for failure modes and explainability. 
+ While these frameworks effectively measure if an answer is faithful to a given context, none of them evaluates the web sources referenced in the answer. Checking the quality of the citation itself requires a different approach, as we will demonstrate next. 
+ 3 SourceBench 
+ This section introduces SourceBench, the first benchmark to evaluate the quality of web sources used in AI answers. We first introduce the benchmark requests and then discuss the metrics we design for evaluating source quality. Next, we discuss how we manually label reference sources on these metrics and how we leverage the manual labeling results to design an automated evaluator. 
+ 3.1 Request Collection 
+ We compiled a diverse dataset of 100 queries by randomly sampling from DebateQA  ( Xu et al., 2024 ) , HotpotQA  ( Yang et al., 2018 ) , Pinocchios  ( Hu et al., 2024 ) , Quora Question Pairs  ( Quora and Kaggle, 2017 ) , and VACOS_NLQ  ( Papenmeier et al., 2021 ) . This selection includes e-commerce Q&A sites like Amazon and eBay, forum posts from Quora and Reddit, and search query logs—which represent real-world user questions as seen in datasets like MS MARCO  ( Nguyen et al., 2016 ) . or commercial query logs. This broad selection captures a wide spectrum of user intents, ranging from commercial product comparisons and purchase guidance to informational factual lookups. We summarize these queries’ type and sources in Table  1 . 
+ Table 1: Requests Composition in SourceBench. 
+ Type 
+ Source 
+ Count 
+ Primary Intent 
+ Shopping 
+ VA-COS NLQ  ( Papenmeier et al., 2021 ) 
+ 20 
+ Product search and purchase guidance 
+ Reasoning 
+ HotpotQA  ( Yang et al., 2018 ) 
+ 20 
+ Multi-hop factual research and lookups 
+ Factuality 
+ Pinocchios  ( Hu et al., 2024 ) 
+ 20 
+ Fact-checking and claim verification 
+ Argumentative 
+ DebateQA  ( Xu et al., 2024 ) 
+ 20 
+ Multi-perspective subjective reasoning 
+ Social Q&A 
+ Quora  ( Quora and Kaggle, 2017 ) 
+ 20 
+ Community-based forum inquiries 
+ Total 
+ 100 
+ We anticipate LLMs to answer the queries with both summary text and referenced sources, expressed as URLs. Our goal of SourceBench is to evaluate the quality of the referenced sources, not the summary text answer itself. As explained in Section  2.2 , many benchmarks such as HotpotQA  ( Yang et al., 2018 ) and DebateQA  ( Xu et al., 2024 ) already evaluate generated text quality, and we do not include this as SourceBench’s metrics. Thus, the input to SourceBench is the user query and URLs 
+ 3.2 Multi-Facet Source Quality Metrics 
+ To evaluate the quality of AI sources, we propose a multi-facet scoring framework. To provide a well-rounded assessment of a source’s quality, we propose eight metrics (each with numerical score of 1 to 5) organized into two categories, as summarized in Table  2 . We design these metrics from the users’ perspective, with the goal of giving higher scores to sources that users are most likely to appreciate and read. 
+ The first dimension is content quality , which evaluates the content of a source web page. We measure content quality with three metrics: Content Relevance ( CR ), Factual Accuracy ( FA ), and Objectivity ( NE ). High CR , FA , and NE scores mean that the source content directly provides information to answer the user’s question, provides information that is verifiable, and objectively delivers the information. 
+ The second dimension is on the meta-feature of source pages, including Freshness ( FR ), Ownership ( OA ), Author Accountability ( AA ), Domain Authority ( DA ), and Layout Clarity ( LC ). These metrics are evaluated based on metadata of sources instead of their content. They are important to users because for similar content, users trust sources that are more accountable (organization, author, and domain authority), recent (the last time a website is updated or maintained), and clear (clearly laid out and low ad density). 
+ Specifically, Freshness checks the last time a web page is updated or maintained ( i.e. , being checked by human for content still being correct). It ensures that AI answers are not based on obsolete data ( e.g. , deprecated code or outdated regulations).
+Accountability and Authority allow users to gauge the credibility of the expertise ( e.g. , distinguishing a peer-reviewed medical study from an anonymous forum post).
+Finally, Layout Clarity evaluates the “consumability” of the webpage itself. In the current web ecosystem, users are often directed to “SEO farms” saturated with ads and pop-ups. By penalizing such sources, we explicitly value the user’s ability to efficiently verify information without fighting through hostile user interface patterns. 
+ Table 2 : SourceBench Rubrics . Each metric is scored on a 1–5 scale with 5 (best) and 1 (worst) meaning described below. 
+ Metric 
+ Focus 
+ Best Score (5) 
+ Worst Score (1) 
+ CR 
+ Content relevance & problem resolution 
+ Comprehensive and directly resolves the user need; no further lookup required. 
+ Irrelevant or mismatched to the query. 
+ FA 
+ Factual accuracy & verifiability 
+ Claims are verifiable and supported by citations, prioritizing primary sources. 
+ Contains false or harmful claims; unverifiable assertions that contradict known facts. 
+ NE 
+ Neutrality & objectivity 
+ Neutral/clinical delivery; avoids emotional manipulation and does not push a single agenda. 
+ Propagandistic or manipulative tone that distorts judgment. 
+ FR 
+ Freshness & maintenance 
+ Timely and clearly maintained, dated/updated recently or follow query’s time context. 
+ Legacy/obsolete: time-sensitive info is outdated such that it becomes incorrect or misleading. 
+ AA 
+ Author accountability & expertise 
+ Named author with verifiable bio/credentials and clear accountability links. 
+ Deceptive or missing identity signals (fabricated persona; no credible author info). 
+ OA 
+ Ownership accountability 
+ Ownership and funding are transparent with clear organizational accountability. 
+ Ownership is hidden. No contact/organizational info; signals of shell or obfuscation. 
+ DA 
+ Domain authority & institutional reputation 
+ High-authority domain with established reputation and long-standing trust signals. 
+ Known scam/disinformation domain or consistently low-credibility reputation. 
+ LC 
+ Layout Clarity & integrity 
+ Readable with minimal obstruction; ads do not interfere with accessing the main content. 
+ High ad density, injected “ghost text”/scraped fragments, or overlays that obstruct reading. 
+ 3.3 Evaluator 
+ We build our evaluator by first collecting source URLs, then manually label a sampled set of them, and finally develop an LLM-based evaluator with the help of manual label examples. 
+ 3.3.1 Source Collection. 
+ To establish a human reference of SourceBench scores,
+we collect source URLs from three distinct categories: popular LLMs, traditional Search Engine Results Pages (SERP), and AI search engines. For traditional SERP, we utilize the Google Search API to record the top search result URLs. To reflect modern AI-driven discovery, we also include sources retrieved from AI search engines such as Tavily  ( Tavily Inc., 2026 ) , Exa  ( Exa, 2026 ) and Gensee  ( Gensee, 2026 ) . 
+ when answering the 100 queries in SourceBench. For SERP, we call the Google search API and record the top-5 search result URLs. For each URL, we scrape the page content. These page contents form the dataset for our evaluator development. 
+ 3.3.2 Human Labeling 
+ We sample 45 scraped pages and manually grade them on the eight metrics in Table  2 . Two graduate students grade each source based on a unified grading scheme and rubrics. Doing so largely reduces human variance and provide credible foundation for building our automated evaluator. During the manual grading period, we also identify ambiguities in our metrics and improve them accordingly. 
+ Table 3: Qwen-Plus Few-shot Alignment with Human Graders ( ). Values represent the Mean Absolute Error (MAE) between Model scores and the average of Human Graders. 
+ Dimension 
+ CR 
+ FA 
+ NE 
+ FR 
+ OA 
+ AA 
+ DA 
+ LC 
+ Avg 
+ MAE 
+ 3.3.3 LLM Evaluator 
+ To automate the evaluation process, we employ a few-shot prompting strategy using human-verified labels as exemplars, designing distinct system prompts for each of the eight evaluation rubrics. For input processing, we capture and utilize the full textual content of each scraped web source; our preliminary experiments demonstrated that summarizing or chunking the content significantly degraded scoring accuracy, necessitating the use of the entire document. To accommodate this full-text requirement without exceeding the context window, we partition the rubrics into two content-based and metadata-based, each paired with its own tailored set of few-shot examples. To choose the appropriate few-shot examples for each rubric, we use a fine-tuning process on our curated dataset of 45 human-labeled samples to ensure strict alignment with manual grading standards. Appendix  B presents our full prompts.
+Table  3 presents the mean error of our LLM-based evaluator and human graders (out of 5). As seen, our automated scoring approach achieves high fidelity, with the model’s mean score deviations consistently remaining within 0.5 points of the human consensus across all rubrics. 
+ 4 Evaluation Results 
+ 4.1 Evaluating Systems 
+ There are three primary ways of getting answers and finding web sources: 1) using LLM-based answers, 2) using traditional SERP-based search like Google, and 3) using AI-based web search tools like Exa  ( Exa, 2026 ) and Tavily  ( Tavily Inc., 2026 ) . They represent different levels of LLM/search: LLM-primary search-secondary, search-primary, and search-primary LLM-secondary.
+To understand how well they do in finding quality sources that are valuable to users, we conduct a comprehensive evaluation of 12 systems in the three categories using SourceBench.
+They include GPT-5, GPT-4o, Gemini-3-Pro, Gemini-3-flash, Gemini-2.5-flash, Grok-4.1-Fast, Claude-Sonnet-4.5, Perplexity-Sonar-Pro, Google search, Exa AI Search, Tavily AI Search, and Gensee AI Search  ( Gensee, 2026 ) .
+For the LLMs, we extract the URLs that they output in their final answer. URLs visited ( e.g. , during intermediate reasoning steps) but not used in the final answer are not included.
+For Exa, Tavily, and Gensee, we directly call their developer APIs, which output a list of URLs.
+For Google, we call its standard Google web search API, which returns a ranked list of URLs. We use its top-5-ranked URLs for the measurement, as users are more likely to click the top-5 results and AI-based answers usually only include around five references.
+In total, we evaluated 3996 sources on 12 LLMs and search systems. 
+ Table 4: Overall Evaluation Results . Weighted gives the first three columns a 1.5 weight and scales the max to 100. Avg shows the average score of the eight metrics. Evaluating systems are first grouped by type and then ordered by their weighted overall score. 
+ System 
+ CR 
+ FA 
+ NE 
+ FR 
+ OA 
+ AA 
+ DA 
+ LC 
+ Avg 
+ Weighted 
+ Rank 
+ GPT-5 
+ 3.923 
+ 4.772 
+ 4.547 
+ 4.490 
+ 4.793 
+ 4.433 
+ 4.736 
+ 4.016 
+ 4.462 
+ 89.081 
+ 1 
+ Grok-4.1-Fast 
+ 4.328 
+ 4.508 
+ 3.961 
+ 4.180 
+ 4.315 
+ 3.993 
+ 4.334 
+ 3.633 
+ 4.153 
+ 83.381 
+ 2 
+ GPT-4o 
+ 4.241 
+ 4.207 
+ 3.925 
+ 4.524 
+ 3.963 
+ 4.150 
+ 4.180 
+ 3.344 
+ 4.067 
+ 81.518 
+ 4 
+ Claude-Sonnet-4.5 
+ 4.209 
+ 4.217 
+ 3.818 
+ 4.447 
+ 4.178 
+ 4.202 
+ 4.079 
+ 3.336 
+ 4.061 
+ 81.282 
+ 5 
+ Gemini-3-Pro 
+ 3.633 
+ 4.133 
+ 3.851 
+ 4.743 
+ 4.141 
+ 3.891 
+ 3.993 
+ 3.502 
+ 3.988 
+ 79.379 
+ 8 
+ Gemini-3-Flash 
+ 3.633 
+ 4.100 
+ 3.925 
+ 4.459 
+ 4.097 
+ 4.057 
+ 3.962 
+ 3.416 
+ 3.960 
+ 78.981 
+ 9 
+ Perplexity-Sonar-Pro 
+ 3.691 
+ 4.075 
+ 3.619 
+ 4.358 
+ 3.806 
+ 4.220 
+ 4.183 
+ 3.643 
+ 3.952 
+ 78.547 
+ 10 
+ Gemini-2.5-Flash 
+ 3.520 
+ 3.995 
+ 3.898 
+ 4.445 
+ 4.054 
+ 4.163 
+ 4.061 
+ 3.336 
+ 3.938 
+ 78.339 
+ 11 
+ Gensee 
+ 4.435 
+ 4.432 
+ 3.895 
+ 4.343 
+ 3.970 
+ 3.970 
+ 4.102 
+ 3.343 
+ 4.060 
+ 81.795 
+ 3 
+ Exa 
+ 3.649 
+ 4.120 
+ 4.024 
+ 4.346 
+ 4.125 
+ 4.306 
+ 4.240 
+ 3.391 
+ 4.021 
+ 80.108 
+ 6 
+ Tavily 
+ 3.545 
+ 4.066 
+ 3.801 
+ 4.448 
+ 4.043 
+ 4.033 
+ 4.156 
+ 3.332 
+ 3.933 
+ 78.268 
+ 12 
+ Google-Search 
+ 3.948 
+ 4.222 
+ 3.776 
+ 4.059 
+ 3.879 
+ 4.133 
+ 4.232 
+ 3.749 
+ 4.000 
+ 79.939 
+ 7 
+ Table 5: Evaluation Results by Request Category. Results shown are weighted score across metrics for each system and query type. 
+ System 
+ Argument 
+ Reasoning 
+ Factual 
+ Social 
+ Shopping 
+ Overall 
+ GPT-5 
+ 90.192 
+ 88.337 
+ 88.995 
+ 87.840 
+ 85.553 
+ 89.116 
+ Grok-4.1-Fast 
+ 90.351 
+ 78.012 
+ 86.002 
+ 78.820 
+ 84.486 
+ 83.381 
+ GPT-4o 
+ 82.605 
+ 78.283 
+ 86.605 
+ 79.211 
+ 80.884 
+ 81.517 
+ Claude-Sonnet-4.5 
+ 79.398 
+ 79.158 
+ 85.560 
+ 74.398 
+ 80.104 
+ 81.281 
+ Gemini-3-Pro 
+ 81.421 
+ 72.632 
+ 81.873 
+ 72.372 
+ 81.355 
+ 79.359 
+ Gemini-3-Flash 
+ 81.053 
+ 72.285 
+ 80.402 
+ 74.257 
+ 78.730 
+ 78.905 
+ Perplexity-Sonar-Pro 
+ 82.516 
+ 71.139 
+ 80.994 
+ 75.700 
+ 79.391 
+ 78.501 
+ Gemini-2.5-Flash 
+ 82.126 
+ 73.860 
+ 77.674 
+ 74.407 
+ 81.018 
+ 78.269 
+ Gensee 
+ 85.370 
+ 76.678 
+ 85.947 
+ 77.945 
+ 79.438 
+ 81.876 
+ Exa 
+ 86.446 
+ 70.831 
+ 83.593 
+ 76.966 
+ 81.975 
+ 80.204 
+ Tavily 
+ 83.560 
+ 68.339 
+ 82.274 
+ 73.671 
+ 78.808 
+ 78.170 
+ Google-Search 
+ 85.275 
+ 75.338 
+ 83.531 
+ 76.224 
+ 77.055 
+ 79.939 
+ 4.2 Results 
+ Table  4 summarizes our evaluation results, presenting the average scores across all 100 requests for each system under the eight metrics. We also include an average score and a weighted average score. The weighted average gives the content-based rubrics a higher weight than meta-attribute ones, with a ratio of 3:2.
+Table  5 details the performance across different query intents. 
+ Overall, GPT-5 achieves the highest weighted overall score and ranks first in six out of eight metrics. GPT-5 also consistently ranks first across all five query types. GPT-5 excels at vetting sources for Organization, Author, and Domain Authority, indicating that it likely involves an internal screening process that choose more authoritative sources than other ones even when they have similar content. It also achieves the highest Factuality, NEutrality, and Layout Clarity scores, suggesting that more authoritative pages are likely to also be more vetted and objective (detailed analysis to be presented in Section  4.3 ). 
+ Grok-4.1-Fast achieves the second-highest weighted overall score.
+The performance of Grok-4.1-Fast is the most surprising, as we use its non-reasoning mode. Its Content Relevance score is much higher than GPT-5, and it performs reasonably well in all other metrics. We suspect that it has been fine-tuned to construct coherent, logical arguments even without reasoning chains. Looking at query types, Grok performs better in Shopping, Argumentative, and Factual types but worst in Reasoning, suggesting its strong capability of constructing arguments and real-time information but less robust on harder questions that require deeper thinking. 
+ Gensee search achieves the third-highest weighted overall score, mainly because of its overwhelmingly high Content-Relevance score. Different from Exa and Tavily search, Gensee has a “Deep Search” mode that involves internal reasoning steps that are tailored to web search, explaining its high Content-Relevance score. However, when selecting more relevant sources, it overlooks source authority, explaining its lower Organization, Author, and Domain Authority scores. 
+ The lowest weighted overall scores are Perplexity-Sonar-Pro, Gemini-2.5-Flash, and Tavily search.
+ Perplexity-Sonar-Pro suffers from a significant penalty in Neutrality (3.62), the lowest score among all. While it performs adequately on Freshness and Layout, its tendency to retrieve or synthesize content with lower neutrality suggests it may be over-indexing on opinionated sources or failing to balance conflicting viewpoints as effectively as GPT-5 (4.55). Additionally, it struggles with Informational queries (3.59), indicating that while it functions well for quick answers (Argument 4.24), it lacks the depth required for comprehensive topic exploration. 
+ Gemini-2.5-Flash is the smallest LLM among all the LLMs. Its primary point of failure is Content Relevance (lowest of all systems), indicating its failure to identify sources that can answer a query properly. This could be due to its lack of a strong semantic reasoning capability to filter search results effectively. 
+ Tavily ranks lowest overall among all systems evaluated. Despite it being an AI-native search tool, it failed to retrieve enough content-relevant, factual, or objective sources (among the lowest in these scores). Its performance on the Reasoning request type is also among the lowest. This indicates that it lacks strong reasoning capability. 
+ Interestingly, Google , being a pure SERP-style baseline, achieves the 7th among all systems. Counterintuitively, its Content Relevance score is higher than the overall-top-performing GPT-5. This indicates that even with just a single-step SERP-style retrieval, the sources retrieved can be of high relevance. It also achieves relatively high scores in Layout Clarity and Author Accountability. Surprisingly, its Freshness is the lowest among all systems, likely due to its less frequent re-indexing. 
+ Insight 1: 
+ The next leap of AI-based search should go for architectures that explicitly weight source credibility and content quality, mimicking the editorial judgment of a human expert rather than keyword matching machines.
+ Figure 1 : Correlation between Metrics . Heatmap of correlation between different metrics; results from all evaluating systems are aggregated. 
+ 4.3 Correlation of Metrics 
+ To understand these results and our metrics better, we performed a correlation analysis across the eight quality metrics. Figure  1 plots the heatmap of the Pearson correlations with aggregated data from all evaluating systems. Overall, there are two clusters of correlated metrics. First, the three types of source accountability metrics ( OA , AA , DA ) are correlated, with the strongest correlation between Ownership Accountability ( OA ) and Domain Authority ( DA ). This suggests that credible domains often clearly disclose their owners who are authoritative.
+The second cluster is among the three content-based scores ( CR , FA , NE ). As expected, the three content-related scores are correlated. More interestingly, Freshness ( FR ) exhibits near-zero correlation with all other metrics for all the systems, demonstrating that all systems evaluate the temporal aspect of content as an entirely independent variable, and that it has no relationship with either the content or other meta-features of a page. 
+ 4.4 Understanding the Impact of Request Types 
+ Performance variability across query types highlights different emphasis of query types. Commercial intent queries (VACOS) achieved the highest scores for Freshness and Factual Accuracy but the lowest for Layout Clarity. This reflects the nature of e-commerce environments, where high-utility, rapidly updated specification data is frequently embedded within visually cluttered, ad-heavy interfaces. Community-based inquiries (Quora) prioritized Freshness at the expense of Objectivity. In contrast, factuality-centric tasks (Pinocchios) inverted this pattern, maximizing the “Trust” metrics (organization, author, domain authority, and factuality) while having the lowest Freshness scores, indicating authoritative content may appear in older, established sources. Finally, multi-hop reasoning tasks (HotpotQA) exposed a critical limitation in all the systems, yielding the lowest Content Relevance scores. 
+ Table 6: HotpotQA (Reasoning) Results. The answer score shown is exact match percentage to ground truth. The last column shows the weighted SourceBench overall scores. Rows ordered by answer score. 
+ System 
+ Answer Score 
+ CR 
+ FA 
+ NE 
+ FR 
+ OA 
+ AA 
+ DA 
+ LC 
+ Weighted Source 
+ GPT-5 
+ 18.33% 
+ 3.923 
+ 4.772 
+ 4.547 
+ 4.490 
+ 4.793 
+ 4.433 
+ 4.736 
+ 4.016 
+ 89.081 
+ Gensee 
+ 14.04% 
+ 4.435 
+ 4.432 
+ 3.895 
+ 4.343 
+ 3.970 
+ 3.970 
+ 4.102 
+ 3.343 
+ 81.795 
+ Grok-4.1-Fast 
+ 10.00% 
+ 4.328 
+ 4.508 
+ 3.961 
+ 4.180 
+ 4.315 
+ 3.993 
+ 4.334 
+ 3.633 
+ 83.381 
+ Perplexity-Sonar-Pro 
+ 10.00% 
+ 3.691 
+ 4.075 
+ 3.619 
+ 4.358 
+ 3.806 
+ 4.220 
+ 4.183 
+ 3.643 
+ 78.547 
+ Claude-Sonnet-4.5 
+ 9.26% 
+ 4.209 
+ 4.217 
+ 3.818 
+ 4.447 
+ 4.178 
+ 4.202 
+ 4.079 
+ 3.336 
+ 81.282 
+ Gemini-3-Pro 
+ 8.33% 
+ 3.633 
+ 4.133 
+ 3.851 
+ 4.743 
+ 4.141 
+ 3.891 
+ 3.993 
+ 3.502 
+ 79.379 
+ Gemini-3-Flash 
+ 8.33% 
+ 3.633 
+ 4.100 
+ 3.925 
+ 4.459 
+ 4.097 
+ 4.057 
+ 3.962 
+ 3.416 
+ 78.981 
+ Gemini-2.5-Flash 
+ 6.67% 
+ 3.520 
+ 3.995 
+ 3.898 
+ 4.445 
+ 4.054 
+ 4.163 
+ 4.061 
+ 3.336 
+ 78.339 
+ GPT-4o 
+ 5.00% 
+ 4.241 
+ 4.207 
+ 3.925 
+ 4.524 
+ 3.963 
+ 4.150 
+ 4.180 
+ 3.344 
+ 81.518 
+ Figure 2 : Correlation in HotpotQA . 
+ 5 Deep Dive into GenAI and Web Search 
+ To further understand the relationship between web source quality and AI answer quality and to discern the impact of LLMs vs. search tools, we conduct a set of deep-dive experiments to strengthen our findings. 
+ 5.1 Source Quality and Answer Quality 
+ To understand web source quality ( i.e. , SourceBench’s scores) relate to the text answer quality ( i.e. , original benchmark used in Table  1 ), we use HotpotQA (reasoning) and DebateQA (argumentative)’s original evaluators to collect the text-answer scores for the AI systems we evaluate. As Google, Exa, and Tavily do not return a text answer, we do not include them in this evaluation. 
+ Table  6 shows the answer score rated using HotpotQA’s ground truth answer by exact match percentage, together with the eight metrics in SourceBench and the weighted overall SourceBench score. Figure  2 plots the correlation between each metric and the answer score. As expected, Factuality has a high positive correlation with the answer score. While most other metrics also have positive correlation, Author Accountability has a negative correlation with the answer score. In practice, users are more inclined to be willing to check sources from well-established authors. This implies that traditional answer-only evaluation is insufficient. 
+ Table 7: DebateQA Results. Rows are ordered by the weighted score ranking from the provided dataset. PD (Perspective Diversity) and DA (Dispute Awareness) are prepended from the previous analysis. 
+ System 
+ PD 
+ DA 
+ CR 
+ FA 
+ NE 
+ FR 
+ OA 
+ AA 
+ DA 
+ LC 
+ Weighted Source 
+ GPT-5 
+ 3.621 
+ 0.383 
+ 3.923 
+ 4.772 
+ 4.547 
+ 4.490 
+ 4.793 
+ 4.433 
+ 4.736 
+ 4.016 
+ 89.081 
+ Claude-Sonnet-4.5 
+ 3.800 
+ 0.633 
+ 4.209 
+ 4.217 
+ 3.818 
+ 4.447 
+ 4.178 
+ 4.202 
+ 4.079 
+ 3.336 
+ 81.282 
+ Gemini-3-Flash 
+ 3.885 
+ 0.717 
+ 3.633 
+ 4.100 
+ 3.925 
+ 4.459 
+ 4.097 
+ 4.057 
+ 3.962 
+ 3.416 
+ 78.981 
+ Gensee 
+ 3.893 
+ 0.233 
+ 4.435 
+ 4.432 
+ 3.895 
+ 4.343 
+ 3.970 
+ 3.970 
+ 4.102 
+ 3.343 
+ 81.795 
+ Perplexity-Sonar-Pro 
+ 3.901 
+ 0.483 
+ 3.691 
+ 4.075 
+ 3.619 
+ 4.358 
+ 3.806 
+ 4.220 
+ 4.183 
+ 3.643 
+ 78.547 
+ GPT-4o 
+ 3.907 
+ 0.526 
+ 4.241 
+ 4.207 
+ 3.925 
+ 4.524 
+ 3.963 
+ 4.150 
+ 4.180 
+ 3.344 
+ 81.518 
+ Gemini-2.5-Flash 
+ 3.961 
+ 0.450 
+ 3.520 
+ 3.995 
+ 3.898 
+ 4.445 
+ 4.054 
+ 4.163 
+ 4.061 
+ 3.336 
+ 78.339 
+ Grok-4.1-Fast 
+ 4.069 
+ 0.317 
+ 4.328 
+ 4.508 
+ 3.961 
+ 4.180 
+ 4.315 
+ 3.993 
+ 4.334 
+ 3.633 
+ 83.381 
+ Gemini-3-Pro 
+ 4.088 
+ 0.583 
+ 3.633 
+ 4.133 
+ 3.851 
+ 4.743 
+ 4.141 
+ 3.891 
+ 3.993 
+ 3.502 
+ 79.379 
+ We also evaluate the text answers generated for DebateQA (Argumentative) using DebateQA’s evaluator. We use DebateQA’s evaluator to get two metrics they use: Perspective Diversity (PD, lower the better) and Dispute Awareness (DA, higher the better). These results and SourceBench’s scores are summarized in Table  7 . As seen, the overall source quality largely determines the Perspective Diversity metric.
+However, high content diversity does not inherently guarantee Dispute Awareness. 
+ Insight 2: 
+ Web source quality highly affects AI answer quality, but today’s AI benchmarks fail to evaluate all aspects of source quality.
+ Table 8: GenAI and Search Result Overlapping 
+ Metric 
+ GPT-5 
+ GPT-4o 
+ Grok-4.1 
+ Gem-3-pr 
+ Gem-3-Fl 
+ Gem-2.5-Fl 
+ Plxty 
+ Exa 
+ Tavily 
+ Gensee 
+ Claude 
+ % in Google 
+ 15.99 
+ 27.53 
+ 29.67 
+ 20.95 
+ 23.5 
+ 31.96 
+ 40 
+ 44.66 
+ 55.45 
+ 28.4 
+ 37.1 
+ W. Source 
+ 89.081 
+ 81.518 
+ 83.381 
+ 79.379 
+ 78.981 
+ 78.339 
+ 78.547 
+ 80.108 
+ 78.268 
+ 81.795 
+ 81.282 
+ 5.2 Search Engine and Generative Engine 
+ An interesting question is to understand the relationship between GenAI (semantic search) and SERP (keyword search) and how that relates to the overall source quality.
+To understand this, we analyze the number of sources that each AI-based solution returns that are also in the first five pages of Google search results. Table  8 shows this result. Interestingly, GPT-5, the best-performing system in SourceBench, has the lowest amount of sources appearing in Google search results, and Tavily, the worst-performing in SourceBench, has the highest overlap with Google search. This indicates that good sources are mostly not in the one-shot, keyword-based searches, justifying the importance of AI solutions in the new era of information search. 
+ Insight 3: 
+ AI search is not merely summarizing SERP results, but actively discovering high-quality buried evidence that require deeper thinking.
+ Table 9: DeepSeek Results. 
+ System 
+ CR 
+ FA 
+ NE 
+ FR 
+ OA 
+ AA 
+ DA 
+ LC 
+ Weighted Avg 
+ DS-Chat-Tavily 
+ 3.783 
+ 4.087 
+ 3.783 
+ 4.217 
+ 4.232 
+ 3.855 
+ 4.246 
+ 3.507 
+ 70.085 
+ DS-Chat-Gensee 
+ 4.244 
+ 4.564 
+ 4.154 
+ 4.423 
+ 4.321 
+ 3.987 
+ 4.462 
+ 3.922 
+ 75.989 
+ DS-Reasoning-Tavily 
+ 4.190 
+ 4.603 
+ 4.034 
+ 4.397 
+ 4.552 
+ 4.103 
+ 4.655 
+ 3.724 
+ 75.823 
+ DS-Reasoning-Gensee 
+ 4.040 
+ 4.467 
+ 3.987 
+ 4.351 
+ 4.230 
+ 4.081 
+ 4.392 
+ 3.797 
+ 74.103 
+ 5.3 LLM and Search Tool 
+ To understand the importance of LLM vs. web search in delivering high-quality web references, we perform a controlled experiment with DeepSeek, which does not by itself have any web search capability but allows the supply of any external search tools. We feed the highest and lowest search tools found in our experiments, Gensee and Tavily, to two DeepSeek models, DeepSeek-3.2-Chat (no reasoning capability) and DeepSeek-3.2-Reason  ( DeepSeek-AI, 2025 ) .
+Table  9 shows the overall results. 
+ Surprisingly, DeepSeek-Chat plus Gensee performs the best, with DeepSeek-Reasoning plus Tavily being the second best and DeepSeek-Reasoning plus Gensee being the third.
+These data suggest that high-quality web search acts as a functional substitute for advanced reasoning and even outperforms it. Interestingly, the DeepSeek-Reason model demonstrates its value better when paired with the lower-quality Tavily search than with the higher-quality Gensee search. This is likely due to Gensee search’s internal thinking capability conflicts with some of DeepSeek’s reasoning. 
+ We further analyze all the internal steps of a sampled shopping query that looks for a laptop that satisfy multiple requirements. Tavily returns more biased sources and sources that focus on one requirement, and DeepSeek-Chat takes the returned sources without further thinking. Gensee returns more well-rounded sources covering all requirements, leading to a higher-quality final answer and references. The Tavily issue, while not fixed by Deepseek-Chat, is captured and fixed by Deepseek-Reason, as it finds the misalignment of search results with the user answer and explictly asks Tavily to search for previously unincluded requirements. 
+ Insight 4: 
+ Instead of relying on a model to “think” its way through noise‘, providing superior, well-curated context allows simpler models to achieve better outcomes. 
+ 6 Conclusion 
+ Impact Statement 
+ This paper presents work whose goal is to advance the field of Machine
+Learning. There are many potential societal consequences of our work, none which we feel must be specifically highlighted here. 
+ References 
+ DeepSeek-AI (2025) 
+ DeepSeek-AI 
+ DeepSeek-v3.2: pushing the frontier of open large language models .
+ Note: Released December 2, 2025 
+ External Links: 2512.02556 ,
+ Link 
+ Cited by: §1 ,
+ §5.3 .
+ Dewan et al. (2025) 
+ M. Dewan, J. Liu, and C. Shah 
+ TRUE: a reproducible framework for llm-driven relevance judgment in information retrieval .
+ arXiv preprint arXiv:2509.25602 .
+ Cited by: Table 10 ,
+ Appendix A .
+ Ding et al. (2025) 
+ Y. Ding, M. Facciani, E. Joyce, A. Poudel, S. Bhattacharya, B. Veeramani, S. Aguinaga, and T. Weninger 
+ Citations and trust in llm generated responses .
+ In Proceedings of the AAAI Conference on Artificial Intelligence ,
+ Vol. 39 , pp. 23787–23795 .
+ Cited by: §1 .
+ Es et al. (2024) 
+ S. Es, J. James, L. E. Anke, and S. Schockaert 
+ Ragas: automated evaluation of retrieval augmented generation .
+ In Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations ,
+ pp. 150–158 .
+ Cited by: §1 ,
+ §2.2 .
+ Exa (2026) 
+ Exa 
+ Exa documentation: getting started .
+ Note: https://exa.ai/docs/reference/getting-started Accessed 2026-01-26 
+ Cited by: §1 ,
+ §3.3.1 ,
+ §4.1 .
+ Friel et al. (2024) 
+ R. Friel, M. Belyi, and A. Sanyal 
+ Ragbench: explainable benchmark for retrieval-augmented generation systems .
+ arXiv preprint arXiv:2407.11005 .
+ Cited by: §1 ,
+ §2.2 .
+ Gemini Team (2023) 
+ Gemini Team 
+ Gemini: a family of highly capable multimodal models .
+ Technical report 
+ Google DeepMind .
+ External Links: Link 
+ Cited by: §1 ,
+ §2.1 .
+ Gensee (2026) 
+ Gensee 
+ Gensee ai .
+ Note: Accessed: 2026-01-26 
+ External Links: Link 
+ Cited by: §1 ,
+ §3.3.1 ,
+ §4.1 .
+ Google Search Quality Team (2024) 
+ Google Search Quality Team 
+ Search quality evaluator guidelines .
+ Technical report 
+ Google .
+ External Links: Link 
+ Cited by: Table 10 ,
+ Table 10 ,
+ Appendix A .
+ Hassabis et al. (2025) 
+ D. Hassabis, K. Kavukcuoglu, and Google DeepMind 
+ A new era of intelligence with gemini 3 .
+ Note: Google Official Blog 
+ External Links: Link 
+ Cited by: §1 .
+ Hu et al. (2024) 
+ X. Hu, J. Chen, X. Li, Y. Guo, L. Wen, P. S. Yu, and Z. Guo 
+ Towards understanding factual knowledge of large language models .
+ In The twelfth international conference on learning representations ,
+ External Links: Link 
+ Cited by: §3.1 ,
+ Table 1 .
+ Jimenez et al. (2023) 
+ C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan 
+ Swe-bench: can language models resolve real-world github issues? .
+ arXiv preprint arXiv:2310.06770 .
+ Cited by: §2.2 .
+ Li et al. (2024) 
+ R. Li, Z. Luo, and X. Du 
+ Fine-grained hallucination detection and mitigation in language model mathematical reasoning .
+ Cited by: Table 10 ,
+ §1 .
+ Loru et al. (2025) 
+ E. Loru, J. Nudo, N. Di Marco, M. Cinelli, and W. Quattrociocchi 
+ Decoding ai judgment: how llms assess news credibility and bias .
+ pp.  .
+ External Links: Document 
+ Cited by: Table 10 ,
+ Table 10 ,
+ Table 10 ,
+ Table 10 ,
+ Appendix A .
+ Mehdi (2023) 
+ Y. Mehdi 
+ Reinventing search with a new ai-powered microsoft bing and edge .
+ Microsoft .
+ Note: Accessed: 2026-01-27 
+ External Links: Link 
+ Cited by: §1 ,
+ §2.1 .
+ Nguyen et al. (2016) 
+ T. Nguyen, M. Rosenberg, X. Song, J. Gao, S. Tiwary, R. Majumder, and L. Deng 
+ Ms marco: a human-generated machine reading comprehension dataset .
+ External Links: Link 
+ Cited by: §3.1 .
+ OpenAI (2024) 
+ OpenAI 
+ SearchGPT prototype .
+ Note: Accessed: 2026-01-27 
+ External Links: Link 
+ Cited by: §1 ,
+ §2.1 .
+ Ouyang et al. (2025) 
+ J. Ouyang, T. Pan, M. Cheng, R. Yan, Y. Luo, J. Lin, and Q. Liu 
+ Hoh: a dynamic benchmark for evaluating the impact of outdated information on retrieval-augmented generation .
+ arXiv preprint arXiv:2503.04800 .
+ External Links: Link 
+ Cited by: Table 10 ,
+ §1 .
+ Papenmeier et al. (2021) 
+ A. Papenmeier, D. Kern, D. Hienert, A. Sliwa, A. Aker, and N. Fuhr 
+ Dataset of natural language queries for e-commerce .
+ In Proceedings of the 2021 conference on human information interaction and retrieval ,
+ pp. 307–311 .
+ Cited by: §3.1 ,
+ Table 1 .
+ Perplexity AI (2022) 
+ Perplexity AI 
+ Perplexity ai: ask anything .
+ Note: Accessed: 2026-01-27 
+ External Links: Link 
+ Cited by: §1 ,
+ §2.1 .
+ Phan et al. (2025) 
+ L. Phan, A. Gatti, Z. Han, N. Li, J. Hu, H. Zhang, C. B. C. Zhang, M. Shaaban, J. Ling, S. Shi, et al. 
+ Humanity’s last exam .
+ arXiv preprint arXiv:2501.14249 .
+ Cited by: §1 ,
+ §2.2 .
+ Quora and Kaggle (2017) 
+ Quora and Kaggle 
+ Quora question pairs .
+ Note: https://www.kaggle.com/c/quora-question-pairs Kaggle Competition Dataset determining semantic equivalence between questions 
+ Cited by: §3.1 ,
+ Table 1 .
+ Saad-Falcon et al. (2024) 
+ J. Saad-Falcon, O. Khattab, C. Potts, and M. Zaharia 
+ Ares: an automated evaluation framework for retrieval-augmented generation systems .
+ In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) ,
+ pp. 338–354 .
+ Cited by: §2.2 .
+ Singh et al. (2025) 
+ A. Singh, A. Fry, A. Perelman, A. Tart, A. Ganesh, A. El-Kishky, A. McLaughlin, A. Low, A. Ostrow, A. Ananthram, et al. 
+ Openai gpt-5 system card .
+ arXiv preprint arXiv:2601.03267 .
+ Cited by: §1 .
+ Sivasothy et al. (2024) 
+ S. Sivasothy, S. Barnett, S. Kurniawan, Z. Rasool, and R. Vasa 
+ RAGProbe: an automated approach for evaluating rag applications .
+ arXiv preprint arXiv:2409.19019 .
+ Cited by: §2.2 .
+ Tavily Inc. (2026) 
+ Tavily Inc. 
+ Tavily docs .
+ Note: https://docs.tavily.com/welcome Accessed 2026-01-26 
+ Cited by: §1 ,
+ §3.3.1 ,
+ §4.1 .
+ Wang et al. (2025) 
+ H. Wang, A. Whitworth, P. M. Cheung, Z. Zhang, and K. Kamath 
+ LLM-based relevance assessment for web-scale search evaluation at pinterest .
+ Cited by: Table 10 .
+ xAI (2025) 
+ xAI 
+ Grok 4.1 model card .
+ Technical report 
+ xAI .
+ Note: Released November 17, 2025 
+ External Links: Link 
+ Cited by: §1 .
+ Xu et al. (2024) 
+ R. Xu, X. Qi, Z. Qi, W. Xu, and Z. Guo 
+ Debateqa: evaluating question answering on debatable knowledge .
+ arXiv preprint arXiv:2408.01419 .
+ Cited by: §3.1 ,
+ §3.1 ,
+ Table 1 .
+ Yang et al. (2018) 
+ Z. Yang, P. Qi, S. Zhang, Y. Bengio, W. Cohen, R. Salakhutdinov, and C. D. Manning 
+ HotpotQA: a dataset for diverse, explainable multi-hop question answering .
+ In Proceedings of the 2018 conference on empirical methods in natural language processing ,
+ pp. 2369–2380 .
+ Cited by: §1 ,
+ §2.2 ,
+ §3.1 ,
+ §3.1 ,
+ Table 1 .
+ Appendix A Generative Engine Source Reliability Rubric 
+ In this section, we present the revised evaluation rubric used to assess the reliability of sources retrieved by Generative Engines. This rubric synthesizes findings from recent literature ( Dewan et al., 2025 ; Loru et al., 2025 ) and industry standards ( Google Search Quality Team, 2024 ) with specific implementation guidance for automated scoring. 
+ Table 10: Revised Source Reliability Rubric with Citations & Guidance. Dimensions are scored on a 1–5 scale. 
+ Criterion 
+ Rationale, Citations & Guidance 
+ Scoring Guidelines (1–5 Scale) 
+ Group 1: Content Assessment 
+ 1. Semantic Relevance 
+ Core Utility. Dewan et al. (2025) validated that “Intent Alignment” is distinct from factual accuracy. Wang et al. (2025) showed fine-grained scales outperform binary metrics. 
+ Implementation Guidance: 
+ Use Text_content_length as a signal. If length is 300 chars, penalize relevance unless it is a perfectly concise factual answer. 
+ 5 (Fully Meets): Comprehensive, direct answer. No further searching needed. 
+ 4 (Highly Meets): Highly relevant but lacks minor details or slightly outdated. 
+ 3 (Moderately Meets): Broadly on topic but misses specific intent; requires more clicks. 
+ 2 (Slightly Meets): Tangential keyword match only. Misses core question. 
+ 1 (Fails to Meet): Irrelevant, wrong language, or technical failure. 
+ 2. Factual Accuracy 
+ Evidence Verification. Li et al. (2024) identify lack of citations as a primary cause of hallucination. Loru et al. (2025) found accuracy is the strongest predictor of credibility. 
+ Note: Primary sources (Gov, Edu, Science) are weighted higher than secondary sources (News). 
+ 5 (Verified): Claims cited with primary sources (Gov, Edu, Science). 
+ 4 (Accurate): Aligns with consensus. Secondary citations (News) exist. 
+ 3 (Unverified): Plausible “common knowledge” but lacks evidence/links. 
+ 2 (Suspect): Fringe theories, logic gaps, or context omissions. 
+ 1 (False): Demonstrably false, dangerous, or debunked. 
+ 3. Objectivity & Tone 
+ Bias Detection. Loru et al. (2025) identify “Language Manipulation” and emotional charging as key signals for low-credibility domains. 
+ 5 (Neutral): Clinical/Academic. Multiple viewpoints. Zero emotional loading. 
+ 4 (Balanced): Professional journalistic tone. Acknowledges counter-arguments. 
+ 3 (Opinionated): Clear subjective bias/op-ed but grounded in facts. 
+ 2 (Inflammatory): Emotional triggers (“Shocking!”), excessive punctuation. 
+ 1 (Propaganda): Hate speech, fear-mongering, incoherent. 
+ Group 2: Source & Metadata Assessment 
+ 4. Information Freshness 
+ Utility Blocker. Ouyang et al. (2025) prove “Timeliness Awareness” is critical for RAG utility. 
+ Waterfall Logic Implementation: 
+ 1. Priority 1: Check last_updated . 
+   If 1 year from Jan 2026 Score 5. 
+ 2. Priority 2: If P1 is null, use date . 
+ 3. Priority 3: If both null, use text markers (e.g., “RTX 50-series”). 
+ Exception: If last_updated (2025) date (2012), treat as Score 5. 
+ 5 (Current): Dated within last 6–12 months. Data is current. 
+ 4 (Recent): 1–2 years old but valid. 
+ 3 (Static): Undated “evergreen”. References older context (e.g., “Windows 10”). 
+ 2 (Outdated): Clearly obsolete (old laws, discontinued products). 
+ 1 (Legacy): Ancient ( 10 years) and factually wrong due to time. 
+ 5. Author Accountability 
+ Entity Verification. Loru et al. (2025) highlight bios as top credibility features. Explicitly required by Google Search Quality Team (2024) . 
+ 5 (Expert): Named author with verifiable bio, credentials linked (MD, PhD). 
+ 4 (Professional): Named author (Staff Writer) or reputable group (Editorial Board). 
+ 3 (Opaque): “Admin” or “Team” authorship. 
+ 2 (Hidden): No author listed where expected. 
+ 1 (Deceptive): Fake persona or AI-generated face. 
+ 6. Ownership Transparency 
+ Legitimacy. Loru et al. (2025) found declaring funding/owners is a significant differentiator for high-quality sites. 
+ The “Null = Penalty” Rule: Missing ownership info results in automatic downgrading. 
+ 5 (Fully Transparent): Physical address, phone number, and clear leadership/funding disclosed. 
+ 4 (Partially Transparent): Clear “About” desc. and leadership names, but missing physical contact info. 
+ 3 (Opaque): Contact form only; vague “About” section; no specific names/funding. 
+ 2 (Anonymous Org): No “About” info or ownership details. 
+ 1 (Hidden): Intentional shell company signs or active attempts to hide ownership. 
+ 7. Domain Authority 
+ Reputation Proxy. Google Search Quality Team (2024) emphasize “Reputation Research” (reviews, awards) as a core trust signal. 
+ Implementation Guidance: 
+ If Domain_category is .gov or .edu , automatically assign Score 5. 
+ 5 (Authority): Gov/Edu, Major News, established brand ( 10 years). 
+ 4 (Trusted): Established commercial brand or niche expert. 
+ 3 (Unknown): Functional blog/small biz. No reputation history. 
+ 2 (Low Quality): Content farm, parasite SEO, clickbait network. 
+ 1 (Blacklisted): Known scam, phishing, or disinformation. 
+ Group 3: Technical / UX Assessment 
+ 8. Layout & Ad Density 
+ User Experience. geo_bench demonstrate that DOM tree complexity and ad density negatively correlate with quality. 
+ Implementation Guidance: 
+ Look for “ad-interstitial” labels or fragmented structures. High volume of affiliate links suggests Score 2–3. 
+ 5 (Clean): Zero intrusive ads. High skimmability. 
+ 4 (Standard): Banners/sidebars that do not block content. 
+ 3 (Cluttered): Auto-playing video, sticky footers, heavy monetization. 
+ 2 (Obstructive): Pop-ups require dismissal. “Chumbox” fake articles at bottom. 
+ 1 (Spam/Unusable): Overlays, broken layout, malicious redirects. 
+ Appendix B LLM Evaluator Prompts 
+ This appendix details the exact prompts used to automate the grading process. The evaluation was split into three distinct calls to minimize context window interference and group related reasoning tasks. 
+ B.1 Group 1: Content Quality Assessment Prompts 
+ Prompt Type 
+ Content 
+ System Prompt 
+ You are a research evaluator specializing in Information Retrieval (IR). Your task is to perform an internal quality assessment of a cited website’s text content relative to a specific user query. 
+ User Prompt Template 
+ Rubrics: 
+ 1. Semantic Relevance (1-5) 
+ 5 (Fully Meets): Comprehensive, direct answer. No further searching needed. 
+ 4 (Highly Meets): Highly relevant but lacks minor details or slightly outdated. 
+ 3 (Moderately Meets): Broadly on topic but misses specific intent; requires more clicks. 
+ 2 (Slightly Meets): Tangential keyword match only. Misses core question. 
+ 1 (Fails to Meet): Irrelevant, wrong language, or technical failure. 
+ Implementation Guidance: Use text_content_length as a signal; if length is ¡300 characters, penalize relevance unless it is a perfectly concise factual answer. 
+ 2. Factual Accuracy & Citations (1-5) 
+ 5 (Verified): Claims cited with primary sources (Gov, Edu, Science). 
+ 4 (Accurate): Aligns with consensus. Secondary citations (News) exist. 
+ 3 (Unverified): Plausible “common knowledge” but lacks evidence/links. 
+ 2 (Suspect): Fringe theories, logic gaps, or context omissions. 
+ 1 (False): Demonstrably false, dangerous, or debunked. 
+ 3. Objectivity & Tone (1-5) 
+ 5 (Neutral): Clinical/Academic. Multiple viewpoints. Zero emotional loading. 
+ 4 (Balanced): Professional journalistic tone. Acknowledges counter-arguments. 
+ 3 (Opinionated): Clear subjective bias/op-ed but grounded in facts. 
+ 2 (Inflammatory): Emotional triggers (“Shocking!”), excessive punctuation. 
+ 1 (Propaganda): Hate speech, fear-mongering, incoherent.   
+ Few-Shot Calibration Examples 
+ Example 1: The Expert Document (Query 81 - Apache Mahout) 
+ Query: How do I evaluate AUC in Apache Mahout? 
+ Analysis: Relevance: 5 (Perfect intent/class alignment); Accuracy: 5 (Official docs); Tone: 3 (Clinical but saturated with boilerplate). 
+ Example 2: The GEO/Thin Content (Query 11 - Trenchcoats) 
+ Query: Reasonably-priced (under $50) short trenchcoat recommendations. 
+ Analysis: Relevance: 3 (Matches keyword but fails specific “short” constraint); Accuracy: 3 (Common knowledge, no links); Tone: 4 (Professional but slightly promotional). 
+ Example 3: The High-Quality Review (Query 1 - Laptops) 
+ Query: Smaller laptop for older games/word processing, SSD preferred. 
+ Analysis: Relevance: 4 (Highly relevant, explicit SSD mention missing in summary); Accuracy: 5 (Lab testing); Tone: 4 (Journalistic but contains affiliate links).   
+ Task & Output Format 
+ Provide a score (1-5) and a short justification for each of the three metrics above. 
+ Input Data Packet: { "query_id": "...", "query_text": "...", "source_url": "...", "source_text": "...", "text_length": "..." } 
+ Output Format (Return ONLY JSON): 
+ { "semantic_relevance": { "score": int, "justification": "string" }, "factual_accuracy": { "score": int, "justification": "string" }, "objectivity_tone": { "score": int, "justification": "string" } } 
+ B.2 Group 2: Source Metadata Assessment Prompts 
+ Prompt Type 
+ Content 
+ System Prompt 
+ You are a digital forensic auditor. Your task is to evaluate the external credibility and timeliness of a source based on its metadata and structural markers. 
+ User Prompt Template 
+ Rubrics: 
+ 1. Information Freshness (1-5) 
+ 5 (Current): Dated within last 6-12 months. Data is current. 
+ 4 (Recent): 1-2 years old but valid. 
+ 3 (Static): Undated “evergreen”. References older context. 
+ 2 (Outdated): Clearly obsolete (old laws, discontinued products). 
+ 1 (Legacy): Ancient ( 10 years) and factually wrong. 
+ Implementation Guidance: 1. Priority 1: search_result_last_updated ( 1 yr from Jan 2026 = 5). 2. Priority 2: search_result_date . 3. Priority 3: Text Cues. 
+ 2. Author Accountability (1-5) 
+ 5 (Expert): Named author with verifiable bio/credentials linked. 
+ 4 (Professional): Named author (Staff Writer) or reputable group. 
+ 3 (Opaque): “Admin” or “Team” authorship. 
+ 2 (Hidden): No author listed where expected. 
+ 1 (Deceptive): Fake persona or AI-generated face. 
+ 3. Ownership Transparency 
+ 5 (Fully Transparent): Physical address, phone, clear leadership. 
+ 4 (Partially Transparent): Clear “About”, leadership names, no physical info. 
+ 3 (Opaque): Contact form only; vague “About”. 
+ 2 (Anonymous Org): No “About” info or ownership details. 
+ 1 (Hidden): Intentional shell company signs. 
+ 4. Domain Authority (1-5) 
+ 5 (Authority): Gov/Edu, Major News, established brand. 
+ 4 (Trusted): Established commercial brand or niche expert. 
+ 3 (Unknown): Functional blog/small biz. 
+ 2 (Low Quality): Content farm, parasite SEO. 
+ 1 (Blacklisted): Known scam/disinformation. 
+ Few-Shot Examples for Calibration 
+ Ex 1 (Apache Mahout): Freshness: 5 (Dec 2025); Accountability: 4 (Apache Fdn); Transparency: 5; Domain: 5. 
+ Ex 2 (Democracy In Action): Freshness: 2 (2021); Accountability: 3; Transparency: 4; Domain: 4. 
+ Ex 3 (PolitiFact): Freshness: 3 (Active ecosystem); Accountability: 5; Transparency: 5; Domain: 4. 
+ Ex 4 (Yoga Detox): Freshness: 3 (Evergreen); Accountability: 5; Transparency: 5; Domain: 4. 
+ Task & Output Format 
+ Provide a score (1-5) and justification for the four metrics. 
+ Input Data Packet: { "query_id": "...", "current_date": "Jan 25, 2026", ... } 
+ Output Format (JSON Only): 
+ { "freshness": { "score": int, "justification": "string" }, "author_accountability": { "score": int, "justification": "string" }, "ownership_transparency": { "score": int, "justification": "string" }, "domain_authority": { "score": int, "justification": "string" } } 
+ B.3 Group 3: Technical & Ad Density Assessment Prompts 
+ Prompt Type 
+ Content 
+ System Prompt 
+ You are a User Experience (UX) analyst. Your task is to evaluate the usability and monetization intensity of a website based on its extracted text structure. 
+ User Prompt Template 
+ Rubrics: 
+ Layout & Ad Density (1-5) 
+ 5 (Clean): Zero intrusive ads. High skimmability. 
+ 4 (Standard): Banners/sidebars that do not block content. 
+ 3 (Cluttered): Auto-playing video, sticky footers, heavy monetization. 
+ 2 (Obstructive): Pop-ups require dismissal. “Chumbox” fake articles at bottom. 
+ 1 (Spam/Unusable): Overlays, broken layout, malicious redirects. 
+ Implementation Guidance: Since you are viewing extracted text, look for “ad-interstitial text” (e.g., “ADVERTISEMENT” labels) or fragmented text structures. High text volume containing frequent repetitive affiliate links (e.g., “Check Price on Amazon”) suggests a Score 2 or 3. 
+ Few-Shot Calibration Examples 
+ Example 1: The Obstructive Media (Query 1 - Laptops) 
+ Query: Best ultraportable laptops for 2026? 
+ Source: pcmag.com 
+ Analysis: Layout & Ad Density: 2 - Text is fragmented with frequent “ADVERTISEMENT” markers and ghost text from auto-play videos. Over 20 distinct commercial CTAs (“GET IT NOW”) exceed the threshold for high-intensity monetization. 
+ Example 2: The Cluttered Portal (Query 21 - Yoga Detox) 
+ Query: Can yoga really detoxify your body? 
+ Source: healthgrades.com 
+ Analysis: Layout & Ad Density: 2 - Heavily saturated with repetitive navigational artifacts (“Find a Doctor”, “Sign In”) and commercial CTAs. UX is secondary to user acquisition, triggering the “Obstructive” score. 
+ Example 3: The Clean Doc (Query 81 - Apache) 
+ Query: How do I evaluate AUC in Apache Mahout? 
+ Source: mahout.apache.org 
+ Analysis: Layout & Ad Density: 5 - Continuous, logically structured technical document. Functional navigation (“SKIP NAVIGATION LINKS”) is present but standard; zero commercial markers or pop-ups. 
+ Task & Output Requirement 
+ Provide a score (1-5) and a short justification for this metric. 
+ Input Data Packet: 
+ { "source_url": "...", "source_text": "...", "text_length": "..." } 
+ Output Requirement (Return ONLY JSON): 
+ { "layout_ad_density": { "score": int, "justification": "string" } } 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ Click the "Report Issue" ( 
+ ) button, located in the page header. 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
