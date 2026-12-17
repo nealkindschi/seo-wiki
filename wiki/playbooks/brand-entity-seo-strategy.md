@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [seo, aeo]
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 Why / when to use this: use when the goal is brand-level visibility and
@@ -61,6 +61,17 @@ how-to that operationalizes the four trials above:
 5. **Mark up related entities** on the site — key people, products,
    events, podcasts — and reinforce them through relationships with
    established, high-authority collaborators.
+
+**Wikidata caution** (per [[semrush-entity-based-geo-strategy-2026]]):
+"Wikipedia/Wikidata where applicable" in step 3 means fixing an item
+that already exists, not creating one. Wikidata discourages self-created
+items and tends to delete them. Edit with disclosed affiliation and
+independent references, and link the item from `sameAs`.
+
+**Checking the result in AI answers**: this sequence builds the entity.
+To test what ChatGPT, Gemini and AI Mode actually say about it (five
+prompt tests, a scorecard, and a symptom-to-fix table), use
+[[brand-entity-ai-audit-and-fixes]].
 
 **Disambiguation mechanism**: if your brand has fragmented into
 multiple Knowledge Panel URLs (common for ambiguous or overloaded brand
@@ -226,6 +237,7 @@ market share) rather than ranking-only vanity metrics.
 - [ ] `Organization` schema includes `@id` and a complete `sameAs` list
 - [ ] About page URL manually submitted in Google Search Console
 - [ ] Fragmented Knowledge Panel URLs (if any) consolidated via `sameAs`
+- [ ] AI-answer entity audit run ([[brand-entity-ai-audit-and-fixes]])
 
 See [[iloveseo-brand-seo-and-ai]], [[sel-brand-entity-seo-5-step-framework]],
 and [[semrush-seo-brand-awareness]] for the full source writeups.

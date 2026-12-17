@@ -737,3 +737,7 @@ divergence (ChatGPT ~3.6-4% vs. Google AI Mode/Perplexity ~10.3-10.4%).
 ## 2026-12-02 — CAS researchers publish ISDOW-Bench: coding agents default to paid cloud SDKs (mostly AWS) on 19–25% of vendor-neutral infrastructure tasks
 
 [[isdow-coding-agent-procurement-integrity-2026]] · updated [[ai-coding-agent-tool-selection]] (new parent-company-affinity conflict)
+
+## 2026-12-14 — Semrush publishes entity-based GEO guide: in a 14-brand audit, only 2 of 11 brands with a Wikidata item link it from `sameAs`
+
+[[semrush-entity-based-geo-strategy-2026]] · created [[brand-entity-ai-audit-and-fixes]]; updated [[structured-data-and-schema-markup]]

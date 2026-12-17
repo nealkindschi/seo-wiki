@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 # Entity-Oriented Search: Fundamentals
@@ -158,6 +158,7 @@ Entity-oriented search *is* a form of semantic search, but semantic search doesn
 - AI systems rely on entity linking to ground responses: which real-world entities are mentioned in the query/answer?
 - Entity-based context: to understand if a mention of "bank" refers to financial institution or riverbank, systems link to entity knowledge
 - Knowledge base integration: AI systems consult knowledge bases (sometimes Google Knowledge Graph, sometimes web-indexed entity info) to verify factual claims
+- Practitioner framing for brands ([[semrush-entity-based-geo-strategy-2026]]): AI handles a brand entity in three stages. **Recognition** is entity disambiguation: a common-word name like "Hive" competes with Apache Hive, beehives and other Hives. **Retrieval** pulls attributes, stale ones included. **Recommendation** is inclusion in unbranded category answers, which depends on how many sources tie the entity to the category. Audit method: [[brand-entity-ai-audit-and-fixes]]
 
 ### Content Strategy
 - **Entity clarity**: Ensure entities in your content are unambiguously expressed (full names, types, relationships) so systems correctly link mentions to knowledge bases
