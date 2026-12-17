@@ -1,7 +1,7 @@
 ---
 type: playbook
 tags: [aeo, seo]
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 # AI Visibility Four-Layer Diagnostic
@@ -47,7 +47,11 @@ sequence). Page-level counterpart: [[geo-diagnostic-checklist]].
    owned pages or request updates from third-party sources the AI
    cites. The source's example: fixing third-party descriptions, not
    publishing more own-site content, corrected how the AI described the
-   vendor.
+   vendor. For a full brand-entity version of this step (five prompt
+   tests, a scorecard, an entity fact sheet, `sameAs`/Wikidata, profile
+   and NAP alignment), see [[brand-entity-ai-audit-and-fixes]]; Semrush
+   calls entity work the "Brand Clarity" layer
+   ([[semrush-entity-based-geo-strategy-2026]]).
 3. **Authority:** add evidence competitors can't copy (proprietary
    data, first-hand tests, original frameworks); make it extractable
    with clear summaries, Q&A, sectioning, visible lists/tables. Find

@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [seo, aeo]
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 # Structured Data and Schema Markup
@@ -50,6 +50,12 @@ how-to steps stay in the playbooks linked below.
   [[iloveseo-brand-seo-and-ai]], in [[brand-entity-seo-strategy]]). See
   [[entity-oriented-search-fundamentals]] for why this matters to
   retrieval.
+- **The Wikidata `sameAs` link is the most-skipped piece.** In a
+  14-brand project-management audit, 10 had homepage `Organization`
+  schema and 11 had a Wikidata item, but only 2 linked the item from
+  `sameAs`; one still linked to Google+
+  ([[semrush-entity-based-geo-strategy-2026]], in
+  [[brand-entity-ai-audit-and-fixes]]).
 - **Mark up what the page already says.** Footer contact data
   ([[footer-optimization]]), glossary terms as `DefinedTerm`
   ([[glossary-page-build-checklist]]), and product price/availability for
@@ -85,6 +91,12 @@ say so.)
     (2026-10-23). It names "treating schema or llms.txt as citation
     switches" as a mistake and says there is no published evidence they
     raise citations.
+  - Contradicted by: [[semrush-entity-based-geo-strategy-2026]]
+    (2026-12-14), same vendor and the same kind of assertion: schema
+    removes ambiguity about who a brand is, but "won't get you into
+    ChatGPT's answers"; recommendations depend more on consistent
+    third-party sources. No counter-data; it doesn't change the leaning
+    below.
 - **Current best guess**: mostly a correlation-versus-causation gap, not
   a direct clash. AirOps reports an observational difference. Sites that
   add schema tend to be better maintained in other ways, and AirOps

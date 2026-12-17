@@ -88,6 +88,7 @@ short summary.
 - [[ai-visibility-measurement-checklist]] — Designing and auditing AI citation/visibility tracking: ≥2 runs per check, noise floor, occasion-aware intervals, the 11 fields every citation number must declare, and red flags in vendor numbers.
 - [[getting-pages-into-ai-indexes]] — Steps to get new and changed pages fetched by AI search crawlers: prominent internal links, get it right before first fetch, sitemap/IndexNow/Business Hub, log verification, keep search bots allowed.
 - [[ai-context-readiness-checklist]] — Checklist for pages meant to be used as AI evidence, mapped to Baidu's AI Search stages: contribute facts and premises, domain-aligned author footprint, explicit effective dates, corroborable claims, non-redundant qualified information.
+- [[brand-entity-ai-audit-and-fixes]] — Test and fix what ChatGPT, Gemini and AI Mode believe about a brand: the recognition/retrieval/recommendation stages, five prompt tests with a scorecard, a symptom-to-fix table, an entity fact sheet, `sameAs`/Wikidata rules (don't self-create items), profile and NAP alignment, earning mentions on cited category pages, category clusters, and measurement.
 
 ## Sources
 
@@ -228,3 +229,4 @@ short summary.
 - [[aiso-stage-model-brand-visibility-2026]] — Aiso (arXiv, Sept 2026; vendor CEO author): fitted stage model of brand visibility from 34,960 unbranded GPT/Gemini runs — exposure ladder (2.8%→49%/58%→91–100%), BM25 match AUC 0.545 GPT vs 0.641 Gemini, 78% vs 4% fan-out trigger by intent, citation-free competitor mentions, prior-history AUC ~0.93.
 - [[baidu-answer-oriented-context-construction-2026]] — Baidu/CAS (arXiv, Sept 2026): industrial AI Search framework — Answer Support ranker, Source/Temporal/Information trust gates (min rule), Context Organization, answer-level feedback; component gains +1.5–5.2pp answer pass rate.
 - [[microsoft-good-abandonment-session-success-rate-2026]] — Microsoft (arXiv, Nov 2026): Session Success Rate for search A/B tests — 53% of abandoned queries successful, 6.5% of clicks unsuccessful, ~2.5× sensitivity vs Sessions per User across ~4,000 experiments.
+- [[semrush-entity-based-geo-strategy-2026]] — Semrush (Dec 2026) vendor guide to entity-based GEO: Hive tested on three platforms (branded answers mostly right, absent from category answers), a 14-brand audit where only 2 of 11 Wikidata-listed brands linked the item from `sameAs`, seven fixes, and two vendor-reported case studies.

@@ -1,7 +1,7 @@
 ---
 type: concept
 tags: [aeo]
-updated: 2026-12-05
+updated: 2026-12-15
 ---
 
 # AI Answer Volatility
@@ -89,7 +89,10 @@ underlying set, and measure it with repeated same-day runs. See
 - Treat position-1 changes as noise unless they persist.
 - Run each prompt at least twice per check and report the same-day
   noise floor next to any change
-  ([[elementera-measuring-ai-search-visibility-2026]]).
+  ([[elementera-measuring-ai-search-visibility-2026]]). Semrush's
+  hand-run brand-entity tests saw answers shift when re-run later the
+  same day, and recommend treating each run as a snapshot
+  ([[semrush-entity-based-geo-strategy-2026]], anecdotal).
 - A 14-day window predicted the next 14 days' leader reasonably well
   (79–85% presence), which suggests two weeks as a usable minimum
   baseline. This is an inference from one study, not a tested rule.
